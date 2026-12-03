@@ -98,6 +98,13 @@ def manage_open_crypto(prices, today=None, now=None, wait=40.0):
             return []
         closed = []
         grid_events = strategies.grid_update(state, prices, now)
+        try:
+            from . import scoring
+            _had = bool(state.get("intraday_pending"))
+            scoring.score_intraday(state, prices, now)
+            state["_intraday_dirty"] = _had
+        except Exception:  # noqa: BLE001
+            pass
         for position in list(state.get("positions", [])):
             if position.get("market") != "crypto":
                 continue
@@ -119,7 +126,10 @@ def manage_open_crypto(prices, today=None, now=None, wait=40.0):
                 record = broker.close_position(state, position, trigger, today, reason)
                 record["intraday"] = True
                 closed.append(record)
+        dirty = state.pop("_intraday_dirty", False)
         if not closed and not grid_events:
+            if dirty:
+                state_mod.save(state, "live")
             return []
         if grid_events and not closed:
             state_mod.save(state, "live")

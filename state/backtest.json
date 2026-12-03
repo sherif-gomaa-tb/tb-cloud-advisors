@@ -1,0 +1,27 @@
+{
+ "label": "اختبار تاريخي على بيانات ماضية، قواعد فقط، منفصل عن الأداء الحي ولا يُحسب ضمن المئة رأي",
+ "kind": "historical_test",
+ "counted_in_live_stats": false,
+ "generated_at": "2026-12-03T20:46:10.689257+00:00",
+ "symbols": 16,
+ "days_per_symbol": 300,
+ "errors": {},
+ "advisors": {
+  "crypto_majors": {
+   "n": 465,
+   "hits": 253,
+   "rate": 0.544,
+   "ci95_low": 0.499,
+   "first_half_rate": 0.56,
+   "second_half_rate": 0.534
+  },
+  "technical": {
+   "n": 3005,
+   "hits": 1564,
+   "rate": 0.52,
+   "ci95_low": 0.503,
+   "first_half_rate": 0.492,
+   "second_half_rate": 0.538
+  }
+ }
+}

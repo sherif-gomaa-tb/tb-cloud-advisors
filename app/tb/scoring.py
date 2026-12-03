@@ -49,6 +49,54 @@ def record(state, opinions, snapshot, today):
     state["score_pending"] = pending
 
 
+INTRADAY_HORIZONS = (1, 4)   # ساعات. تقييم لحظي منفصل عن التقييم اليومي ولا يغيّر الأوزان
+INTRADAY_KEEP_HOURS = 30
+
+
+def record_intraday(state, opinions, snapshot, now_iso):
+    """يحفظ آراء العملات الرقمية النشطة للتقييم خلال ساعات. قياس فقط."""
+    pend = state.setdefault("intraday_pending", [])
+    for advisor, items in opinions.items():
+        for opinion in items:
+            if not opinion.active or not str(opinion.symbol).endswith("USDT"):
+                continue
+            price = _price(snapshot, opinion.symbol)
+            if price:
+                pend.append({"ts": now_iso, "advisor": advisor, "symbol": opinion.symbol,
+                             "stance": opinion.stance, "price": price, "done": []})
+    del pend[:-400]
+
+
+def score_intraday(state, prices, now):
+    """يقيّم الآراء المعلّقة عند مرور ساعة وأربع ساعات بالأسعار الحية. حركة أقل من 0.05% لا تُحسب.
+    النتائج في intraday_scores وحدها: لا تدخل في daily_scores ولا في الأوزان ولا في القرار."""
+    from datetime import datetime, timedelta
+    pend = state.get("intraday_pending") or []
+    scores = state.setdefault("intraday_scores", {})
+    keep = []
+    for item in pend:
+        try:
+            ts = datetime.fromisoformat(item["ts"])
+        except (KeyError, ValueError):
+            continue
+        age_h = (now - ts).total_seconds() / 3600.0
+        price = prices.get(item["symbol"])
+        for h in INTRADAY_HORIZONS:
+            if h in item["done"] or age_h < h or age_h > h + 3 or not price:
+                continue
+            item["done"].append(h)
+            move = price / item["price"] - 1.0
+            if abs(move) < 0.0005:
+                continue
+            row = scores.setdefault(item["advisor"], {}).setdefault("h%d" % h, {"n": 0, "hits": 0})
+            row["n"] += 1
+            if (move > 0) == (item["stance"] > 0):
+                row["hits"] += 1
+        if age_h < INTRADAY_KEEP_HOURS and len(item["done"]) < len(INTRADAY_HORIZONS):
+            keep.append(item)
+    state["intraday_pending"] = keep
+
+
 def table(state):
     rows = []
     for advisor, name in config.ADVISORS:

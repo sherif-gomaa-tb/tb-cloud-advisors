@@ -2,7 +2,7 @@
 
 import copy
 import os
-from datetime import date
+from datetime import date, datetime, timezone
 
 from . import advisors, broker, config, controller, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
 
@@ -166,6 +166,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     # 3.5) تقييم يومي لكل مستشار (قياس فقط، لا يغيّر القرار)
     scoring.update(state, snapshot, today)
     scoring.record(state, opinions, snapshot, today)
+    try:
+        _now = datetime.now(timezone.utc)
+        scoring.record_intraday(state, opinions, snapshot, _now.isoformat())
+    except Exception:  # noqa: BLE001 - قياس إضافي لا يوقف الدورة
+        pass
 
     # 4) القرار: مدير النموذج إن فعّل، وإلا القواعد الحتمية
     decisions = None
