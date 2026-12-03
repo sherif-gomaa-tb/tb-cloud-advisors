@@ -22,6 +22,23 @@ SYSTEM_PROMPT = """أنت مستشار تداول داخل مجلس استشار
 {"advisor": "<معرّف المستشار>", "abstain": true, "reason": "<سبب الامتناع>"}
 """
 
+WINDOW_START = (2026, 12, 1)
+WINDOW_END = (2026, 12, 30)
+
+
+def window_note(today=None):
+    """سطر النافذة الزمنية: 30 يوما من 1 إلى 30 ديسمبر 2026. معلومة فقط ولا تغيّر المخاطر."""
+    import datetime
+    d = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date()
+    start = datetime.date(*WINDOW_START)
+    end = datetime.date(*WINDOW_END)
+    day = max(1, (d - start).days + 1)
+    left = max(0, (end - d).days)
+    return ("\n\nنافذة العمل: 30 يوما فقط من 1 إلى 30 ديسمبر 2026. اليوم رقم %d، ومتبقي %d يوما. "
+            "الغرض أن يكون رأيك واضحا ومبنيا على الأرقام في كل مرة ليتعلم المجلس بسرعة. "
+            "لا ترفع المخاطرة ولا تتجاوز أي حد بسبب ضيق الوقت، وإذا لم تكف البيانات امتنع." % (day, left))
+
+
 # كل مستشار يغطي رموز سوقه فقط
 ADVISOR_SYMBOLS = {
     "egx": ["EGX30"],
@@ -111,7 +128,7 @@ def model_opinion(client, advisor_id, symbol, snapshot) -> Tuple[Optional[adviso
     last_error = ""
     for attempt in range(2):
         try:
-            payload = client.complete_json(SYSTEM_PROMPT, user_prompt)
+            payload = client.complete_json(SYSTEM_PROMPT + window_note(), user_prompt)
             parsed = model.validate_opinion(payload, symbol, set(REMITS) | {advisor_id})
             if parsed[0] is None:
                 opinion = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, parsed[1])
