@@ -62,13 +62,14 @@ def window_note(today=None):
 
 # كل مستشار يغطي رموز سوقه فقط
 ADVISOR_SYMBOLS = {
-    "egx": ["EGX30"],
-    "global": ["^SPX", "^NDX"],
+    # تحويل بلا تكلفة إضافية: خانات الأسهم صارت عملات رقمية، وعدد النداءات 18 بدل 19. egx وglobal يبقيان بقواعدهما الحتمية بلا نموذج.
+    "egx": [],
+    "global": [],
     "crypto_majors": ["BTCUSDT", "ETHUSDT"],
-    "altcoins": ["SOLUSDT"],
-    "technical": ["EGX30", "^SPX", "^NDX", "BTCUSDT", "ETHUSDT", "SOLUSDT"],
-    "fundamental": ["EGX30", "^SPX", "BTCUSDT"],
-    "macro": ["EGX30", "^SPX", "^NDX", "BTCUSDT"],
+    "altcoins": ["SOLUSDT", "XRPUSDT", "DOGEUSDT"],
+    "technical": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT"],
+    "fundamental": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+    "macro": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"],
 }
 
 REMITS = {
@@ -182,7 +183,7 @@ def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dic
                               "notes_enabled": bool(state.get("knowledge")),
                               "sent_in_calls": True}
     for advisor_id in advisor_ids:
-        if advisor_id not in REMITS:
+        if advisor_id not in REMITS or not ADVISOR_SYMBOLS.get(advisor_id):
             continue
         opinions[advisor_id] = []
         for symbol in ADVISOR_SYMBOLS.get(advisor_id, []):
