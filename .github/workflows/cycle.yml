@@ -9,6 +9,9 @@ on:
       cycle:
         description: daily or midday
         default: daily
+      force:
+        description: true = redo today's daily cycle (replaces today's result)
+        default: 'false'
       dry:
         description: true = test run on a copy, state not saved
         default: 'false'
@@ -43,6 +46,7 @@ jobs:
           SCHED: ${{ github.event.schedule }}
           INPUT_CYCLE: ${{ github.event.inputs.cycle }}
           DRY: ${{ github.event.inputs.dry }}
+          FORCE: ${{ github.event.inputs.force }}
         run: python3 cloud_run.py
       - name: Commit state
         if: ${{ github.event.inputs.dry != 'true' }}

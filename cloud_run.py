@@ -20,7 +20,7 @@ if dry:
     os.environ["TB_REPORT_DIR"] = tmp + "/reports"
 os.environ["TB_GUI"] = "1"
 os.environ["PYTHONUTF8"] = "1"
-p = subprocess.run([sys.executable, "-X", "utf8", "run.py", cycle] + (["--force"] if dry and cycle == "daily" else []), cwd="app", capture_output=True, text=True, encoding="utf-8")
+p = subprocess.run([sys.executable, "-X", "utf8", "run.py", cycle] + (["--force"] if cycle == "daily" and (dry or os.environ.get("FORCE") == "true") else []), cwd="app", capture_output=True, text=True, encoding="utf-8")
 out = p.stdout + p.stderr
 print(out[-3000:])
 summ = None
