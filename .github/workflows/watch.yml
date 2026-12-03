@@ -1,0 +1,55 @@
+name: cloud-price-watch
+# مراقبة أسعار العملات الرقمية للصفقات المفتوحة. جدولة GitHub تقريبية: قد تتأخر أو تُفوَّت بعض الدورات.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: cloud-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when a cycle is running
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/cycle.yml/runs?status=in_progress" --jq '.total_count')
+          q=$(gh api "repos/${{ github.repository }}/actions/workflows/cycle.yml/runs?status=queued" --jq '.total_count')
+          if [ "$n" != "0" ] || [ "$q" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip == '0'
+        with:
+          python-version: '3.12'
+      - name: Watch tick
+        if: steps.gate.outputs.skip == '0'
+        env:
+          TB_STATE_DIR: ${{ github.workspace }}/state
+          TB_REPORT_DIR: ${{ github.workspace }}/reports
+          TB_GUI: '1'
+          PYTHONUTF8: '1'
+        run: |
+          cd app
+          python3 -X utf8 run.py watch-tick --force | tail -5
+      - name: Commit state
+        if: steps.gate.outputs.skip == '0'
+        run: |
+          git config user.name "cloud-advisors"
+          git config user.email "cloud-advisors@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet && exit 0
+          git commit -m "watch $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "watch state not saved this time (conflict); next tick retries"
+          exit 0
