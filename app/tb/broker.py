@@ -1,0 +1,204 @@
+"""الوسيط الورقي: تنفيذ أوامر محاكاة، إدارة المراكز، وحساب النتائج.
+
+لا يوجد أي اتصال بوسيط حقيقي أو منصة تداول. كل شيء هنا محاكاة داخل ملف الحالة.
+"""
+
+from datetime import date
+
+from . import config
+
+
+def new_state(today=None):
+    today = today or date.today().isoformat()
+    markets = {}
+    for market, spec in config.MARKETS.items():
+        markets[market] = {"cash": float(spec["capital"]), "equity": float(spec["capital"])}
+    start_capital = {market: float(spec["capital"]) for market, spec in config.MARKETS.items()}
+    return {
+        "version": config.VERSION,
+        "started": today,
+        "start_capital": start_capital,
+        "markets": markets,
+        "positions": [],
+        "closed": [],
+        "weights": {advisor: 1.0 for advisor, _ in config.ADVISORS},
+        "counters": {"losses": {}},
+        "advisor_stats": {advisor: {"votes": 0, "correct": 0} for advisor, _ in config.ADVISORS},
+        "equity_history": [],
+        "days": [],
+        "next_id": 1,
+        "last_equity": {},
+    }
+
+
+def _next_id(state):
+    value = state.get("next_id", 1)
+    state["next_id"] = value + 1
+    return value
+
+
+def market_equity(state, market, snapshot):
+    """النقد + قيمة المراكز بسعر السوق الحالي (طويلة وقصيرة)."""
+    cash = state["markets"][market]["cash"]
+    value = 0.0
+    for position in state["positions"]:
+        if position["market"] != market:
+            continue
+        entry = snapshot["symbols"].get(position["symbol"])
+        price = entry["price"] if entry else position["entry"]
+        if position.get("side", "long") == "short":
+            value += (position["entry"] - price) * position["qty"]
+        else:
+            value += position["qty"] * price
+    return cash + value
+
+
+def total_equity(state, snapshot):
+    return sum(market_equity(state, market, snapshot) for market in config.MARKETS)
+
+
+def open_position(state, decision, price, today, opinions):
+    """فتح مركز ورقي (طويل أو قصير). يرجع المركز أو None لو لا توجد سيولة كافية."""
+    market = decision.market
+    fee_pct = config.FEES["fee_pct"]
+    slip = config.FEES["slippage_pct"]
+    cash = state["markets"][market]["cash"]
+    side = "short" if decision.action == "SELL" else "long"
+
+    notional = min(decision.notional, cash / (1 + fee_pct))
+    if notional <= 0:
+        return None
+
+    if side == "short":
+        entry_price = price * (1 - slip)
+        qty = notional / entry_price
+        fee = notional * fee_pct
+        stop = entry_price * (1 + decision.stop_pct)
+        target = entry_price * (1 - decision.stop_pct * config.RISK["reward_multiple"])
+        state["markets"][market]["cash"] = max(0.0, cash - fee)
+    else:
+        entry_price = price * (1 + slip)
+        qty = notional / entry_price
+        fee = notional * fee_pct
+        stop = entry_price * (1 - decision.stop_pct)
+        target = entry_price * (1 + decision.stop_pct * config.RISK["reward_multiple"])
+        state["markets"][market]["cash"] = max(0.0, cash - notional - fee)
+
+    position = {
+        "id": _next_id(state),
+        "market": market,
+        "side": side,
+        "symbol": decision.symbol,
+        "qty": qty,
+        "entry": entry_price,
+        "stop": stop,
+        "target": target,
+        "opened": today,
+        "cost": notional + fee,
+        "notional": notional,
+        "risk_amount": notional * decision.stop_pct,
+        "score": decision.net_score,
+        "reason": decision.reason,
+        "strategy": list(getattr(decision, "strategy", None) or ["panel"]),
+        "opinions": {vote.advisor: round(vote.stance, 3) for vote in decision.votes},
+    }
+    state["positions"].append(position)
+    return position
+
+
+def close_position(state, position, price, today, exit_reason):
+    """إغلاق مركز ورقي وحساب الربح والخسارة ومعامل R."""
+    market = position["market"]
+    side = position.get("side", "long")
+    fee_pct = config.FEES["fee_pct"]
+    slip = config.FEES["slippage_pct"]
+
+    if side == "short":
+        exit_price = price * (1 + slip)
+        fee = position["notional"] * fee_pct
+        pnl = (position["entry"] - exit_price) * position["qty"] - fee
+        state["markets"][market]["cash"] += pnl
+    else:
+        exit_price = price * (1 - slip)
+        proceeds = position["qty"] * exit_price
+        fee = proceeds * fee_pct
+        state["markets"][market]["cash"] += proceeds - fee
+        pnl = proceeds - fee - position["cost"]
+
+    risk_amount = position["risk_amount"] or 1e-9
+    r_multiple = pnl / risk_amount
+
+    record = {
+        "id": position["id"],
+        "market": market,
+        "side": side,
+        "symbol": position["symbol"],
+        "qty": position["qty"],
+        "entry": position["entry"],
+        "exit": exit_price,
+        "pnl": pnl,
+        "r": r_multiple,
+        "opened": position["opened"],
+        "closed": today,
+        "exit_reason": exit_reason,
+        "strategy": list(position.get("strategy") or ["panel"]),
+        "opinions": position["opinions"],
+        "score": position["score"],
+    }
+    state["closed"].append(record)
+    state["positions"] = [p for p in state["positions"] if p["id"] != position["id"]]
+
+    losses = state["counters"].setdefault("losses", {})
+    if pnl < 0:
+        entry = losses.setdefault(position["symbol"], {"count": 0, "last": today})
+        entry["count"] += 1
+        entry["last"] = today
+    else:
+        losses.pop(position["symbol"], None)
+    return record
+
+
+def manage_positions(state, snapshot, today):
+    """إغلاق المراكز التي وصلت الوقف أو الهدف أو تجاوزت مدة الاحتفاظ."""
+    closed_today = []
+    for position in list(state["positions"]):
+        entry = snapshot["symbols"].get(position["symbol"])
+        if not entry:
+            continue
+        price = entry["price"]
+        age = _days_between(position["opened"], today)
+
+        closed = None
+        if position.get("side", "long") == "short":
+            if price >= position["stop"]:
+                closed = close_position(state, position, position["stop"], today, "وقف الخسارة")
+            elif price <= position["target"]:
+                closed = close_position(state, position, position["target"], today, "الهدف")
+        elif price <= position["stop"]:
+            closed = close_position(state, position, position["stop"], today, "وقف الخسارة")
+        elif price >= position["target"]:
+            closed = close_position(state, position, position["target"], today, "الهدف")
+
+        if closed is None and age >= config.RISK["max_holding_days"]:
+            closed = close_position(state, position, price, today, "انتهاء مدة الاحتفاظ")
+
+        if closed is not None:
+            closed_today.append(closed)
+    return closed_today
+
+
+def mark_markets(state, snapshot):
+    for market in config.MARKETS:
+        state["markets"][market]["equity"] = market_equity(state, market, snapshot)
+    total = total_equity(state, snapshot)
+    state["last_equity"] = {"total": total}
+    return total
+
+
+def _days_between(start, end):
+    try:
+        a = date.fromisoformat(start)
+        b = date.fromisoformat(end)
+    except ValueError:
+        return 0
+    return (b - a).days

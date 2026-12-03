@@ -1,0 +1,102 @@
+"""المجلس: تجميع آراء المستشارين وتحويلها إلى قرار واحد قابل للتنفيذ الورقي."""
+
+from dataclasses import dataclass, field
+from typing import Dict, List
+
+from . import advisors, config, strategies
+
+
+@dataclass
+class Decision:
+    market: str
+    symbol: str
+    action: str                 # BUY أو HOLD
+    net_score: float
+    agreement: float
+    notional: float
+    stop_pct: float
+    reason: str
+    votes: List[advisors.Opinion] = field(default_factory=list)
+    blocked_by: List[str] = field(default_factory=list)
+    strategy: List[str] = field(default_factory=list)
+
+
+def _market_of(symbol):
+    for market, spec in config.MARKETS.items():
+        if symbol in spec["symbols"]:
+            return market
+    return None
+
+
+def score_symbol(opinions, weights):
+    """درجة صافية لكل رمز: مجموع (الرأي × الثقة × وزن المستشار) مقسوماً على كتلة الأوزان."""
+    per_symbol: Dict[str, Dict[str, object]] = {}
+    for advisor, items in opinions.items():
+        weight = weights.get(advisor, 1.0)
+        for opinion in items:
+            if opinion.symbol == "MARKET":
+                continue
+            bucket = per_symbol.setdefault(opinion.symbol, {"net": 0.0, "mass": 0.0, "votes": []})
+            bucket["net"] += opinion.stance * opinion.confidence * weight
+            bucket["mass"] += abs(opinion.confidence * weight)
+            bucket["votes"].append(opinion)
+    scored = {}
+    for symbol, bucket in per_symbol.items():
+        mass = bucket["mass"]
+        scored[symbol] = (bucket["net"] / mass if mass else 0.0, bucket["votes"])
+    return scored
+
+
+def decide(snapshot, state, opinions, today):
+    """قرارات اليوم لكل رمز، بعد المراجع ثم المخاطر ثم الانضباط."""
+    weights = state.get("weights", {})
+    scored = score_symbol(opinions, weights)
+    decisions: List[Decision] = []
+
+    for symbol, (net, votes) in sorted(scored.items()):
+        market = _market_of(symbol)
+        if not market:
+            continue
+        if symbol not in snapshot.get("symbols", {}):
+            continue  # لا قرارات على رموز بلا بيانات اليوم؛ المستشارون امتنعوا عنها أصلاً
+
+        active = [vote for vote in votes if vote.active]
+        adjusted, agreement, review_note = advisors.reviewer_adjust(net, active)
+        equity = state["markets"][market]["equity"]
+        cash = state["markets"][market]["cash"]
+
+        if len(active) < config.DECISION["min_votes"]:
+            decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, 0.0,
+                                      "لا قرار: عدد الآراء الفاعلة %d أقل من الحد الأدنى %d."
+                                      % (len(active), config.DECISION["min_votes"]), votes))
+            continue
+
+        wants_long = adjusted >= config.DECISION["min_net_score"]
+        wants_short = config.DECISION["allow_short"] and adjusted <= -config.DECISION["min_net_score"]
+        if agreement < config.DECISION["min_agreement"] or not (wants_long or wants_short):
+            decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, 0.0,
+                                      "لا قرار: الدرجة الصافية %.2f ونسبة الاتفاق %.0f%%. %s"
+                                      % (adjusted, agreement * 100, review_note), votes))
+            continue
+
+        risk = advisors.risk_verdict(snapshot, state, market, symbol, equity, cash)
+        if not risk.approved:
+            decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, risk.stop_pct,
+                                      "رفضت إدارة المخاطر: " + " ".join(risk.notes), votes,
+                                      blocked_by=["risk"]))
+            continue
+
+        discipline = advisors.discipline_verdict(state, symbol, today, market)
+        if not discipline.allowed:
+            decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, risk.stop_pct,
+                                      "منع الانضباط: " + " ".join(discipline.notes), votes,
+                                      blocked_by=["discipline"]))
+            continue
+
+        notional = equity * risk.max_notional_pct
+        action = "BUY" if wants_long else "SELL"
+        reason = "درجة صافية %.2f مع %s %s" % (adjusted, review_note, " ".join(risk.notes))
+        tags = strategies.tags_for(active, action) or ["panel"]
+        decisions.append(Decision(market, symbol, action, adjusted, agreement, notional,
+                                  risk.stop_pct, reason, votes, strategy=tags))
+    return decisions

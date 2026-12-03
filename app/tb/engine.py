@@ -1,0 +1,275 @@
+"""المحرك: دورة يوم واحد من التحليل إلى القرار إلى التنفيذ الورقي إلى التقرير."""
+
+import copy
+import os
+from datetime import date
+
+from . import advisors, broker, config, controller, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
+
+
+def _days_between(start, end):
+    try:
+        a = date.fromisoformat(start)
+        b = date.fromisoformat(end)
+    except (ValueError, TypeError):
+        return 0
+    return abs((b - a).days)
+
+
+def mark_stale(snapshot, today):
+    """يزيل الرموز التي لا توجد لها بيانات حديثة، ويسجل سبباً صريحاً."""
+    stale = []
+    for symbol, entry in list(snapshot.get("symbols", {}).items()):
+        history = entry.get("history") or []
+        last_date = history[-1].get("date") if history else None
+        age = _days_between(last_date, today) if last_date else 999
+        entry["age_days"] = age
+        if age > config.DATA["max_age_days"]:
+            stale.append(symbol)
+            snapshot["symbols"].pop(symbol, None)
+            snapshot.setdefault("errors", []).append({
+                "symbol": symbol,
+                "error": "آخر بيانات أقدم من %d أيام (%s)" % (config.DATA["max_age_days"], last_date or "بلا تاريخ"),
+            })
+    return stale
+
+
+def _model_status(client):
+    if client is None:
+        return {"configured": False, "advisors": [], "calls": 0, "errors": [], "controller": None,
+                "note": "طبقة النموذج غير مستخدمة في هذا التشغيل"}
+    return {"configured": client.available, "advisors": [], "calls": 0, "errors": [],
+            "controller": None, "note": client.config.status_ar}
+
+
+def _reapply_intraday(state, records, today):
+    """يعيد تطبيق إغلاقات اليوم اللحظية بعد استعادة نسخة ما قبل اليوم في --force.
+
+    النسخة المحفوظة قد تسبق إغلاقات حدثت بعد بدء الدورة، فيعاد المركز خطأً.
+    يُعاد فقط ما لم يكن مسجلاً في سجل النسخة المستعادة (حسب معرف الصفقة)."""
+    if not records:
+        return
+    already = {entry.get("id") for entry in (state.get("intraday_closed") or [])}
+    pending = [trade for trade in records if trade.get("id") not in already]
+    if not pending:
+        return
+    ids = {trade["id"] for trade in pending}
+    state["positions"] = [p for p in state.get("positions", []) if p.get("id") not in ids]
+    fee_pct = config.FEES["fee_pct"]
+    log = state.setdefault("intraday_closed", [])
+    for trade in pending:
+        if trade.get("side", "long") == "short":
+            state["markets"][trade["market"]]["cash"] += trade["pnl"]
+        else:
+            state["markets"][trade["market"]]["cash"] += trade["qty"] * trade["exit"] * (1 - fee_pct)
+        state.setdefault("closed", []).append(trade)
+        log.append({"id": trade["id"], "date": today, "ts": trade.get("ts", ""),
+                    "symbol": trade["symbol"], "reason": trade["exit_reason"],
+                    "pnl": round(trade["pnl"], 2), "r": round(trade["r"], 2)})
+        losses = state["counters"].setdefault("losses", {})
+        if trade["pnl"] < 0:
+            entry = losses.setdefault(trade["symbol"], {"count": 0, "last": today})
+            entry["count"] += 1
+            entry["last"] = today
+        else:
+            losses.pop(trade["symbol"], None)
+    del log[:-50]
+    _update_stats_only(state, pending)
+    candidates.consider(state, today)
+    lessons.record_closed(state, pending, today)
+
+
+def _update_stats_only(state, closed_trades):
+    # إحصاءات دقة المستشارين تُحدَّث دائماً، أما الأوزان الحية فتمر عبر بوابة candidates
+    scratch = {"weights": {}, "advisor_stats": state.setdefault("advisor_stats", {})}
+    learning.apply_closed_trades(scratch, closed_trades)
+
+
+def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
+            cycle="full", usd_egp=None):
+    """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
+
+    الدورتان تتعايشان: لكل منهما سجل أيام مستقل، ونسخة ما قبل اليوم (لإعادة التشغيل)
+    تخص الدورة الكاملة وحدها حتى لا تمسح دورة المنتصف مرجع الأمان."""
+    today = today or date.today().isoformat()
+    if state is None:
+        state = state_mod.load(mode) or broker.new_state(today)
+    days_key = "days" if cycle == "full" else "midday_days"
+
+    # 0) منع التنفيذ المكرر لنفس اليوم (لكل نوع دورة سجله)
+    if not force and any(day.get("date") == today for day in state.get(days_key, [])):
+        return {
+            "skipped": True,
+            "date": today,
+            "state": state,
+            "snapshot": snapshot,
+            "mode": mode,
+            "cycle": cycle,
+            "reason": "تم تشغيل هذه الدورة اليوم بالفعل. استخدم --force لإعادة التشغيل.",
+        }
+
+    # 0.2) إعادة التشغيل الصريحة للدورة الكاملة: العودة إلى حالة ما قبل اليوم
+    if force and cycle == "full":
+        pre = (state.get("pre_day") or {}).get(today)
+        if pre is not None:
+            intraday = [trade for trade in state.get("closed", [])
+                        if trade.get("intraday") and trade.get("closed") == today]
+            saved_pre = state.get("pre_day") or {}
+            state.clear()
+            state.update(copy.deepcopy(pre))
+            state["pre_day"] = saved_pre
+            state["days"] = [day for day in state.get("days", []) if day.get("date") != today]
+            _reapply_intraday(state, intraday, today)
+
+    # 0.3) نسخة من الحالة قبل أي تعديل، حتى يكون --force آمناً (الدورة الكاملة فقط)
+    if cycle == "full":
+        pre_day = state.setdefault("pre_day", {})
+        pre_day[today] = copy.deepcopy({key: value for key, value in state.items() if key != "pre_day"})
+        for old in sorted(pre_day)[:-5]:
+            pre_day.pop(old, None)
+
+    if usd_egp:
+        board = state.setdefault("scoreboard", {})
+        board["usd_egp"] = round(float(usd_egp), 4)
+        board["usd_egp_date"] = today
+
+    # 0.5) صلاحية البيانات
+    mark_stale(snapshot, today)
+
+    # 0.6) بيانات التمركز والمشاعر (عامة، بلا مفاتيح، تفشل بهدوء ولا توقف الدورة)
+    if snapshot.get("source") == "live" and os.environ.get("TB_POSITIONING", "on").strip().lower() not in ("off", "0", "false"):
+        snapshot["positioning"] = positioning.get()
+
+    # 1) إدارة المراكز المفتوحة أولاً (وقف، هدف، مدة)
+    closed_today = broker.manage_positions(state, snapshot, today)
+
+    # 2) التعلم من نتائج الصفقات المغلقة
+    _update_stats_only(state, closed_today)
+    candidates.consider(state, today)
+    lessons.record_closed(state, closed_today, today)
+
+    # 3) آراء المستشارين: قواعد حتمية، ثم النموذج لمن هو مفعّل
+    if knowledge.enabled():
+        state.setdefault("knowledge", {"enabled_since": today})
+    opinions = advisors.collect_opinions(snapshot, state)
+    for advisor_id, items in strategies.strategy_opinions(snapshot, state).items():
+        opinions[advisor_id] = items
+    model_status = _model_status(client)
+    if client is not None and client.available:
+        advisor_ids = client.config.advisors or config.MODEL["default_advisors"]
+        advisor_ids = [advisor_id for advisor_id in advisor_ids if advisor_id in model_advisors.REMITS]
+        model_opinions, statuses = model_advisors.model_opinions(client, snapshot, state, advisor_ids)
+        for advisor_id, items in model_opinions.items():
+            opinions[advisor_id] = items
+        model_status["advisors"] = statuses
+
+    # 3.5) تقييم يومي لكل مستشار (قياس فقط، لا يغيّر القرار)
+    scoring.update(state, snapshot, today)
+    scoring.record(state, opinions, snapshot, today)
+
+    # 4) القرار: مدير النموذج إن فعّل، وإلا القواعد الحتمية
+    decisions = None
+    if client is not None and client.available and client.config.controller:
+        decisions, controller_status = controller.model_decisions(client, snapshot, state, opinions, today)
+        model_status["controller"] = controller_status
+    if decisions is None:
+        decisions = panel.decide(snapshot, state, opinions, today)
+        if model_status["controller"] is None:
+            model_status["controller"] = {"used": False, "rejected": [],
+                                          "error": "المدير بالنموذج غير مفعّل؛ استُخدمت القواعد الحتمية"}
+    if client is not None:
+        model_status["calls"] = client.calls
+        model_status["errors"] = client.failures
+
+    # 5) التنفيذ الورقي (مركز واحد لكل رمز)
+    held = {position["symbol"] for position in state["positions"]}
+    executed = []
+    blocked_by_lesson = []
+    for decision in decisions:
+        if decision.action not in ("BUY", "SELL") or decision.symbol in held:
+            continue
+        entry = snapshot["symbols"].get(decision.symbol)
+        if not entry:
+            continue
+        side = "short" if decision.action == "SELL" else "long"
+        if lessons.is_blocked(state, decision.symbol, side, today):
+            blocked_by_lesson.append(decision.symbol)
+            continue
+        position = broker.open_position(state, decision, entry["price"], today, decision.votes)
+        if position:
+            executed.append(position)
+            held.add(decision.symbol)
+
+    # 6) تقييم المحفظة
+    broker.mark_markets(state, snapshot)
+    by_currency = currency_totals(state, snapshot)
+
+    # 7) تسجيل اليوم
+    day_record = {
+        "date": today,
+        "mode": mode,
+        "cycle": cycle,
+        "source": snapshot.get("source", "unknown"),
+        "equity_by_currency": {code: round(value, 2) for code, value in by_currency.items()},
+        "closed": closed_today,
+        "executed": [{"symbol": p["symbol"], "side": p.get("side", "long"), "qty": round(p["qty"], 6),
+                      "entry": round(p["entry"], 4), "stop": round(p["stop"], 4)} for p in executed],
+        "decisions": [{"symbol": d.symbol, "action": d.action, "score": round(d.net_score, 3),
+                       "notional": round(d.notional, 2), "reason": d.reason} for d in decisions],
+        "missing": [item["symbol"] for item in snapshot.get("errors", [])],
+        "blocked_by_lesson": blocked_by_lesson,
+        "model": {"configured": model_status["configured"], "calls": model_status["calls"],
+                  "controller_used": bool((model_status.get("controller") or {}).get("used"))},
+    }
+    state.setdefault(days_key, []).append(day_record)
+    if cycle == "full":
+        learning_view.snapshot(state, today)
+        state.setdefault("equity_history", []).append(
+            {"date": today, "by_currency": day_record["equity_by_currency"]})
+
+    result = {
+        "skipped": False,
+        "date": today,
+        "mode": mode,
+        "cycle": cycle,
+        "snapshot": snapshot,
+        "state": state,
+        "opinions": opinions,
+        "decisions": decisions,
+        "executed": executed,
+        "closed": closed_today,
+        "equity_by_currency": by_currency,
+        "equity_total": by_currency.get("EGP", 0.0) + by_currency.get("USD", 0.0),
+        "model_status": model_status,
+    }
+
+    if save:
+        state_mod.save(state, mode)
+        report.write_reports(result, mode, cycle=cycle)
+
+    return result
+
+
+def currency_totals(state, snapshot):
+    """إجمالي المحفظة لكل عملة على حدة. لا نخلط الجنيه بالدولار."""
+    totals = {}
+    for market, spec in config.MARKETS.items():
+        code = spec["currency"]
+        totals[code] = totals.get(code, 0.0) + broker.market_equity(state, market, snapshot)
+    return totals
+
+
+def equity_summary(state, snapshot):
+    rows = []
+    for market, spec in config.MARKETS.items():
+        cash = state["markets"][market]["cash"]
+        value = broker.market_equity(state, market, snapshot) - cash
+        rows.append({
+            "market": market,
+            "name": spec["name_ar"],
+            "currency": spec["currency"],
+            "cash": round(cash, 2),
+            "positions": round(value, 2),
+            "equity": round(cash + value, 2),
+        })
+    return rows

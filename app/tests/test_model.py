@@ -1,0 +1,238 @@
+"""اختبارات طبقة النموذج بمزود وهمي (بدون أي اتصال شبكي أو استدعاء مدفوع)."""
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from tb import broker, config, controller, engine, model, model_advisors, report  # noqa: E402
+
+
+class FakeTransport:
+    """بديل الشبكة: يعيد ردوداً مُعدّة مسبقاً ويسجل كل استدعاء."""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def __call__(self, url, headers, payload, timeout):
+        self.calls.append({"url": url, "headers": dict(headers), "payload": payload})
+        item = self.responses.pop(0) if self.responses else {"error": "no response"}
+        if isinstance(item, Exception):
+            raise item
+        content = item if isinstance(item, str) else json.dumps(item, ensure_ascii=False)
+        return {"choices": [{"message": {"content": content}}]}
+
+
+def make_client(responses, advisors=("technical",), controller_on=False):
+    cfg = model.ModelConfig(api_key="test-key", base_url="https://example.invalid/v1", model="test-model",
+                            advisors=list(advisors), controller=controller_on)
+    transport = FakeTransport(responses)
+    return model.ModelClient(cfg, transport=transport), transport
+
+
+def sample_snapshot():
+    from tb import data
+    return data.sample_snapshot(data.sample_length() - 1)
+
+
+class TestConfiguration(unittest.TestCase):
+    def test_unconfigured_does_not_call(self):
+        cfg = model.ModelConfig()
+        self.assertFalse(cfg.configured)
+        client = model.ModelClient(cfg, transport=FakeTransport([]))
+        with self.assertRaises(model.ModelError):
+            client.complete_json("sys", "user")
+        self.assertEqual(client.calls, 0)
+
+    def test_from_env_reads_names_only(self):
+        cfg = model.ModelConfig.from_env({
+            "TB_MODEL_API_KEY": "k", "TB_MODEL_NAME": "m", "TB_MODEL_ADVISORS": "technical, global",
+            "TB_MODEL_CONTROLLER": "1",
+        })
+        self.assertTrue(cfg.configured)
+        self.assertEqual(cfg.advisors, ["technical", "global"])
+        self.assertTrue(cfg.controller)
+
+    def test_missing_name_reports_what_is_missing(self):
+        cfg = model.ModelConfig.from_env({"TB_MODEL_API_KEY": "k"})
+        self.assertFalse(cfg.configured)
+        self.assertIn("TB_MODEL_NAME", cfg.status_ar)
+
+
+class TestValidation(unittest.TestCase):
+    def test_valid_opinion(self):
+        payload = {"advisor": "technical", "stance": 0.6, "confidence": 0.7, "reason": "اتجاه صاعد واضح على المتوسطات"}
+        stance, confidence, reason = model.validate_opinion(payload, "BTCUSDT", {"technical"})
+        self.assertAlmostEqual(stance, 0.6)
+        self.assertAlmostEqual(confidence, 0.7)
+        self.assertIn("صاعد", reason)
+
+    def test_abstain_payload(self):
+        stance, reason = model.validate_opinion({"abstain": True, "reason": "لا تكفي البيانات"}, "X", {"technical"})
+        self.assertIsNone(stance)
+        self.assertEqual(reason, "لا تكفي البيانات")
+
+    def test_out_of_range_stance_rejected(self):
+        with self.assertRaises(model.ModelError):
+            model.validate_opinion({"stance": 4, "confidence": 0.5, "reason": "سبب طويل بما يكفي"}, "X", {"technical"})
+
+    def test_short_reason_rejected(self):
+        with self.assertRaises(model.ModelError):
+            model.validate_opinion({"stance": 0.2, "confidence": 0.5, "reason": "تم"}, "X", {"technical"})
+
+    def test_unknown_advisor_rejected(self):
+        with self.assertRaises(model.ModelError):
+            model.validate_opinion({"advisor": "hacker", "stance": 0.2, "confidence": 0.5,
+                                    "reason": "سبب طويل بما يكفي"}, "X", {"technical"})
+
+    def test_decision_limits(self):
+        with self.assertRaises(model.ModelError):
+            model.validate_decision({"symbol": "BTCUSDT", "action": "BUY", "size_pct": 25,
+                                     "stop_pct": 3, "reason": "سبب طويل بما يكفي"}, {"BTCUSDT"})
+        with self.assertRaises(model.ModelError):
+            model.validate_decision({"symbol": "BTCUSDT", "action": "BUY", "size_pct": 5,
+                                     "stop_pct": 0.2, "reason": "سبب طويل بما يكفي"}, {"BTCUSDT"})
+        with self.assertRaises(model.ModelError):
+            model.validate_decision({"symbol": "DOGE", "action": "BUY", "size_pct": 5,
+                                     "stop_pct": 3, "reason": "سبب طويل بما يكفي"}, {"BTCUSDT"})
+
+    def test_decision_clean(self):
+        clean = model.validate_decision({"symbol": "BTCUSDT", "action": "SELL", "size_pct": 8,
+                                         "stop_pct": 3.5, "reason": "كسر الاتجاه الصاعد"}, {"BTCUSDT"})
+        self.assertEqual(clean["action"], "SELL")
+        self.assertAlmostEqual(clean["size_pct"], 0.08)
+        self.assertAlmostEqual(clean["stop_pct"], 0.035)
+
+
+class TestModelAdvisorCalls(unittest.TestCase):
+    def test_opinion_used_when_valid(self):
+        client, transport = make_client([{"advisor": "technical", "stance": 0.5, "confidence": 0.6,
+                                          "reason": "المتوسط القصير أعلى من الطويل"}])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertTrue(status.ok)
+        self.assertIsNotNone(opinion)
+        self.assertGreater(opinion.stance, 0)
+        self.assertEqual(len(transport.calls), 1)
+        self.assertIn("Authorization", transport.calls[0]["headers"])
+
+    def test_retry_then_abstain_on_bad_json(self):
+        client, transport = make_client(["هذا ليس JSON", {"stance": 9, "confidence": 1, "reason": "سبب طويل بما يكفي"}])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertFalse(status.ok)
+        self.assertEqual(status.attempts, 2)
+        self.assertEqual(opinion.stance, 0.0)
+        self.assertIn("تعذر", opinion.reason)
+        self.assertEqual(len(transport.calls), 2)
+
+    def test_recovers_on_second_attempt(self):
+        client, transport = make_client(["نص غير صالح",
+                                         {"advisor": "technical", "stance": -0.4, "confidence": 0.5,
+                                          "reason": "كسر دعم مهم على الشارت"}])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertTrue(status.ok)
+        self.assertEqual(status.attempts, 2)
+        self.assertLess(opinion.stance, 0)
+
+    def test_missing_data_abstains_without_calling(self):
+        client, transport = make_client([{"stance": 0.5, "confidence": 0.5, "reason": "سبب طويل بما يكفي"}])
+        snapshot = {"symbols": {}, "errors": []}
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", snapshot)
+        self.assertFalse(status.ok)
+        self.assertEqual(len(transport.calls), 0)
+        self.assertEqual(opinion.stance, 0.0)
+
+
+class TestControllerFallback(unittest.TestCase):
+    def test_invalid_decisions_fall_back(self):
+        bad = {"decisions": [{"symbol": "BTCUSDT", "action": "BUY", "size_pct": 90, "stop_pct": 1,
+                              "reason": "سبب طويل بما يكفي"}]}
+        client, _ = make_client([bad], advisors=("technical",), controller_on=True)
+        state = broker.new_state("2026-12-01")
+        snapshot = sample_snapshot()
+        from tb import advisors as adv
+        opinions = adv.collect_opinions(snapshot, state)
+        decisions, status = controller.model_decisions(client, snapshot, state, opinions, "2026-12-01")
+        self.assertIsNone(decisions)
+        self.assertFalse(status["used"])
+        self.assertTrue(status["rejected"])
+
+    def test_valid_decision_used(self):
+        good = {"decisions": [{"symbol": "BTCUSDT", "action": "BUY", "size_pct": 5, "stop_pct": 3,
+                               "reason": "اتجاه صاعد مع اتفاق المستشارين"}]}
+        client, _ = make_client([good], advisors=("technical",), controller_on=True)
+        state = broker.new_state("2026-12-01")
+        snapshot = sample_snapshot()
+        from tb import advisors as adv
+        opinions = adv.collect_opinions(snapshot, state)
+        decisions, status = controller.model_decisions(client, snapshot, state, opinions, "2026-12-01")
+        self.assertIsNotNone(decisions)
+        self.assertTrue(status["used"])
+        decision = [d for d in decisions if d.symbol == "BTCUSDT"][0]
+        self.assertEqual(decision.action, "BUY")
+        self.assertLessEqual(decision.notional, state["markets"]["crypto"]["equity"] * config.RISK["max_position_pct"] + 1e-6)
+
+
+class TestEngineWithModel(unittest.TestCase):
+    def test_report_marks_model_used(self):
+        responses = [{"advisor": "technical", "stance": 0.6, "confidence": 0.7,
+                      "reason": "اتجاه صاعد على المتوسطات"}] * 12
+        client, transport = make_client(responses, advisors=("technical",), controller_on=False)
+        snapshot = sample_snapshot()
+        day = snapshot["symbols"]["BTCUSDT"]["history"][-1]["date"]
+        state = broker.new_state(day)
+        result = engine.run_day(snapshot, today=day, state=state, mode="demo", client=client, save=False)
+        self.assertTrue(result["model_status"]["configured"])
+        self.assertTrue(transport.calls)
+        text = report.build_markdown(result)
+        self.assertIn("حالة طبقة النموذج", text)
+        self.assertIn("النموذج مهيأ", text)
+
+    def test_report_marks_rules_only_when_unconfigured(self):
+        client, transport = make_client([], advisors=())
+        client.config.api_key = None
+        snapshot = sample_snapshot()
+        day = snapshot["symbols"]["BTCUSDT"]["history"][-1]["date"]
+        state = broker.new_state(day)
+        result = engine.run_day(snapshot, today=day, state=state, mode="demo", client=client, save=False)
+        self.assertFalse(result["model_status"]["configured"])
+        self.assertEqual(transport.calls, [])
+        text = report.build_markdown(result)
+        self.assertIn("غير مهيأ", text)
+        self.assertIn("قواعد حتمية", text)
+
+
+class TestRateLimit(unittest.TestCase):
+    def test_429_stops_further_calls_and_run_falls_back_to_rules(self):
+        client, transport = make_client([model.RateLimitError("429")] * 30, advisors=("technical", "egx", "global"))
+        snapshot = sample_snapshot()
+        day = snapshot["symbols"]["BTCUSDT"]["history"][-1]["date"]
+        state = broker.new_state(day)
+        result = engine.run_day(snapshot, today=day, state=state, mode="demo", client=client, save=False)
+        self.assertTrue(client.rate_limited)
+        self.assertEqual(len(transport.calls), 1)  # بعد أول 429 لا استدعاء آخر
+        self.assertTrue(result["decisions"])      # التشغيل اكتمل بالقواعد
+        self.assertTrue(result["model_status"]["errors"])
+
+    def test_http_429_maps_to_rate_limit_error(self):
+        import io
+        import urllib.error
+        import urllib.request
+        original = urllib.request.urlopen
+
+        def boom(*args, **kwargs):
+            raise urllib.error.HTTPError("https://x.invalid", 429, "Too Many", {}, io.BytesIO(b""))
+
+        urllib.request.urlopen = boom
+        try:
+            with self.assertRaises(model.RateLimitError):
+                model._http_transport("https://x.invalid", {}, {}, 1)
+        finally:
+            urllib.request.urlopen = original
+
+
+if __name__ == "__main__":
+    unittest.main()

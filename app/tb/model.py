@@ -1,0 +1,226 @@
+"""طبقة النموذج اللغوي: عميل قابل للتهيئة، ومخرجات منظمة يتم التحقق منها.
+
+لا يوجد أي مفتاح داخل هذا الملف أو داخل المشروع. التهيئة تأتي من متغيرات البيئة فقط:
+
+    TB_MODEL_API_KEY   مفتاح المزود (لا يُكتب في أي ملف داخل المشروع)
+    TB_MODEL_BASE_URL  عنوان واجهة متوافقة مع OpenAI (افتراضياً api.openai.com/v1)
+    TB_MODEL_NAME      اسم النموذج، مثل gpt-4.1-mini أو أي نموذج محلي
+    TB_MODEL_ADVISORS  قائمة المستشارين الذين يستخدمون النموذج (اختياري)
+    TB_MODEL_CONTROLLER 1 لتفعيل المراجع/المدير بالنموذج (اختياري)
+
+بدون TB_MODEL_API_KEY وTB_MODEL_NAME يبقى البرنامج في وضع القواعد فقط، ويعلن ذلك صراحةً.
+"""
+
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional
+
+from . import config
+
+
+class ModelError(Exception):
+    """خطأ في التهيئة أو في استجابة النموذج."""
+
+
+class RateLimitError(ModelError):
+    """المزود طلب التمهل (HTTP 429). يوقف باقي استدعاءات هذا التشغيل ويعود البرنامج للقواعد."""
+
+
+@dataclass
+class ModelConfig:
+    api_key: Optional[str] = None
+    base_url: str = "https://api.openai.com/v1"
+    model: Optional[str] = None
+    timeout: int = 45
+    temperature: float = 0.2
+    advisors: List[str] = field(default_factory=list)
+    controller: bool = False
+
+    @property
+    def configured(self):
+        return bool(self.api_key and self.model)
+
+    @property
+    def status_ar(self):
+        if self.configured:
+            return "مهيأ: النموذج %s" % self.model
+        missing = []
+        if not self.api_key:
+            missing.append("TB_MODEL_API_KEY")
+        if not self.model:
+            missing.append("TB_MODEL_NAME")
+        return "غير مهيأ، ينقص: %s" % " و".join(missing)
+
+    @classmethod
+    def from_env(cls, env=None):
+        env = env or os.environ
+        advisors = [item.strip() for item in (env.get("TB_MODEL_ADVISORS") or "").split(",") if item.strip()]
+        return cls(
+            api_key=env.get("TB_MODEL_API_KEY") or None,
+            base_url=(env.get("TB_MODEL_BASE_URL") or "https://api.openai.com/v1").rstrip("/"),
+            model=env.get("TB_MODEL_NAME") or None,
+            advisors=advisors,
+            controller=(env.get("TB_MODEL_CONTROLLER") or "").strip() in ("1", "true", "yes"),
+        )
+
+
+def _http_transport(url, headers, payload, timeout):
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    request = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            raise RateLimitError("المزود طلب التمهل (HTTP 429): حد الاستخدام المجاني أو معدل الطلبات") from exc
+        raise ModelError("المزود رفض الطلب (HTTP %s)" % exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise ModelError("تعذر الوصول إلى المزود: %s" % exc) from exc
+    except ValueError as exc:
+        raise ModelError("استجابة غير صالحة من المزود") from exc
+
+
+def extract_json(text):
+    """يستخرج أول كائن JSON من نص النموذج، ويرفض ما ليس JSON."""
+    if not isinstance(text, str) or not text.strip():
+        raise ModelError("النموذج أرجع نصاً فارغاً")
+    cleaned = text.strip()
+    cleaned = re.sub(r"^```(?:json)?", "", cleaned).strip()
+    cleaned = re.sub(r"```$", "", cleaned).strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        raise ModelError("النموذج لم يرجع كائن JSON")
+    try:
+        return json.loads(cleaned[start:end + 1])
+    except ValueError as exc:
+        raise ModelError("JSON غير صالح من النموذج") from exc
+
+
+class ModelClient:
+    """عميل واحد لكل تشغيل. يحصي الاستدعاءات ويسجل الأخطاء بدل إسقاط التشغيل."""
+
+    def __init__(self, model_config: ModelConfig, transport: Optional[Callable] = None):
+        self.config = model_config
+        self._transport = transport or _http_transport
+        self.calls = 0
+        self.failures: List[str] = []
+        self.rate_limited = False
+        self.max_calls = config.MODEL["max_calls_per_run"]
+
+    @property
+    def available(self):
+        return self.config.configured
+
+    def complete_json(self, system_prompt, user_prompt):
+        try:
+            return self._complete_json(system_prompt, user_prompt)
+        except ModelError as exc:
+            if len(self.failures) < 50:
+                self.failures.append(str(exc))
+            raise
+
+    def _complete_json(self, system_prompt, user_prompt):
+        if not self.available:
+            raise ModelError("النموذج غير مهيأ (%s)" % self.config.status_ar)
+        if self.rate_limited:
+            raise RateLimitError("تم إيقاف باقي استدعاءات هذا التشغيل بعد طلب التمهل من المزود (429)")
+        if self.calls >= self.max_calls:
+            raise ModelError("تم بلوغ حد استدعاءات النموذج في هذا التشغيل (%d)" % self.max_calls)
+
+        payload = {
+            "model": self.config.model,
+            "temperature": self.config.temperature,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer %s" % self.config.api_key,
+        }
+        self.calls += 1
+        url = "%s/chat/completions" % self.config.base_url
+        try:
+            response = self._transport(url, headers, payload, self.config.timeout)
+        except RateLimitError:
+            self.rate_limited = True
+            raise
+        try:
+            content = response["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise ModelError("استجابة المزود بلا محتوى متوقع") from exc
+        return extract_json(content)
+
+
+# ---------------------------------------------------------------------------
+# التحقق من المخرجات
+# ---------------------------------------------------------------------------
+ALLOWED_ACTIONS = {"BUY", "SELL", "HOLD"}
+
+
+def _as_float(value, name):
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ModelError("قيمة %s ليست رقماً" % name) from exc
+    if number != number:  # NaN
+        raise ModelError("قيمة %s غير صالحة" % name)
+    return number
+
+
+def validate_opinion(payload, symbol, advisors_allowed):
+    """يتحقق من رأي مستشار واحد. يرجع (stance, confidence, reason) أو يرفع ModelError."""
+    if not isinstance(payload, dict):
+        raise ModelError("رأي المستشار ليس كائناً")
+    if payload.get("abstain"):
+        reason = str(payload.get("reason") or "امتناع من النموذج").strip()
+        return None, reason
+    advisor = str(payload.get("advisor") or "").strip()
+    if advisor and advisor not in advisors_allowed:
+        raise ModelError("اسم مستشار غير معروف: %s" % advisor)
+    stance = _as_float(payload.get("stance"), "stance")
+    confidence = _as_float(payload.get("confidence"), "confidence")
+    if not -1.0 <= stance <= 1.0:
+        raise ModelError("الرأي خارج المدى المسموح")
+    if not 0.0 <= confidence <= 1.0:
+        raise ModelError("الثقة خارج المدى المسموح")
+    reason = str(payload.get("reason") or "").strip()
+    if len(reason) < 8:
+        raise ModelError("سبب القرار قصير جداً أو مفقود")
+    if len(reason) > 600:
+        reason = reason[:600]
+    return stance, confidence, reason
+
+
+def validate_decision(payload, symbols_allowed):
+    """يتحقق من قرار مدير واحد. يرجع dict منقّى أو يرفع ModelError."""
+    if not isinstance(payload, dict):
+        raise ModelError("القرار ليس كائناً")
+    symbol = str(payload.get("symbol") or "").strip()
+    if symbol not in symbols_allowed:
+        raise ModelError("رمز غير مسموح في القرار: %s" % symbol)
+    action = str(payload.get("action") or "").strip().upper()
+    if action not in ALLOWED_ACTIONS:
+        raise ModelError("إجراء غير مسموح: %s" % action)
+    if action == "HOLD":
+        return {"symbol": symbol, "action": "HOLD", "size_pct": 0.0, "stop_pct": 0.0,
+                "reason": str(payload.get("reason") or "انتظار").strip()[:600]}
+
+    size_pct = _as_float(payload.get("size_pct"), "size_pct")
+    stop_pct = _as_float(payload.get("stop_pct"), "stop_pct")
+    if not 0.0 < size_pct <= config.RISK["max_position_pct"] * 100:
+        raise ModelError("حجم الصفقة خارج الحدود (%s%%)" % size_pct)
+    if not config.RISK["min_stop_pct"] * 100 <= stop_pct <= config.RISK["max_stop_pct"] * 100:
+        raise ModelError("وقف الخسارة خارج الحدود (%s%%)" % stop_pct)
+    reason = str(payload.get("reason") or "").strip()
+    if len(reason) < 8:
+        raise ModelError("سبب القرار قصير جداً أو مفقود")
+    return {"symbol": symbol, "action": action, "size_pct": size_pct / 100.0,
+            "stop_pct": stop_pct / 100.0, "reason": reason[:600]}

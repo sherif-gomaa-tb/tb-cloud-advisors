@@ -1,0 +1,53 @@
+name: cloud-advisor-cycle
+# نسخة سحابية تجريبية. ورقية فقط. حساب منفصل عن تطبيق الويندوز.
+on:
+  schedule:
+    - cron: '11 11 * * *'   # دورة منتصف اليوم (~1 م القاهرة، التأخير وارد)
+    - cron: '7 17 * * *'    # الدورة اليومية (~7 م القاهرة، التأخير وارد)
+  workflow_dispatch:
+    inputs:
+      cycle:
+        description: daily or midday
+        default: daily
+      dry:
+        description: true = test run on a copy, state not saved
+        default: 'false'
+permissions:
+  contents: write
+concurrency:
+  group: cloud-cycle
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run cycle
+        env:
+          TB_MODEL_API_KEY: ${{ secrets.TB_MODEL_API_KEY }}
+          TB_MODEL_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          TB_MODEL_NAME: gemini-3.5-flash-lite
+          TB_STATE_DIR: ${{ github.workspace }}/state
+          TB_REPORT_DIR: ${{ github.workspace }}/reports
+          TB_CLOUD: '1'
+          TB_WALLET_ADDRESSES: |
+            18yK5883vrZqSZnJqRzgsH9wVajRe1ZoAK
+            15ZeRmrru6YP4WuLu98NT3DyJ3MUWVpTAt
+            1B7LGVUrzEvpv5BAee5HLucQWXoW2q4d9E
+            bc1q5mmdx62wkkqacs6umkcmy3nclg9v0mtxqldejt
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          INPUT_CYCLE: ${{ github.event.inputs.cycle }}
+          DRY: ${{ github.event.inputs.dry }}
+        run: python3 cloud_run.py
+      - name: Commit state
+        if: ${{ github.event.inputs.dry != 'true' }}
+        run: |
+          git config user.name "cloud-advisors"
+          git config user.email "cloud-advisors@users.noreply.github.com"
+          git add -A state reports status
+          git diff --cached --quiet || (git commit -m "cycle state $(date -u +%FT%TZ)" && git pull --rebase && git push)

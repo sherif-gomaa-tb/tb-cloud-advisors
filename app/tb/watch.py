@@ -1,0 +1,217 @@
+"""مراقبة العملات الرقمية كل 15 دقيقة: أسعار فقط وسجل يومي لحظي.
+
+لا قواعد دخول ولا خروج هنا بعد. هذه الوحدة تجلب السعر اللحظي من مصدر عام (Coinbase)،
+وتحفظه في سجل محلي، وتحسب تغيراً وصفياً (ساعة و24 ساعة) للعرض فقط.
+ورقي بالكامل: لا مفاتيح ولا حسابات ولا تنفيذ."""
+import json
+import os
+import tempfile
+from datetime import date, datetime, timedelta, timezone
+
+from . import arbitrage, broker, candidates, config, data, lessons, strategies, wallets, state as state_mod
+
+SYMBOLS = tuple(config.MARKETS["crypto"]["symbols"])
+KEEP_DAYS = 7
+MIN_GAP_SECONDS = 300
+FILE_NAME = "crypto_watch.json"
+
+
+def _base():
+    return os.environ.get("TB_COINBASE_BASE") or "https://api.exchange.coinbase.com"
+
+
+def _path():
+    return config.STATE_DIR / FILE_NAME
+
+
+def load():
+    path = _path()
+    if not path.exists():
+        return {"version": 1, "points": [], "last_error": None}
+    try:
+        with path.open(encoding="utf-8") as handle:
+            doc = json.load(handle)
+        if not isinstance(doc.get("points"), list):
+            raise ValueError("bad")
+        return doc
+    except (ValueError, OSError):
+        return {"version": 1, "points": [], "last_error": "ملف المراقبة تالف، بدأت سجلاً جديداً"}
+
+
+def save(doc):
+    path = _path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False, dir=str(path.parent))
+    try:
+        json.dump(doc, handle, ensure_ascii=False)
+        handle.flush()
+        os.fsync(handle.fileno())
+    finally:
+        handle.close()
+    os.replace(handle.name, path)
+
+
+def fetch_prices():
+    """يرجع (أسعار، أخطاء). الفشل الجزئي مسموح ولا يُخمَّن أي سعر ناقص."""
+    prices, errors = {}, {}
+    for symbol in SYMBOLS:
+        product = data.COINBASE_MAP[symbol]
+        try:
+            row = data._http_json("%s/products/%s/ticker" % (_base(), product), timeout=15)
+            price = float(row["price"])
+            if not price > 0:
+                raise data.DataError("سعر غير صالح")
+            prices[symbol] = price
+        except (data.DataError, KeyError, TypeError, ValueError) as exc:
+            errors[symbol] = str(exc)[:120]
+    return prices, errors
+
+
+def _parse(ts):
+    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+
+
+def change_since(points, symbol, now, hours):
+    """التغير النسبي مقارنة بأقرب نقطة قبل الفترة المطلوبة. None إن لم يوجد سجل كافٍ."""
+    cutoff = now - timedelta(hours=hours)
+    last = points[-1]["prices"].get(symbol) if points else None
+    base = None
+    for point in points:
+        if _parse(point["ts"]) <= cutoff and symbol in point["prices"]:
+            base = point["prices"][symbol]
+    if base is None or last is None or base <= 0:
+        return None
+    return round(last / base - 1.0, 4)
+
+
+def manage_open_crypto(prices, today=None, now=None, wait=40.0):
+    """يطبّق وقف الخسارة والهدف الحاليين فقط على مراكز العملات الرقمية المفتوحة في الدفتر الورقي الحي.
+
+    لا دخول جديد هنا، ولا تغيير للوقف أو الهدف، ولا شرط مدة الاحتفاظ (يبقى للدورة اليومية).
+    نفس منطق الإغلاق والرسوم والانزلاق المستخدم في الدورة اليومية."""
+    from . import engine  # تجنب الاستيراد الدائري
+    today = today or date.today().isoformat()
+    now = now or datetime.now(timezone.utc)
+    with state_mod.lock("live", wait=wait):
+        state = state_mod.load("live")
+        if not state:
+            return []
+        closed = []
+        grid_events = strategies.grid_update(state, prices, now)
+        for position in list(state.get("positions", [])):
+            if position.get("market") != "crypto":
+                continue
+            price = prices.get(position["symbol"])
+            if not price:
+                continue
+            side = position.get("side", "long")
+            reason = trigger = None
+            if side == "short":
+                if price >= position["stop"]:
+                    reason, trigger = "وقف الخسارة", position["stop"]
+                elif price <= position["target"]:
+                    reason, trigger = "الهدف", position["target"]
+            elif price <= position["stop"]:
+                reason, trigger = "وقف الخسارة", position["stop"]
+            elif price >= position["target"]:
+                reason, trigger = "الهدف", position["target"]
+            if reason:
+                record = broker.close_position(state, position, trigger, today, reason)
+                record["intraday"] = True
+                closed.append(record)
+        if not closed and not grid_events:
+            return []
+        if grid_events and not closed:
+            state_mod.save(state, "live")
+            return []
+        engine._update_stats_only(state, closed)
+        candidates.consider(state, today)
+        lessons.record_closed(state, closed, today)
+        snap = {"symbols": {sym: {"price": p} for sym, p in prices.items()}}
+        state["markets"]["crypto"]["equity"] = broker.market_equity(state, "crypto", snap)
+        log = state.setdefault("intraday_closed", [])
+        for record in closed:
+            log.append({"id": record["id"], "date": today, "ts": now.isoformat(), "symbol": record["symbol"],
+                        "reason": record["exit_reason"], "pnl": round(record["pnl"], 2),
+                        "r": round(record["r"], 2)})
+        del log[:-50]
+        state_mod.save(state, "live")
+        return closed
+
+
+def tick(now=None, force=False, fetch=None):
+    """فحص واحد. يرجع ملخصاً صغيراً للواجهة، ولا يرمي استثناء على فشل الشبكة."""
+    now = now or datetime.now(timezone.utc)
+    doc = load()
+    points = doc["points"]
+    if not force and points:
+        gap = (now - _parse(points[-1]["ts"])).total_seconds()
+        if gap < MIN_GAP_SECONDS:
+            return summary(doc, now, status="skipped", note="فحص حديث، لم أكرر")
+    prices, errors = (fetch or fetch_prices)()
+    if not prices:
+        doc["last_error"] = "تعذر جلب الأسعار: " + "; ".join("%s: %s" % kv for kv in errors.items())
+        doc["last_attempt"] = now.isoformat()
+        save(doc)
+        return summary(doc, now, status="failed", note=doc["last_error"])
+    points.append({"ts": now.isoformat(), "prices": {k: round(v, 6) for k, v in prices.items()}})
+    cutoff = now - timedelta(days=KEEP_DAYS)
+    points[:] = [p for p in points if _parse(p["ts"]) >= cutoff]
+    doc["last_error"] = ("أسعار ناقصة: " + "; ".join("%s: %s" % kv for kv in errors.items())) if errors else None
+    doc["last_attempt"] = now.isoformat()
+    save(doc)
+    result = summary(doc, now, status="partial" if errors else "ok")
+    try:
+        closed = manage_open_crypto(prices, now=now)
+    except (TimeoutError, OSError, ValueError, KeyError) as exc:
+        closed = []
+        result["note"] = "تعذرت مراجعة المراكز المفتوحة هذه المرة: %s" % str(exc)[:100]
+    result["closed_intraday"] = [{"symbol": r["symbol"], "reason": r["exit_reason"],
+                                  "pnl": round(r["pnl"], 2)} for r in closed]
+    # فروق المنصات والعناوين العامة: عرض فقط، وأي فشل فيها لا يفسد فحص الأسعار
+    try:
+        if os.environ.get("TB_ARBITRAGE", "on").strip().lower() not in ("off", "0", "false"):
+            arb = arbitrage.scan(now=now)
+            best = None
+            for row in arb["rows"]:
+                if best is None or row["gross_pct"] > best["gross_pct"]:
+                    best = row
+            result["arbitrage"] = {"checked_at": arb["checked_at"], "best_gross": best,
+                                   "errors": len(arb["errors"]), "paper_only": True}
+    except Exception as exc:  # noqa: BLE001 - مراقبة عرضية لا توقف الفحص
+        result["arbitrage"] = {"error": str(exc)[:100], "paper_only": True}
+    try:
+        wallet_result = wallets.tick()
+        if wallet_result.get("configured"):
+            result["wallets"] = {"count": len(wallet_result.get("results") or []),
+                                 "errors": len(wallet_result.get("errors") or []),
+                                 "results": [{"address": r["address"],
+                                              "balance_btc": round((r.get("balance_sats") or 0) / 1e8, 8),
+                                              "change_sats": r.get("change_sats")}
+                                             for r in wallet_result.get("results") or []]}
+    except Exception as exc:  # noqa: BLE001
+        result["wallets"] = {"error": str(exc)[:100]}
+    return result
+
+
+def summary(doc, now, status="ok", note=None):
+    points = doc.get("points", [])
+    last = points[-1] if points else None
+    out = {
+        "status": status,
+        "note": note or doc.get("last_error"),
+        "last_ts": last["ts"] if last else None,
+        "points": len(points),
+        "since_ts": points[0]["ts"] if points else None,
+        "coins": [],
+        "paper_only": True,
+    }
+    for symbol in SYMBOLS:
+        price = last["prices"].get(symbol) if last else None
+        out["coins"].append({
+            "symbol": symbol,
+            "price": price,
+            "h1": change_since(points, symbol, now, 1) if last else None,
+            "h24": change_since(points, symbol, now, 24) if last else None,
+        })
+    return out
