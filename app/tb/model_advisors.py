@@ -26,6 +26,26 @@ WINDOW_START = (2026, 12, 1)
 WINDOW_END = (2026, 12, 30)
 
 
+_REVIEW = {"text": ""}
+
+
+def review_text(state, today=None):
+    """مراجعة يومية لما كُتب للنظام: الدروس وسجل الأخطاء والتقييم. نص يُضاف للتعليمات الحالية، لا نداءات إضافية."""
+    lessons = [l for l in (state.get("lessons") or []) if l.get("until", "") >= (today or "")]
+    mistakes = (state.get("mistakes") or [])[-3:]
+    parts = []
+    if lessons:
+        parts.append("دروس نشطة: " + "؛ ".join("%s %s حتى %s" % (l.get("symbol"), l.get("side"), l.get("until")) for l in lessons[:5]))
+    else:
+        parts.append("لا دروس نشطة الآن.")
+    if mistakes:
+        parts.append("آخر الأخطاء: " + "؛ ".join("%s %s بنتيجة %.2f R" % (m.get("symbol"), m.get("side"), m.get("r") or 0.0) for m in mistakes))
+    scores = state.get("daily_scores") or {}
+    done = sum(v.get("n", 0) for v in scores.values())
+    parts.append("آراء مقيَّمة حتى الآن: %d. راجع قواعدك ودروسك وأخطاءك والملاحظات المرجعية قبل أن تجيب." % done)
+    return "\n".join(parts)
+
+
 def window_note(today=None):
     """سطر النافذة الزمنية: 30 يوما من 1 إلى 30 ديسمبر 2026. معلومة فقط ولا تغيّر المخاطر."""
     import datetime
@@ -36,7 +56,8 @@ def window_note(today=None):
     left = max(0, (end - d).days)
     return ("\n\nنافذة العمل: 30 يوما فقط من 1 إلى 30 ديسمبر 2026. اليوم رقم %d، ومتبقي %d يوما. "
             "الهدف المعلن: إتقان تداول العملات الرقمية خلال هذه النافذة، والتركيز عليها لا على الأسهم. الغرض أن يكون رأيك واضحا ومبنيا على الأرقام في كل مرة ليتعلم المجلس بسرعة. "
-            "لا ترفع المخاطرة ولا تتجاوز أي حد بسبب ضيق الوقت، وإذا لم تكف البيانات امتنع." % (day, left))
+            "لا ترفع المخاطرة ولا تتجاوز أي حد بسبب ضيق الوقت، وإذا لم تكف البيانات امتنع." % (day, left)
+            + ("\n\nمراجعة اليوم:\n" + _REVIEW["text"] if _REVIEW["text"] else ""))
 
 
 # كل مستشار يغطي رموز سوقه فقط
@@ -149,6 +170,17 @@ def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dic
     """آراء كل المستشارين المفعّلين بالنموذج، مع سجل الحالة."""
     opinions: Dict[str, List[advisors.Opinion]] = {}
     statuses: List[dict] = []
+    import datetime as _dt
+    _d = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date()
+    _REVIEW["text"] = review_text(state, _d.isoformat())
+    _start = _dt.date(*WINDOW_START)
+    state["window_review"] = {"date": _d.isoformat(), "day": max(1, (_d - _start).days + 1),
+                              "left": max(0, (_dt.date(*WINDOW_END) - _d).days),
+                              "goal": "إتقان تداول العملات الرقمية",
+                              "lessons_active": len([l for l in (state.get("lessons") or []) if l.get("until", "") >= _d.isoformat()]),
+                              "mistakes_logged": len(state.get("mistakes") or []),
+                              "notes_enabled": bool(state.get("knowledge")),
+                              "sent_in_calls": True}
     for advisor_id in advisor_ids:
         if advisor_id not in REMITS:
             continue
