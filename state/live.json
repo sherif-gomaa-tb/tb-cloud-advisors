@@ -16,36 +16,11 @@
       "equity": 5988.992352806935
     },
     "crypto": {
-      "cash": 3611.155779672969,
-      "equity": 4053.5540533254116
+      "cash": 4058.6207930626665,
+      "equity": 4058.6207930626665
     }
   },
   "positions": [
-    {
-      "id": 3,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "DOGEUSDT",
-      "qty": 7404.006205445799,
-      "entry": 0.05417707499999999,
-      "stop": 0.05172279381781291,
-      "target": 0.05908563736437415,
-      "opened": "2026-12-03",
-      "cost": 401.52852689239535,
-      "notional": 401.12739949290244,
-      "risk_amount": 18.171513102821997,
-      "score": 0.408,
-      "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 4.5% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 401 من عملة السوق بعد حدود المخاطر.",
-      "strategy": [
-        "strat_meanrev",
-        "strat_rotation"
-      ],
-      "opinions": {
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.4
-      }
-    },
     {
       "id": 7,
       "market": "global",
@@ -70,128 +45,6 @@
         "macro": 0.3,
         "strat_meanrev": 0.0,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 8,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ADAUSDT",
-      "qty": 2054.5709871366166,
-      "entry": 0.13799097,
-      "stop": 0.14232009952675947,
-      "target": 0.12933271094648105,
-      "opened": "2026-12-04",
-      "cost": 283.7957556922881,
-      "notional": 283.51224344883923,
-      "risk_amount": 8.894503925236467,
-      "score": -0.4533333333333332,
-      "reason": "درجة صافية -0.45 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 3.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 30% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "technical": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": -0.3
-      }
-    },
-    {
-      "id": 9,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "BTCUSDT",
-      "qty": 0.004559059836137883,
-      "entry": 51081.816315000004,
-      "stop": 52995.94736444382,
-      "target": 47253.55421611238,
-      "opened": "2026-12-04",
-      "cost": 233.11794217580803,
-      "notional": 232.88505711868933,
-      "risk_amount": 8.726637988623738,
-      "score": -0.49028571428571444,
-      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 60% (عدد الآراء 5)، ومعامل الثقة 1.08. وقف الخسارة 3.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "crypto_majors": -0.8,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "strat_funding": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.5,
-        "volatility": -0.5
-      }
-    },
-    {
-      "id": 10,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ETHUSDT",
-      "qty": 0.1682109176801763,
-      "entry": 1565.067075,
-      "stop": 1608.0578032101298,
-      "target": 1479.08561857974,
-      "opened": "2026-12-04",
-      "cost": 263.5246302856961,
-      "notional": 263.2613689167793,
-      "risk_amount": 7.2315098439650045,
-      "score": -0.5534693877551021,
-      "reason": "درجة صافية -0.55 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 2.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 35% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "crypto_majors": -0.6,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "strat_funding": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": -0.3
-      }
-    },
-    {
-      "id": 12,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "XRPUSDT",
-      "qty": 297.7005759947677,
-      "entry": 0.81629165,
-      "stop": 0.8446402305905532,
-      "target": 0.7595944888188937,
-      "opened": "2026-12-04",
-      "cost": 243.25350487910404,
-      "notional": 243.01049438471932,
-      "risk_amount": 8.439388770441766,
-      "score": -0.427846153846154,
-      "reason": "درجة صافية -0.43 مع اتفاق المستشارين 60% (عدد الآراء 5)، ومعامل الثقة 1.08. وقف الخسارة 3.5% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.8,
-        "technical": 0.0,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.4,
-        "volatility": -0.5
       }
     }
   ],
@@ -352,6 +205,153 @@
       },
       "score": 0.408,
       "intraday": true
+    },
+    {
+      "id": 3,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "DOGEUSDT",
+      "qty": 7404.006205445799,
+      "entry": 0.05417707499999999,
+      "exit": 0.05169693242090401,
+      "pnl": -19.14688285395681,
+      "r": -1.0536757586237187,
+      "opened": "2026-12-03",
+      "closed": "2026-12-04",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "strat_meanrev",
+        "strat_rotation"
+      ],
+      "opinions": {
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.4
+      },
+      "score": 0.408,
+      "intraday": true
+    },
+    {
+      "id": 8,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ADAUSDT",
+      "qty": 2054.5709871366166,
+      "entry": 0.13799097,
+      "exit": 0.12939737730195428,
+      "pnl": 17.372633989224965,
+      "r": 1.95318751166475,
+      "opened": "2026-12-04",
+      "closed": "2026-12-04",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "technical": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": -0.3
+      },
+      "score": -0.4533333333333332,
+      "intraday": true
+    },
+    {
+      "id": 9,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BTCUSDT",
+      "qty": 0.004559059836137883,
+      "entry": 51081.816315000004,
+      "exit": 47277.180993220434,
+      "pnl": 17.112675029558076,
+      "r": 1.9609699694047793,
+      "opened": "2026-12-04",
+      "closed": "2026-12-04",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": -0.8,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.5,
+        "volatility": -0.5
+      },
+      "score": -0.49028571428571444,
+      "intraday": true
+    },
+    {
+      "id": 10,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ETHUSDT",
+      "qty": 0.1682109176801763,
+      "entry": 1565.067075,
+      "exit": 1479.8251613890297,
+      "pnl": 14.075359144398826,
+      "r": 1.9463928623626638,
+      "opened": "2026-12-04",
+      "closed": "2026-12-04",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": -0.6,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": -0.3
+      },
+      "score": -0.5534693877551021,
+      "intraday": true
+    },
+    {
+      "id": 12,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "XRPUSDT",
+      "qty": 297.7005759947677,
+      "entry": 0.81629165,
+      "exit": 0.7599742860633031,
+      "pnl": 16.52270118807692,
+      "r": 1.9578078030895152,
+      "opened": "2026-12-04",
+      "closed": "2026-12-04",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.8,
+        "technical": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.4,
+        "volatility": -0.5
+      },
+      "score": -0.427846153846154,
+      "intraday": true
     }
   ],
   "weights": {
@@ -368,11 +368,11 @@
   },
   "counters": {
     "losses": {
-      "ETHUSDT": {
-        "count": 1,
-        "last": "2026-12-03"
-      },
       "LINKUSDT": {
+        "count": 1,
+        "last": "2026-12-04"
+      },
+      "DOGEUSDT": {
         "count": 1,
         "last": "2026-12-04"
       }
@@ -388,12 +388,12 @@
       "correct": 0
     },
     "crypto_majors": {
-      "votes": 3,
-      "correct": 2
+      "votes": 5,
+      "correct": 4
     },
     "altcoins": {
-      "votes": 2,
-      "correct": 1
+      "votes": 3,
+      "correct": 2
     },
     "technical": {
       "votes": 4,
@@ -420,19 +420,23 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 4,
+      "votes": 9,
       "correct": 0
     },
     "trend": {
-      "votes": 1,
-      "correct": 1
+      "votes": 5,
+      "correct": 5
     },
     "volatility": {
-      "votes": 1,
-      "correct": 1
+      "votes": 5,
+      "correct": 5
     },
     "strat_rotation": {
-      "votes": 1,
+      "votes": 2,
+      "correct": 0
+    },
+    "meanrev": {
+      "votes": 2,
       "correct": 0
     }
   },
@@ -3877,9 +3881,15 @@
       "closed": 6,
       "adopted": false,
       "reason": "عينة غير كافية: 6 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-04",
+      "closed": 11,
+      "adopted": false,
+      "reason": "عينة غير كافية: 11 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 6,
+  "_last_closed_count": 11,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3908,6 +3918,17 @@
       "symbol": "LINKUSDT",
       "side": "long",
       "r": -1.0516689080369304,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "strat_meanrev",
+        "strat_rotation"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "DOGEUSDT",
+      "side": "long",
+      "r": -1.0536757586237187,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "strat_meanrev",
@@ -4721,7 +4742,7 @@
     ],
     "realized_usd": 0.0,
     "events": 6,
-    "last_price": 47668.3
+    "last_price": 45939.61
   },
   "intraday_closed": [
     {
@@ -4759,6 +4780,51 @@
       "reason": "وقف الخسارة",
       "pnl": -20.03,
       "r": -1.05
+    },
+    {
+      "id": 3,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T23:40:06.820130+00:00",
+      "symbol": "DOGEUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -19.15,
+      "r": -1.05
+    },
+    {
+      "id": 8,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T23:40:06.820130+00:00",
+      "symbol": "ADAUSDT",
+      "reason": "الهدف",
+      "pnl": 17.37,
+      "r": 1.95
+    },
+    {
+      "id": 9,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T23:40:06.820130+00:00",
+      "symbol": "BTCUSDT",
+      "reason": "الهدف",
+      "pnl": 17.11,
+      "r": 1.96
+    },
+    {
+      "id": 10,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T23:40:06.820130+00:00",
+      "symbol": "ETHUSDT",
+      "reason": "الهدف",
+      "pnl": 14.08,
+      "r": 1.95
+    },
+    {
+      "id": 12,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T23:40:06.820130+00:00",
+      "symbol": "XRPUSDT",
+      "reason": "الهدف",
+      "pnl": 16.52,
+      "r": 1.96
     }
   ],
   "window_review": {
