@@ -49,7 +49,12 @@ def score_symbol(opinions, weights):
 
 def decide(snapshot, state, opinions, today):
     """قرارات اليوم لكل رمز، بعد المراجع ثم المخاطر ثم الانضباط."""
-    weights = state.get("weights", {})
+    weights = dict(state.get("weights", {}))
+    try:  # معامل المدرب: نطاق 0.5 إلى 1.5، لا يمس أي حد مخاطرة
+        for _adv, _m in ((state.get("coach") or {}).get("mult") or {}).items():
+            weights[_adv] = weights.get(_adv, 1.0) * max(0.5, min(1.5, float(_m)))
+    except (TypeError, ValueError):
+        pass
     scored = score_symbol(opinions, weights)
     decisions: List[Decision] = []
 

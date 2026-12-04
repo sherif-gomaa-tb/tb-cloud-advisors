@@ -27,6 +27,7 @@ WINDOW_END = (2026, 12, 30)
 
 
 _REVIEW = {"text": ""}
+_COACH = {"notes": {}}
 
 
 def review_text(state, today=None):
@@ -139,6 +140,8 @@ def model_opinion(client, advisor_id, symbol, snapshot) -> Tuple[Optional[adviso
     notes = knowledge.notes_for(advisor_id)
     notes_block = ("\n\nملاحظات مرجعية من مكتبة المعرفة (ملخصات أصلية، تُقرأ كل دورة ولا تُحفظ في النموذج):\n%s"
                    % notes) if notes else ""
+    coach_line = ("\n\nنصيحة مدربك لك: %s" % _COACH["notes"][advisor_id]) if _COACH["notes"].get(advisor_id) else ""
+    notes_block = notes_block + coach_line
     user_prompt = (
         "المستشار: %s (%s)\n"
         "المهمة: %s\n\n"
@@ -174,6 +177,7 @@ def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dic
     import datetime as _dt
     _d = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).date()
     _REVIEW["text"] = review_text(state, _d.isoformat())
+    _COACH["notes"] = dict(((state.get("coach") or {}).get("notes")) or {})
     _start = _dt.date(*WINDOW_START)
     state["window_review"] = {"date": _d.isoformat(), "day": max(1, (_d - _start).days + 1),
                               "left": max(0, (_dt.date(*WINDOW_END) - _d).days),

@@ -172,6 +172,14 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     except Exception:  # noqa: BLE001 - قياس إضافي لا يوقف الدورة
         pass
 
+    # 3.6) المدرب (الدورة اليومية فقط): مكالمة واحدة، وأي فشل يعني لا تغيير
+    if cycle == "full":
+        try:
+            from . import coach
+            coach.run(state, today, client)
+        except Exception:  # noqa: BLE001
+            pass
+
     # 4) القرار: مدير النموذج إن فعّل، وإلا القواعد الحتمية
     decisions = None
     if client is not None and client.available and client.config.controller:
