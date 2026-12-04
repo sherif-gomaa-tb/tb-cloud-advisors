@@ -5,6 +5,8 @@ from typing import Dict, List
 
 from . import advisors, config, strategies
 
+CAUTION_MAX_CUT = 0.5
+
 
 @dataclass
 class Decision:
@@ -26,6 +28,26 @@ def _market_of(symbol):
         if symbol in spec["symbols"]:
             return market
     return None
+
+
+def _apply_caution(state, symbol, notional, today):
+    """حذر الخبيرين الاستشاريين: يقلّل حجم الصفقة فقط (حتى النصف)، لا يزيده ولا يمنع الصفقة ولا يمس الوقف أو الحدود."""
+    info = state.get("caution") or {}
+    if info.get("date") != today:
+        return notional, ""
+    rows = (info.get("by_symbol") or {}).get(symbol) or {}
+    values = []
+    for row in rows.values():
+        try:
+            values.append(max(0.0, min(1.0, float(row.get("caution", 0.0)))))
+        except (TypeError, ValueError, AttributeError):
+            continue
+    if not values:
+        return notional, ""
+    cut = max(values) * CAUTION_MAX_CUT
+    if cut <= 0.0:
+        return notional, ""
+    return notional * (1.0 - cut), " خفّض الخبراء الاستشاريون الحجم %.0f%% (حذر)." % (cut * 100)
 
 
 def score_symbol(opinions, weights):
@@ -99,8 +121,9 @@ def decide(snapshot, state, opinions, today):
             continue
 
         notional = equity * risk.max_notional_pct
+        notional, caution_note = _apply_caution(state, symbol, notional, today)
         action = "BUY" if wants_long else "SELL"
-        reason = "درجة صافية %.2f مع %s %s" % (adjusted, review_note, " ".join(risk.notes))
+        reason = "درجة صافية %.2f مع %s %s%s" % (adjusted, review_note, " ".join(risk.notes), caution_note)
         tags = strategies.tags_for(active, action) or ["panel"]
         decisions.append(Decision(market, symbol, action, adjusted, agreement, notional,
                                   risk.stop_pct, reason, votes, strategy=tags))

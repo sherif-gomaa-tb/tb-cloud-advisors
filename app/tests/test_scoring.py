@@ -22,15 +22,15 @@ class TestScoring(unittest.TestCase):
         scoring.update(state, up, "2026-05-02")
         self.assertEqual(state["score_pending"], [])
         rows = {r["advisor"]: r for r in scoring.table(state)}
-        self.assertGreater(rows["egx"]["n"], 0)
-        self.assertEqual(rows["egx"]["hits"], rows["egx"]["n"])
+        self.assertGreater(rows["crypto_majors"]["n"], 0)
+        self.assertEqual(rows["crypto_majors"]["hits"], rows["crypto_majors"]["n"])
         self.assertFalse(rows["risk"]["voter"])
 
     def test_same_day_not_scored(self):
-        state = {"score_pending": [{"date": "2026-05-01", "advisor": "egx", "symbol": "EGX30", "stance": 1, "price": 100}]}
-        snap = snapshot_for({"EGX30": [100, 110]})
+        state = {"score_pending": [{"date": "2026-05-01", "advisor": "crypto_majors", "symbol": "BTCUSDT", "stance": 1, "price": 100}]}
+        snap = snapshot_for({"BTCUSDT": [100, 110]})
         scoring.update(state, snap, "2026-05-01")
-        self.assertNotIn("egx", state.get("daily_scores", {}))
+        self.assertNotIn("crypto_majors", state.get("daily_scores", {}))
 
 
 if __name__ == "__main__":

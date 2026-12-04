@@ -6,7 +6,7 @@
 
 from . import config
 
-VOTERS = ("egx", "global", "crypto_majors", "altcoins", "technical", "fundamental", "macro")
+VOTERS = ("crypto_majors", "altcoins", "technical", "fundamental", "macro", "trend", "meanrev", "volatility")
 
 
 def _price(snapshot, symbol):

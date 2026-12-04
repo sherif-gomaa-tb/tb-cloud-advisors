@@ -11,7 +11,7 @@ DATA_DIR = ROOT / "data"
 STATE_DIR = Path(os.environ.get("TB_STATE_DIR") or (ROOT / "state"))
 REPORT_DIR = Path(os.environ.get("TB_REPORT_DIR") or (ROOT / "reports"))
 
-VERSION = "0.7.2"
+VERSION = "0.8.0"
 
 # ---------------------------------------------------------------------------
 # الأسواق ورأس المال الافتراضي (محفظة ورقية بالكامل)
@@ -114,8 +114,8 @@ FEES = {"fee_pct": 0.001, "slippage_pct": 0.0005}
 # ---------------------------------------------------------------------------
 MODEL = {
     "max_calls_per_run": 28,
-    "default_advisors": ["egx", "global", "crypto_majors", "altcoins", "technical",
-                         "fundamental", "macro"],
+    "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",
+                         "trend", "meanrev", "volatility", "risk_expert", "skeptic"],
 }
 
 # ---------------------------------------------------------------------------
@@ -125,21 +125,25 @@ DATA = {
     "max_age_days": 4,   # أي رمز آخر شمعة له أقدم من ذلك يعتبر قديماً ويمتنع مستشاره
 }
 
-# المستشارون العشرة بأسمائهم الثابتة (الترتيب لا يتغير)
+# v0.8.0: عشرة خبراء عملات رقمية (الأول إلى الخامس يحتفظون بمعرّفاتهم القديمة ليبقى تاريخهم)،
+# ثم ثلاثة ضوابط بالكود فقط (المخاطر والانضباط والمراجع) لها الفيتو. egx وglobal تقاعدا وتاريخهما مجمّد في الحالة.
 ADVISORS = [
-    ("egx", "مستشار البورصة المصرية"),
-    ("global", "مستشار الأسهم العالمية"),
-    ("crypto_majors", "مستشار البيتكوين والعملات الكبيرة"),
-    ("altcoins", "مستشار العملات البديلة والتمويل اللامركزي"),
-    ("technical", "مستشار التحليل الفني"),
-    ("fundamental", "مستشار التحليل الأساسي"),
-    ("macro", "مستشار الأخبار والاقتصاد الكلي"),
-    ("risk", "مستشار إدارة المخاطر"),
-    ("discipline", "مستشار الانضباط والنفسية"),
-    ("reviewer", "المستشار المراجع"),
+    ("crypto_majors", "خبير البيتكوين والعملات الكبيرة"),
+    ("altcoins", "خبير العملات البديلة"),
+    ("technical", "خبير التحليل الفني"),
+    ("fundamental", "خبير هيكل السوق والسيولة"),
+    ("macro", "خبير الماكرو وشهية المخاطرة"),
+    ("trend", "خبير متابعة الاتجاه"),
+    ("meanrev", "خبير الارتداد وعكس الإفراط"),
+    ("volatility", "خبير التذبذب وحجم الصفقة"),
+    ("risk_expert", "خبير المخاطر (استشاري)"),
+    ("skeptic", "المشكك (استشاري)"),
+    ("risk", "ضابط المخاطر (كود)"),
+    ("discipline", "ضابط الانضباط (كود)"),
+    ("reviewer", "المراجع (كود)"),
 ]
 
 ADVISOR_NAMES_AR = dict(ADVISORS)
 
 # المستشارون أصحاب رأي في اتجاه السوق (الباقي ضوابط ومراجعة)
-DIRECTIONAL = {"egx", "global", "crypto_majors", "altcoins", "technical", "fundamental", "macro"}
+DIRECTIONAL = {"crypto_majors", "altcoins", "technical", "fundamental", "macro", "trend", "meanrev", "volatility"}

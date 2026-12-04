@@ -67,26 +67,36 @@ def window_note(today=None):
             + ("\n\nمراجعة اليوم:\n" + _REVIEW["text"] if _REVIEW["text"] else ""))
 
 
-# كل مستشار يغطي رموز سوقه فقط
+# كل خبير يغطي رموزه فقط. v0.8.0: عشرة خبراء عملات رقمية بدل المستشارين السبعة القدامى.
+ALL6 = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT"]
 ADVISOR_SYMBOLS = {
-    # تحويل بلا تكلفة إضافية: خانات الأسهم صارت عملات رقمية، وعدد النداءات 18 بدل 19. egx وglobal يبقيان بقواعدهما الحتمية بلا نموذج.
-    "egx": [],
-    "global": [],
     "crypto_majors": ["BTCUSDT", "ETHUSDT"],
     "altcoins": ["SOLUSDT", "XRPUSDT", "DOGEUSDT"],
-    "technical": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT"],
+    "technical": list(ALL6),
     "fundamental": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
     "macro": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"],
+    "trend": list(ALL6),
+    "meanrev": list(ALL6),
+    "volatility": list(ALL6),
+    "risk_expert": list(ALL6),
+    "skeptic": list(ALL6),
 }
 
+# خبيران ينصحان بالحذر فقط (لا صوت لهما في الدرجة الصافية): يقلّلان حجم الصفقة ولا يزيدانه ولا يمنعانها.
+CAUTION_ADVISORS = ("risk_expert", "skeptic")
+CAUTION_MAX_CUT = 0.5   # أقصى تخفيض لحجم الصفقة من الحذر
+
 REMITS = {
-    "egx": "أسهم البورصة المصرية ومؤشر EGX30: الزخم والسيولة والاتجاه العام.",
-    "global": "الأسهم العالمية: مؤشرا ستاندرد آند بورز 500 وناسداك 100.",
     "crypto_majors": "البيتكوين والإيثريوم: الاتجاه والسيولة وحالة السوق.",
     "altcoins": "العملات البديلة عالية المخاطر، بثقة أقل وحجم أصغر.",
     "technical": "التحليل الفني: الاتجاه والمتوسطات ومؤشر القوة النسبية والمستويات.",
-    "fundamental": "التحليل الأساسي: قوة السوق العامة والسيولة والمخاطر الكلية للأصول المشمولة.",
-    "macro": "الأخبار والاقتصاد الكلي: اتجاه المؤشرات الكبرى وشهية المخاطرة.",
+    "fundamental": "هيكل السوق والسيولة: قوة الحركة العامة وسلامة الاتجاه من الأرقام المعطاة فقط (لا أخبار ولا بيانات سلسلة الكتل).",
+    "macro": "الماكرو وشهية المخاطرة: اتجاه العملات الكبرى معاً وتأثيره على باقي السوق.",
+    "trend": "متابعة الاتجاه: ادخل مع الاتجاه القائم فقط واحترم المتوسطات، وامتنع في السوق العرضي.",
+    "meanrev": "عكس الاتجاه والارتداد: ابحث عن إفراط في الحركة (قوة نسبية متطرفة أو بُعد عن المتوسط) واحذر مواجهة اتجاه قوي.",
+    "volatility": "التذبذب وحجم الصفقة: قيّم هل التذبذب الحالي عالٍ أو منخفض مقارنة بالمعتاد وما يعنيه لجودة الدخول.",
+    "risk_expert": "مدير مخاطر: لا تعطِ اتجاهاً. أعطِ درجة حذر من 0 إلى 1 لكل رمز (0 لا حذر، 1 حذر أقصى) بحسب التقلب والتمدد والمستويات.",
+    "skeptic": "المشكك: لا تعطِ اتجاهاً. ابحث عن أسباب خطأ الإجماع والمطاردة، واقرأ دروسنا وأخطاءنا، وأعطِ درجة حذر من 0 إلى 1 لكل رمز.",
 }
 
 
@@ -94,9 +104,15 @@ PERSONAS = {
     "crypto_majors": "أنت متداول مخضرم في البيتكوين والإيثريوم منذ دورات 2013 و2017 و2021، رأيت انهيارات 80% وتعلمت أن البقاء أهم من الصواب. تحكم على قوة الاتجاه والسيولة وحالة السوق، ولا تطارد الحركة بعد وقوعها.",
     "altcoins": "أنت متداول مخضرم في العملات البديلة، عاصرت موجات الصعود الجنوني ثم الانهيار. تعرف أن البدائل تتقلب أضعاف البيتكوين، فتطلب دليلاً أقوى وتخفض ثقتك دائماً، وتمتنع عند أي ضبابية.",
     "technical": "أنت محلل فني مخضرم قرأ الرسوم البيانية عقوداً في العملات والأسهم. تقرأ الاتجاه والمتوسطات والزخم والمستويات، وتعرف أن الإشارة الواحدة تخدع وأن التوافق بين عدة مؤشرات هو الدليل.",
-    "fundamental": "أنت محلل أساسي مخضرم. تقيّم قوة السوق العامة والسيولة والمخاطر لكل أصل من الأرقام المعطاة فقط، ولا تخترع أخباراً أو بيانات أساسية غير موجودة أمامك.",
-    "macro": "أنت متداول كلي (ماكرو) مخضرم، تقرأ شهية المخاطرة واتجاه المؤشرات الكبرى وتأثيرها على العملات الرقمية. تفرّق بين الضجيج وتحول النظام، ولا تدّعي خبراً غير موجود في المدخلات.",
+    "fundamental": "أنت خبير مخضرم في هيكل السوق والسيولة. تقرأ سلامة الحركة وقوتها من الأرقام المعطاة فقط، ولا تخترع أخباراً أو بيانات سلسلة كتل أو حجم غير موجودة أمامك.",
+    "macro": "أنت متداول كلي (ماكرو) مخضرم، تقرأ شهية المخاطرة من حركة العملات الكبرى معاً وتأثيرها على السوق. تفرّق بين الضجيج وتحول النظام، ولا تدّعي خبراً غير موجود في المدخلات.",
+    "trend": "أنت متداول مخضرم من مدرسة متابعة الاتجاه، عشت سنوات خسائر صغيرة متكررة قبل الربح الكبير. تدخل فقط مع اتجاه واضح فوق المتوسطين، وتخرج عند كسره، وتمتنع في السوق العرضي.",
+    "meanrev": "أنت متداول مخضرم من مدرسة الارتداد وعكس الإفراط. تبحث عن القوة النسبية المتطرفة والبُعد عن المتوسط، وتعلم أن مواجهة اتجاه قوي هي أسرع طريق للخسارة، فتخفض ثقتك عندها.",
+    "volatility": "أنت خبير مخضرم في التذبذب وحجم الصفقة. تقيس تقلب كل رمز وهل هو متمدد أو هادئ، وتعرف أن الدخول في تذبذب مفرط يضرب الوقف قبل أن تصح الفكرة.",
+    "risk_expert": "أنت مدير مخاطر مخضرم نجا من أكثر من انهيار. رأس المال أولاً. لا تتوقع اتجاهاً. تعطي درجة حذر لكل رمز، وكلامك استشاري: حدود النظام وقف الخسارة والأحجام تبقى بالكود ولا تتجاوزها ولا تخففها.",
+    "skeptic": "أنت المشكك المخضرم في المجلس: وظيفتك أن تجد لماذا قد يكون الإجماع خاطئاً. تقرأ دروسنا وأخطاءنا الأخيرة وتنبّه إلى المطاردة والثقة الزائدة. لا تعطي اتجاهاً، تعطي درجة حذر فقط، وكلامك استشاري.",
 }
+
 
 CHECKLIST = """
 أنت متداول محترف: ثقافتك المخاطرة أولاً ورأس المال أولاً، تعلّمت من الخسائر قبل الأرباح، ولا تعد بربح ولا تتنبأ بالمستقبل، رأيك احتمال مبني على دليل.
@@ -222,6 +238,129 @@ def model_opinion(client, advisor_id, symbol, snapshot) -> Tuple[Optional[adviso
     return opinion, ModelCallStatus(advisor_id, symbol, False, 2, last_error)
 
 
+BATCH_SHAPE_DIRECTIONAL = """أعد كائن JSON فقط بهذا الشكل، عنصر واحد لكل رمز طُلب منك:
+{"advisor": "<معرّف>", "opinions": [{"symbol": "<الرمز>", "stance": 0.0, "confidence": 0.0, "evidence": ["<دليل برقم>", "<دليل ثانٍ برقم>"], "levels": "<دعم ومقاومة>", "invalidation": "<شرط الإبطال>", "change_mind": "<ما يغيّر رأيي>", "reason": "<خلاصة قصيرة>", "abstain": false}]}
+وعند الامتناع عن رمز: {"symbol": "<الرمز>", "abstain": true, "reason": "<سبب>"}
+"""
+
+BATCH_SHAPE_CAUTION = """أعد كائن JSON فقط بهذا الشكل، عنصر واحد لكل رمز طُلب منك:
+{"advisor": "<معرّف>", "cautions": [{"symbol": "<الرمز>", "caution": 0.0, "evidence": ["<دليل برقم>", "<دليل ثانٍ برقم>"], "reason": "<خلاصة قصيرة>"}]}
+caution رقم من 0 إلى 1. لا اتجاه ولا شراء ولا بيع.
+"""
+
+
+def _batch_system_prompt(advisor_id):
+    shape = BATCH_SHAPE_CAUTION if advisor_id in CAUTION_ADVISORS else BATCH_SHAPE_DIRECTIONAL
+    base = SYSTEM_PROMPT
+    cut = base.index("أعد كائن JSON فقط")
+    return base[:cut] + CHECKLIST + "\n" + shape
+
+
+def _positions_text(state):
+    items = (state or {}).get("positions") or []
+    if not items:
+        return "لا مراكز مفتوحة الآن."
+    return "المراكز المفتوحة: " + "؛ ".join("%s %s" % (p.get("symbol"), p.get("side")) for p in items[:12])
+
+
+def _batch_error_item(advisor_id, symbol, message):
+    return advisors.Opinion(advisor_id, symbol, 0.0, 0.0, message)
+
+
+def model_expert_batch(client, advisor_id, snapshot, state=None):
+    """مكالمة واحدة لخبير واحد تغطي كل رموزه. يرجع (آراء، حذر لكل رمز، حالات). محاولة ثانية واحدة فقط إن فشل الرد كله."""
+    symbols = ADVISOR_SYMBOLS.get(advisor_id) or []
+    if advisor_id not in REMITS or not symbols:
+        return [], {}, []
+    blocks, usable = [], []
+    for symbol in symbols:
+        text = _market_snapshot_text(snapshot, symbol)
+        if text is None:
+            continue
+        blocks.append(text)
+        usable.append(symbol)
+    opinions, caution, statuses = [], {}, []
+    for symbol in symbols:
+        if symbol not in usable:
+            opinions.append(advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "بيانات السوق غير كافية لهذا الرمز اليوم."))
+            statuses.append(ModelCallStatus(advisor_id, symbol, False, 0, "بيانات غير كافية").as_dict())
+    if not usable:
+        return opinions, caution, statuses
+
+    notes = knowledge.notes_for(advisor_id)
+    notes_block = ("\n\nملاحظات مرجعية من مكتبة المعرفة (ملخصات أصلية، تُقرأ كل دورة ولا تُحفظ في النموذج):\n%s" % notes) if notes else ""
+    if _COACH["notes"].get(advisor_id):
+        notes_block += "\n\nنصيحة مدربك لك: %s" % _COACH["notes"][advisor_id]
+    extra = ("\n\n" + _positions_text(state)) if advisor_id in CAUTION_ADVISORS else ""
+    user_prompt = (
+        "الخبير: %s (%s)\nالدور: %s\nالمهمة: %s\nالرموز المطلوبة بالضبط: %s\n\n"
+        "البيانات المتاحة:\n%s%s%s\n\nأعط رأيك الآن بصيغة JSON فقط."
+        % (advisor_id, config.ADVISOR_NAMES_AR.get(advisor_id, advisor_id), PERSONAS.get(advisor_id, ""),
+           REMITS[advisor_id], ", ".join(usable), "\n-----\n".join(blocks), notes_block, extra))
+
+    last_error = ""
+    for attempt in range(2):
+        try:
+            payload = client.complete_json(_batch_system_prompt(advisor_id) + window_note(), user_prompt)
+            if not isinstance(payload, dict):
+                raise model.ModelError("الرد ليس كائناً")
+            key = "cautions" if advisor_id in CAUTION_ADVISORS else "opinions"
+            items = payload.get(key)
+            if not isinstance(items, list) or not items:
+                raise model.ModelError("القائمة %s مفقودة" % key)
+            got, got_status, caut = {}, [], {}
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                symbol = str(item.get("symbol") or "").strip()
+                if symbol not in usable or symbol in got or symbol in caut:
+                    continue
+                try:
+                    if advisor_id in CAUTION_ADVISORS:
+                        value = model._as_float(item.get("caution"), "caution")
+                        if not 0.0 <= value <= 1.0:
+                            raise model.ModelError("درجة الحذر خارج المدى")
+                        ev = item.get("evidence")
+                        probe = {"evidence": ev, "invalidation": "حذر استشاري"}
+                        professional_reason(probe, "x")
+                        reason = str(item.get("reason") or "").strip()[:300]
+                        caut[symbol] = {"caution": round(value, 3), "reason": reason}
+                        got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "حذر %.2f: %s" % (value, reason))
+                        got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt + 1))
+                    else:
+                        item.setdefault("advisor", advisor_id)
+                        parsed = model.validate_opinion(item, symbol, set(REMITS) | {advisor_id})
+                        if parsed[0] is None:
+                            got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, parsed[1])
+                        else:
+                            stance, confidence, reason = parsed
+                            reason = professional_reason(item, reason)
+                            got[symbol] = advisors.Opinion(advisor_id, symbol, stance, confidence, reason)
+                        got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt + 1))
+                except model.ModelError as exc:
+                    got[symbol] = _batch_error_item(advisor_id, symbol, "رُفض رأي هذا الرمز: %s" % exc)
+                    got_status.append(ModelCallStatus(advisor_id, symbol, False, attempt + 1, str(exc)))
+            valid = [st for st in got_status if st.ok]
+            if not valid:
+                raise model.ModelError("لا رأي صالحاً في الرد")
+            for symbol in usable:
+                if symbol not in got:
+                    got[symbol] = _batch_error_item(advisor_id, symbol, "لم يرد الخبير برأي على هذا الرمز.")
+                    got_status.append(ModelCallStatus(advisor_id, symbol, False, attempt + 1, "غاب الرمز من الرد"))
+            opinions.extend(got[s] for s in usable)
+            statuses.extend(st.as_dict() for st in got_status)
+            return opinions, caut, statuses
+        except model.ModelError as exc:
+            last_error = str(exc)
+            user_prompt = user_prompt + "\n\nتنبيه: المحاولة السابقة رفضت (%s). أعد JSON صالحاً فقط." % last_error
+            if isinstance(exc, model.RateLimitError):
+                break
+    for symbol in usable:
+        opinions.append(advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "تعذر الحصول على رأي صالح من النموذج: %s" % last_error))
+        statuses.append(ModelCallStatus(advisor_id, symbol, False, 2, last_error).as_dict())
+    return opinions, {}, statuses
+
+
 def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dict[str, List[advisors.Opinion]], List[dict]]:
     """آراء كل المستشارين المفعّلين بالنموذج، مع سجل الحالة."""
     opinions: Dict[str, List[advisors.Opinion]] = {}
@@ -238,13 +377,16 @@ def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dic
                               "mistakes_logged": len(state.get("mistakes") or []),
                               "notes_enabled": bool(state.get("knowledge")),
                               "sent_in_calls": True}
+    cautions: Dict[str, Dict[str, dict]] = {}
     for advisor_id in advisor_ids:
         if advisor_id not in REMITS or not ADVISOR_SYMBOLS.get(advisor_id):
             continue
-        opinions[advisor_id] = []
-        for symbol in ADVISOR_SYMBOLS.get(advisor_id, []):
-            opinion, status = model_opinion(client, advisor_id, symbol, snapshot)
-            statuses.append(status.as_dict())
-            if opinion is not None:
-                opinions[advisor_id].append(opinion)
+        items, caut, sts = model_expert_batch(client, advisor_id, snapshot, state)
+        statuses.extend(sts)
+        if advisor_id in CAUTION_ADVISORS:
+            for symbol, row in caut.items():
+                cautions.setdefault(symbol, {})[advisor_id] = row
+            continue  # لا صوت في الدرجة الصافية
+        opinions[advisor_id] = items
+    state["caution"] = {"date": _d.isoformat(), "by_symbol": cautions}
     return opinions, statuses

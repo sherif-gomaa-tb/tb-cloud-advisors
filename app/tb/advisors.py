@@ -412,8 +412,6 @@ def reviewer_adjust(net_score, votes):
 def collect_opinions(snapshot, state):
     opinions: Dict[str, List[Opinion]] = {}
     for advisor, function in (
-        ("egx", advisor_egx),
-        ("global", advisor_global),
         ("crypto_majors", advisor_crypto_majors),
         ("altcoins", advisor_altcoins),
         ("technical", advisor_technical),

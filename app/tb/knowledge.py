@@ -15,12 +15,15 @@ KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "knowledge"
 # (المكتبة كلها متاحة لشاشة المحادثة، وما لا يُرفق بسؤال مستشار يبقى مرجعاً في التقرير)
 ADVISOR_NOTES = {
     "technical": ["candlestick-patterns.md", "chart-patterns.md", "dow-theory.md"],
-    "egx": ["egx-specific.md", "support-resistance.md", "volume.md"],
-    "global": ["trend.md", "moving-averages.md", "portfolio-basics.md"],
     "crypto_majors": ["crypto-specific.md", "volatility-atr.md", "wyckoff.md"],
     "altcoins": ["crypto-specific.md", "position-sizing.md", "small-samples.md"],
-    "fundamental": ["volume.md", "egx-specific.md", "portfolio-basics.md"],
+    "fundamental": ["volume.md", "crypto-specific.md", "portfolio-basics.md"],
     "macro": ["trend.md", "divergence.md", "behavioral-biases.md"],
+    "trend": ["trend.md", "moving-averages.md", "dow-theory.md"],
+    "meanrev": ["rsi.md", "divergence.md", "support-resistance.md"],
+    "volatility": ["volatility-atr.md", "position-sizing.md", "kelly-lite.md"],
+    "risk_expert": ["risk-management.md", "risk-of-ruin.md", "expected-value.md"],
+    "skeptic": ["behavioral-biases.md", "variance-streaks.md", "small-samples.md"],
 }
 
 # حد أقصى لحجم الملاحظات المرفقة بكل سؤال، حتى تبقى الطلبات صغيرة ضمن الطبقة المجانية

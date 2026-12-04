@@ -162,6 +162,8 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         for advisor_id, items in model_opinions.items():
             opinions[advisor_id] = items
         model_status["advisors"] = statuses
+        if isinstance(state.get("caution"), dict):
+            state["caution"]["date"] = today   # تاريخ الدورة نفسها، فلا يطبَّق حذر قديم
 
     # 3.5) تقييم يومي لكل مستشار (قياس فقط، لا يغيّر القرار)
     scoring.update(state, snapshot, today)
