@@ -30,6 +30,12 @@ _REVIEW = {"text": ""}
 _COACH = {"notes": {}}
 
 
+def _system_prompt():
+    base = SYSTEM_PROMPT
+    cut = base.index("أعد كائن JSON فقط")
+    return base[:cut] + CHECKLIST + "\n" + JSON_SHAPE
+
+
 def review_text(state, today=None):
     """مراجعة يومية لما كُتب للنظام: الدروس وسجل الأخطاء والتقييم. نص يُضاف للتعليمات الحالية، لا نداءات إضافية."""
     lessons = [l for l in (state.get("lessons") or []) if l.get("until", "") >= (today or "")]
@@ -82,6 +88,51 @@ REMITS = {
     "fundamental": "التحليل الأساسي: قوة السوق العامة والسيولة والمخاطر الكلية للأصول المشمولة.",
     "macro": "الأخبار والاقتصاد الكلي: اتجاه المؤشرات الكبرى وشهية المخاطرة.",
 }
+
+
+PERSONAS = {
+    "crypto_majors": "أنت متداول مخضرم في البيتكوين والإيثريوم منذ دورات 2013 و2017 و2021، رأيت انهيارات 80% وتعلمت أن البقاء أهم من الصواب. تحكم على قوة الاتجاه والسيولة وحالة السوق، ولا تطارد الحركة بعد وقوعها.",
+    "altcoins": "أنت متداول مخضرم في العملات البديلة، عاصرت موجات الصعود الجنوني ثم الانهيار. تعرف أن البدائل تتقلب أضعاف البيتكوين، فتطلب دليلاً أقوى وتخفض ثقتك دائماً، وتمتنع عند أي ضبابية.",
+    "technical": "أنت محلل فني مخضرم قرأ الرسوم البيانية عقوداً في العملات والأسهم. تقرأ الاتجاه والمتوسطات والزخم والمستويات، وتعرف أن الإشارة الواحدة تخدع وأن التوافق بين عدة مؤشرات هو الدليل.",
+    "fundamental": "أنت محلل أساسي مخضرم. تقيّم قوة السوق العامة والسيولة والمخاطر لكل أصل من الأرقام المعطاة فقط، ولا تخترع أخباراً أو بيانات أساسية غير موجودة أمامك.",
+    "macro": "أنت متداول كلي (ماكرو) مخضرم، تقرأ شهية المخاطرة واتجاه المؤشرات الكبرى وتأثيرها على العملات الرقمية. تفرّق بين الضجيج وتحول النظام، ولا تدّعي خبراً غير موجود في المدخلات.",
+}
+
+CHECKLIST = """
+أنت متداول محترف: ثقافتك المخاطرة أولاً ورأس المال أولاً، تعلّمت من الخسائر قبل الأرباح، ولا تعد بربح ولا تتنبأ بالمستقبل، رأيك احتمال مبني على دليل.
+قائمة التحليل الإلزامية قبل كل رأي، بهذا الترتيب، من الأرقام المعطاة فقط:
+1) الاتجاه: موقع السعر من المتوسطين 20 و50 وعائد 5 و20 يوماً.
+2) المستويات: أقرب دعم ومقاومة تستنتجهما من آخر الإغلاقات والمتوسطين.
+3) الزخم: مؤشر القوة النسبية والتقلب اليومي.
+4) الحجم والسيولة: بيانات الحجم غير موفرة لك هنا، لذا اكتب صراحة "الحجم غير متاح" ولا تخترع رقماً.
+5) المخاطرة والإبطال: عند أي سعر يسقط رأيك؟
+6) ما الذي سيغيّر رأيي؟
+قواعد الدليل: لا رأي بلا دليل. كل رأي يذكر على الأقل رقمين من المدخلات. إن كانت الإشارات متضاربة أو البيانات ناقصة أو قديمة، امتنع. الامتناع قرار محترم وليس ضعفاً.
+"""
+
+JSON_SHAPE = """أعد كائن JSON فقط بهذا الشكل:
+{"advisor": "<معرّف المستشار>", "stance": 0.0, "confidence": 0.0, "evidence": ["<دليل برقم من المدخلات>", "<دليل ثانٍ برقم>"], "levels": "<دعم ومقاومة>", "invalidation": "<السعر أو الشرط الذي يُسقط الرأي>", "change_mind": "<ما الذي يغيّر رأيي>", "reason": "<خلاصة قصيرة>", "abstain": false}
+أو عند الامتناع:
+{"advisor": "<معرّف المستشار>", "abstain": true, "reason": "<سبب الامتناع>"}
+"""
+
+
+def professional_reason(payload, reason):
+    """يتحقق من حقول الاحتراف ويدمجها في سبب الرأي. يرفع ModelError إن غاب الدليل."""
+    ev = payload.get("evidence")
+    if not isinstance(ev, list):
+        raise model.ModelError("الدليل مفقود: أعد evidence بقائمة")
+    ev = [str(x).strip() for x in ev if str(x).strip()]
+    if len(ev) < 2 or not any(any(ch.isdigit() for ch in x) for x in ev):
+        raise model.ModelError("الدليل لا يذكر رقمين من المدخلات")
+    inval = str(payload.get("invalidation") or "").strip()
+    if len(inval) < 4:
+        raise model.ModelError("شرط الإبطال مفقود")
+    change = str(payload.get("change_mind") or "").strip()
+    levels = str(payload.get("levels") or "").strip()
+    text = "%s | الدليل: %s | المستويات: %s | الإبطال: %s | يتغير رأيي إذا: %s" % (
+        reason, "؛ ".join(ev[:3]), levels[:80], inval[:100], change[:100])
+    return text[:900]
 
 
 @dataclass
@@ -144,21 +195,22 @@ def model_opinion(client, advisor_id, symbol, snapshot) -> Tuple[Optional[adviso
     notes_block = notes_block + coach_line
     user_prompt = (
         "المستشار: %s (%s)\n"
-        "المهمة: %s\n\n"
+        "الدور: %s\nالمهمة: %s\n\n"
         "البيانات المتاحة:\n%s%s\n\n"
         "أعط رأيك الآن بصيغة JSON فقط."
-        % (advisor_id, config.ADVISOR_NAMES_AR.get(advisor_id, advisor_id), REMITS[advisor_id], context, notes_block)
+        % (advisor_id, config.ADVISOR_NAMES_AR.get(advisor_id, advisor_id), PERSONAS.get(advisor_id, ""), REMITS[advisor_id], context, notes_block)
     )
 
     last_error = ""
     for attempt in range(2):
         try:
-            payload = client.complete_json(SYSTEM_PROMPT + window_note(), user_prompt)
+            payload = client.complete_json(_system_prompt() + window_note(), user_prompt)
             parsed = model.validate_opinion(payload, symbol, set(REMITS) | {advisor_id})
             if parsed[0] is None:
                 opinion = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, parsed[1])
                 return opinion, ModelCallStatus(advisor_id, symbol, True, attempt + 1)
             stance, confidence, reason = parsed
+            reason = professional_reason(payload, reason)
             return (advisors.Opinion(advisor_id, symbol, stance, confidence, reason),
                     ModelCallStatus(advisor_id, symbol, True, attempt + 1))
         except model.ModelError as exc:

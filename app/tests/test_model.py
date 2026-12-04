@@ -111,7 +111,7 @@ class TestValidation(unittest.TestCase):
 class TestModelAdvisorCalls(unittest.TestCase):
     def test_opinion_used_when_valid(self):
         client, transport = make_client([{"advisor": "technical", "stance": 0.5, "confidence": 0.6,
-                                          "reason": "المتوسط القصير أعلى من الطويل"}])
+                                          "reason": "المتوسط القصير أعلى من الطويل", "evidence": ["RSI 61", "سعر 100 فوق المتوسط 95"], "levels": "دعم 95", "invalidation": "إغلاق تحت 95", "change_mind": "كسر الدعم"}])
         opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
         self.assertTrue(status.ok)
         self.assertIsNotNone(opinion)
@@ -131,11 +131,40 @@ class TestModelAdvisorCalls(unittest.TestCase):
     def test_recovers_on_second_attempt(self):
         client, transport = make_client(["نص غير صالح",
                                          {"advisor": "technical", "stance": -0.4, "confidence": 0.5,
-                                          "reason": "كسر دعم مهم على الشارت"}])
+                                          "reason": "كسر دعم مهم على الشارت", "evidence": ["RSI 61", "سعر 100 فوق المتوسط 95"], "levels": "دعم 95", "invalidation": "إغلاق تحت 95", "change_mind": "كسر الدعم"}])
         opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
         self.assertTrue(status.ok)
         self.assertEqual(status.attempts, 2)
         self.assertLess(opinion.stance, 0)
+
+    def test_opinion_without_evidence_rejected_then_recovers(self):
+        good = {"advisor": "technical", "stance": 0.3, "confidence": 0.5, "reason": "اتجاه صاعد معتدل", "evidence": ["RSI 61", "سعر 100 فوق المتوسط 95"], "levels": "دعم 95", "invalidation": "إغلاق تحت 95", "change_mind": "كسر الدعم"}
+        bad = {"advisor": "technical", "stance": 0.3, "confidence": 0.5, "reason": "اتجاه صاعد معتدل"}
+        client, transport = make_client([bad, good])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertTrue(status.ok)
+        self.assertEqual(status.attempts, 2)
+        self.assertIn("الإبطال", opinion.reason)
+
+    def test_no_evidence_twice_falls_back_neutral(self):
+        bad = {"advisor": "technical", "stance": 0.3, "confidence": 0.5, "reason": "اتجاه صاعد معتدل"}
+        client, transport = make_client([bad, bad])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertFalse(status.ok)
+        self.assertEqual(opinion.stance, 0.0)
+
+    def test_abstain_needs_no_evidence(self):
+        client, transport = make_client([{"abstain": True, "reason": "إشارات متضاربة"}])
+        opinion, status = model_advisors.model_opinion(client, "technical", "BTCUSDT", sample_snapshot())
+        self.assertTrue(status.ok)
+        self.assertEqual(opinion.stance, 0.0)
+
+    def test_persona_and_checklist_in_prompt(self):
+        client, transport = make_client([{"abstain": True, "reason": "إشارات متضاربة"}])
+        model_advisors.model_opinion(client, "macro", "BTCUSDT", sample_snapshot())
+        body = str(transport.calls[0])
+        self.assertIn("ماكرو", body)
+        self.assertIn("الإبطال", body)
 
     def test_missing_data_abstains_without_calling(self):
         client, transport = make_client([{"stance": 0.5, "confidence": 0.5, "reason": "سبب طويل بما يكفي"}])
