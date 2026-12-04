@@ -2778,10 +2778,16 @@
   "grid": {
     "anchor": 52057.24,
     "date": "2026-12-04",
-    "lots": [],
+    "lots": [
+      {
+        "level": -0.01,
+        "price": 51536.6676,
+        "qty": 0.00019403660472606886
+      }
+    ],
     "realized_usd": 0.0,
-    "events": 3,
-    "last_price": 52221.28
+    "events": 4,
+    "last_price": 51227.47
   },
   "intraday_closed": [
     {
