@@ -1,25 +1,25 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "midday",
+ "cycle": "daily",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-04T12:10:48.661408Z",
+ "run_at_utc": "2026-12-04T18:03:04.832319Z",
  "event": "schedule",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-04",
   "mode": "live",
   "actions": 5,
-  "executed": 5,
+  "executed": 0,
   "closed": 0,
   "equity": {
    "EGP": 100000.0,
-   "USD": 10025.610491323187
+   "USD": 10034.355799086508
   },
   "model_configured": true,
   "model_calls": 14,
-  "model_errors": 6,
+  "model_errors": 5,
   "model_rate_limited": false,
   "closed_total": 4,
   "win_rate": 0.5,
