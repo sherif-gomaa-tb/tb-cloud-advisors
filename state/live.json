@@ -16,8 +16,8 @@
       "equity": 5988.992352806935
     },
     "crypto": {
-      "cash": 3207.768981734914,
-      "equity": 4045.363446279574
+      "cash": 3225.6140103410194,
+      "equity": 4054.3184254252733
     }
   },
   "positions": [
@@ -190,38 +190,6 @@
       }
     },
     {
-      "id": 11,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "SOLUSDT",
-      "qty": 4.1008031179429185,
-      "entry": 66.66665,
-      "stop": 68.89133444566791,
-      "target": 62.21728110866419,
-      "opened": "2026-12-04",
-      "cost": 273.6601929889921,
-      "notional": 273.38680618280927,
-      "risk_amount": 9.122992911234068,
-      "score": -0.5257142857142857,
-      "reason": "درجة صافية -0.53 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 3.3% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 32% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.6,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "strat_funding": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": -0.3
-      }
-    },
-    {
       "id": 12,
       "market": "crypto",
       "side": "short",
@@ -352,6 +320,38 @@
       },
       "score": -0.4670707070707072,
       "intraday": true
+    },
+    {
+      "id": 11,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "SOLUSDT",
+      "qty": 4.1008031179429185,
+      "entry": 66.66665,
+      "exit": 62.24838974921852,
+      "pnl": 17.84502860610517,
+      "r": 1.9560498160785342,
+      "opened": "2026-12-04",
+      "closed": "2026-12-04",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.6,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": -0.3
+      },
+      "score": -0.5257142857142857,
+      "intraday": true
     }
   ],
   "weights": {
@@ -371,10 +371,6 @@
       "ETHUSDT": {
         "count": 1,
         "last": "2026-12-03"
-      },
-      "SOLUSDT": {
-        "count": 1,
-        "last": "2026-12-03"
       }
     }
   },
@@ -392,8 +388,8 @@
       "correct": 2
     },
     "altcoins": {
-      "votes": 1,
-      "correct": 0
+      "votes": 2,
+      "correct": 1
     },
     "technical": {
       "votes": 4,
@@ -420,8 +416,16 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 2,
+      "votes": 3,
       "correct": 0
+    },
+    "trend": {
+      "votes": 1,
+      "correct": 1
+    },
+    "volatility": {
+      "votes": 1,
+      "correct": 1
     }
   },
   "equity_history": [
@@ -3853,9 +3857,15 @@
       "closed": 4,
       "adopted": false,
       "reason": "عينة غير كافية: 4 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-04",
+      "closed": 5,
+      "adopted": false,
+      "reason": "عينة غير كافية: 5 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 4,
+  "_last_closed_count": 5,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -4686,7 +4696,7 @@
     ],
     "realized_usd": 0.0,
     "events": 6,
-    "last_price": 49050.93
+    "last_price": 48292.71
   },
   "intraday_closed": [
     {
@@ -4706,6 +4716,15 @@
       "reason": "وقف الخسارة",
       "pnl": -19.08,
       "r": -1.03
+    },
+    {
+      "id": 11,
+      "date": "2026-12-04",
+      "ts": "2026-12-04T20:34:17.352432+00:00",
+      "symbol": "SOLUSDT",
+      "reason": "الهدف",
+      "pnl": 17.85,
+      "r": 1.96
     }
   ],
   "window_review": {
