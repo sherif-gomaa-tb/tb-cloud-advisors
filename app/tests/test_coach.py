@@ -30,6 +30,12 @@ class CoachTests(unittest.TestCase):
         self.assertEqual(s["coach"]["mult"]["technical"], 1.05)
         self.assertNotIn("egx", s["coach"]["mult"])
 
+    def test_stock_advisor_proposal_only(self):
+        s = state(); pl = good(); pl["advisors"]["egx"]["rule_proposal"] = "x"
+        coach.run(s, "d", FakeClient(pl))
+        self.assertEqual(s["coach"]["proposals"]["egx"]["text"], "x")
+        self.assertNotIn("egx", s["coach"]["mult"])
+
     def test_api_failure_changes_nothing(self):
         s = state(); r = coach.run(s, "d", FakeClient(exc=model.ModelError("x")))
         self.assertFalse(r["ran"]); self.assertNotIn("mult", s["coach"])
