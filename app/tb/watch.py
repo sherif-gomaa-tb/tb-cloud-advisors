@@ -5,6 +5,7 @@
 ورقي بالكامل: لا مفاتيح ولا حسابات ولا تنفيذ."""
 import json
 import os
+import time
 import tempfile
 from datetime import date, datetime, timedelta, timezone
 
@@ -51,19 +52,38 @@ def save(doc):
     os.replace(handle.name, path)
 
 
-def fetch_prices():
-    """يرجع (أسعار، أخطاء). الفشل الجزئي مسموح ولا يُخمَّن أي سعر ناقص."""
-    prices, errors = {}, {}
-    for symbol in SYMBOLS:
-        product = data.COINBASE_MAP[symbol]
+def _one_price(symbol, attempts=2):
+    product = data.COINBASE_MAP[symbol]
+    last = ""
+    for attempt in range(attempts):
         try:
             row = data._http_json("%s/products/%s/ticker" % (_base(), product), timeout=15)
             price = float(row["price"])
             if not price > 0:
                 raise data.DataError("سعر غير صالح")
-            prices[symbol] = price
+            return symbol, price, None
         except (data.DataError, KeyError, TypeError, ValueError) as exc:
-            errors[symbol] = str(exc)[:120]
+            last = str(exc)[:120]
+            if "429" in last and attempt + 1 < attempts:
+                time.sleep(0.6)   # المصدر العام يرفض الطلبات السريعة: نتمهل ونعيد مرة واحدة
+                continue
+            break
+    return symbol, None, last
+
+
+def fetch_prices():
+    """يرجع (أسعار، أخطاء). الفشل الجزئي مسموح ولا يُخمَّن أي سعر ناقص.
+    v0.8.2: 100 عملة تُجلب على التوازي، وإلا طال زمن المراقبة كل 15 دقيقة."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    prices, errors = {}, {}
+    # v0.8.2: عاملان فقط. القياس: 2 = 100/100 في 5 ثوان، 4 = 36 خطأ 429.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for symbol, price, error in pool.map(_one_price, SYMBOLS):
+            if error is not None:
+                errors[symbol] = error
+            else:
+                prices[symbol] = price
     return prices, errors
 
 
