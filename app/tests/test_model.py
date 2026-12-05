@@ -235,6 +235,15 @@ class TestEngineWithModel(unittest.TestCase):
 
 
 class TestRateLimit(unittest.TestCase):
+    def setUp(self):
+        self._saved = {k: config.MODEL.get(k) for k in ("min_call_interval_seconds", "rate_limit_retries", "rate_limit_backoff_seconds")}
+        config.MODEL["min_call_interval_seconds"] = 0
+        config.MODEL["rate_limit_backoff_seconds"] = 0
+
+    def tearDown(self):
+        for k, v in self._saved.items():
+            config.MODEL[k] = v
+
     def test_429_stops_further_calls_and_run_falls_back_to_rules(self):
         client, transport = make_client([model.RateLimitError("429")] * 30, advisors=("technical", "egx", "global"))
         snapshot = sample_snapshot()
@@ -242,7 +251,8 @@ class TestRateLimit(unittest.TestCase):
         state = broker.new_state(day)
         result = engine.run_day(snapshot, today=day, state=state, mode="demo", client=client, save=False)
         self.assertTrue(client.rate_limited)
-        self.assertEqual(len(transport.calls), 1)  # بعد أول 429 لا استدعاء آخر
+        # v0.8.3: محاولات محدودة (الأصل + إعادتان) ثم توقف باقي التشغيل
+        self.assertEqual(len(transport.calls), 1 + int(config.MODEL["rate_limit_retries"]))
         self.assertTrue(result["decisions"])      # التشغيل اكتمل بالقواعد
         self.assertTrue(result["model_status"]["errors"])
 
