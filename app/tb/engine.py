@@ -125,6 +125,35 @@ def _update_stats_only(state, closed_trades):
     learning.apply_closed_trades(scratch, closed_trades)
 
 
+def _decision_row(decision):
+    return {"symbol": decision.symbol, "market": decision.market, "action": decision.action,
+            "score": round(decision.net_score, 3), "notional": round(decision.notional, 2),
+            "reason": decision.reason}
+
+
+def _kept_decisions(decisions, hold_limit=10):
+    acted = [d for d in decisions if d.action in ("BUY", "SELL")]
+    holds = sorted([d for d in decisions if d.action not in ("BUY", "SELL")],
+                   key=lambda d: -abs(d.net_score))[:hold_limit]
+    return acted + holds
+
+
+def _decision_counts(decisions):
+    counts = {"total": len(decisions), "buy": 0, "sell": 0, "hold": 0, "by_market": {}}
+    for decision in decisions:
+        bucket = counts["by_market"].setdefault(decision.market, {"buy": 0, "sell": 0, "hold": 0})
+        if decision.action == "BUY":
+            counts["buy"] += 1
+            bucket["buy"] += 1
+        elif decision.action == "SELL":
+            counts["sell"] += 1
+            bucket["sell"] += 1
+        else:
+            counts["hold"] += 1
+            bucket["hold"] += 1
+    return counts
+
+
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
             cycle="full", usd_egp=None, now=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
@@ -293,8 +322,10 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "closed": closed_today,
         "executed": [{"symbol": p["symbol"], "side": p.get("side", "long"), "qty": round(p["qty"], 6),
                       "entry": round(p["entry"], 4), "stop": round(p["stop"], 4)} for p in executed],
-        "decisions": [{"symbol": d.symbol, "action": d.action, "score": round(d.net_score, 3),
-                       "notional": round(d.notional, 2), "reason": d.reason} for d in decisions],
+        # v0.8.2: مع 100 عملة يُحفظ في الحالة كل قرار شراء/بيع، وأعلى 10 قرارات انتظار درجةً فقط،
+        # مع عدّادات كاملة. الجدول الكامل يبقى في تقرير الدورة نفسه، فالحالة لا تتضخم كل 15 دقيقة.
+        "decisions": [_decision_row(d) for d in _kept_decisions(decisions)],
+        "decision_counts": _decision_counts(decisions),
         "missing": [item["symbol"] for item in snapshot.get("errors", [])],
         "blocked_by_lesson": blocked_by_lesson,
         "windows": windows,
