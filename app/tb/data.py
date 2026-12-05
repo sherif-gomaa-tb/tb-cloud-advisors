@@ -26,11 +26,12 @@ class DataError(Exception):
 
 
 # رموز المصادر العامة
-COINBASE_MAP = {"BTCUSDT": "BTC-USD", "ETHUSDT": "ETH-USD", "SOLUSDT": "SOL-USD",
-                "XRPUSDT": "XRP-USD", "DOGEUSDT": "DOGE-USD", "ADAUSDT": "ADA-USD",
-                "LINKUSDT": "LINK-USD", "AVAXUSDT": "AVAX-USD",
-                "LTCUSDT": "LTC-USD", "DOTUSDT": "DOT-USD", "ATOMUSDT": "ATOM-USD", "NEARUSDT": "NEAR-USD",
-                "UNIUSDT": "UNI-USD", "AAVEUSDT": "AAVE-USD", "BCHUSDT": "BCH-USD", "ETCUSDT": "ETC-USD"}
+# v0.8.2: أي رمز عملات رقمية في قائمة السوق له منتج Coinbase مطابق (BASE-USD).
+# القائمة القديمة كانت مكتوبة يدوياً؛ الآن تُشتق من الإعدادات ويبقى الاستثناء الصريح ممكناً.
+COINBASE_OVERRIDES = {"BTCUSDT": "BTC-USD"}
+COINBASE_MAP = dict(COINBASE_OVERRIDES)
+for _symbol in config.MARKETS["crypto"]["symbols"]:
+    COINBASE_MAP.setdefault(_symbol, _symbol.replace("USDT", "-USD"))
 YAHOO_MAP = {"^SPX": "^GSPC", "^NDX": "^NDX", "EGX30": "^CASE30", "SPY": "SPY", "QQQ": "QQQ"}
 
 
@@ -146,6 +147,35 @@ def fetch_usd_egp():
         raise DataError("تعذر جلب سعر الصرف المرجعي") from exc
 
 
+def fetch_crypto(symbols, days=60, workers=6):
+    """جلب سلسلة يومية لكل رمز عملات رقمية على التوازي (المصدر عام وسريع، والتوازي يقلّل زمن الدورة)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    out, errors = {}, []
+
+    def one(symbol, attempts=2):
+        last = ""
+        for attempt in range(attempts):
+            try:
+                return symbol, fetch_history(symbol, days), None
+            except DataError as exc:
+                last = str(exc)
+                if "429" in last and attempt + 1 < attempts:
+                    import time
+                    time.sleep(0.6)
+                    continue
+                break
+        return symbol, None, last
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for symbol, history, error in pool.map(one, symbols):
+            if error is not None:
+                errors.append({"symbol": symbol, "error": error})
+                continue
+            out[symbol] = history
+    return out, errors
+
+
 def fetch_snapshot(days=60):
     snapshot = {
         "as_of": datetime.now().isoformat(timespec="seconds"),
@@ -153,13 +183,22 @@ def fetch_snapshot(days=60):
         "symbols": {},
         "errors": [],
     }
+    crypto_symbols = list(config.MARKETS["crypto"]["symbols"])
+    crypto_history, crypto_errors = fetch_crypto(crypto_symbols, days)
+    snapshot["errors"].extend(crypto_errors)
     for market in config.MARKETS.values():
-        for symbol in market["symbols"]:
-            try:
-                history = fetch_history(symbol, days)
-            except DataError as exc:
-                snapshot["errors"].append({"symbol": symbol, "error": str(exc)})
+        symbols = market["symbols"]
+        for symbol in symbols:
+            if symbol in crypto_history:
+                history = crypto_history[symbol]
+            elif symbol in crypto_symbols:
                 continue
+            else:
+                try:
+                    history = fetch_history(symbol, days)
+                except DataError as exc:
+                    snapshot["errors"].append({"symbol": symbol, "error": str(exc)})
+                    continue
             snapshot["symbols"][symbol] = {
                 "history": history,
                 "price": history[-1]["close"],
