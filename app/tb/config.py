@@ -11,7 +11,7 @@ DATA_DIR = ROOT / "data"
 STATE_DIR = Path(os.environ.get("TB_STATE_DIR") or (ROOT / "state"))
 REPORT_DIR = Path(os.environ.get("TB_REPORT_DIR") or (ROOT / "reports"))
 
-VERSION = "0.8.3"
+VERSION = "0.8.4"
 
 # ---------------------------------------------------------------------------
 # الأسواق ورأس المال الافتراضي (محفظة ورقية بالكامل)
