@@ -13,11 +13,11 @@
     },
     "global": {
       "cash": 5399.4,
-      "equity": 5999.4
+      "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3804.7033296966833,
-      "equity": 4058.2403607475744
+      "cash": 3803.441755312829,
+      "equity": 4066.166453982299
     }
   },
   "positions": [
@@ -70,6 +70,189 @@
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
         "strat_rotation": 0.4
+      }
+    },
+    {
+      "id": 14,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ADAUSDT",
+      "qty": 1804.7105000788467,
+      "entry": 0.12367813000000001,
+      "stop": 0.1297822145877355,
+      "target": 0.11146996082452904,
+      "opened": "2026-12-05",
+      "cost": 223.42642306095775,
+      "notional": 223.20321984111663,
+      "risk_amount": 11.0161055488557,
+      "score": -0.49130434782608695,
+      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "technical": -0.7,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.2,
+        "volatility": 0.0
+      }
+    },
+    {
+      "id": 15,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BTCUSDT",
+      "qty": 0.0043726134099054985,
+      "entry": 44741.308155000006,
+      "stop": 47061.568363434075,
+      "target": 40100.78773813187,
+      "opened": "2026-12-05",
+      "cost": 195.8320804592825,
+      "notional": 195.63644401526724,
+      "risk_amount": 10.145600901868937,
+      "score": -0.4720000000000001,
+      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 391 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": 0.0,
+        "technical": -0.8,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.4,
+        "volatility": 0.0
+      }
+    },
+    {
+      "id": 16,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "DOGEUSDT",
+      "qty": 4323.927411263871,
+      "entry": 0.04509744,
+      "stop": 0.0476784641316687,
+      "target": 0.0399353917366626,
+      "opened": "2026-12-05",
+      "cost": 195.1930550508216,
+      "notional": 194.9980569938278,
+      "risk_amount": 11.160160992055832,
+      "score": -0.49130434782608695,
+      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 355 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": -0.7,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.2,
+        "volatility": 0.0
+      }
+    },
+    {
+      "id": 17,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ETHUSDT",
+      "qty": 0.14831604906507107,
+      "entry": 1368.105605,
+      "stop": 1422.7445165047418,
+      "target": 1258.8277819905165,
+      "opened": "2026-12-05",
+      "cost": 203.11493005541612,
+      "notional": 202.91201803737874,
+      "risk_amount": 8.103827479599344,
+      "score": -0.4880000000000001,
+      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": 0.0,
+        "technical": -0.8,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.3,
+        "volatility": 0.0
+      }
+    },
+    {
+      "id": 18,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "SOLUSDT",
+      "qty": 3.8784728226458927,
+      "entry": 57.141415,
+      "stop": 60.01887772885893,
+      "target": 51.38648954228215,
+      "opened": "2026-12-05",
+      "cost": 221.84304655015538,
+      "notional": 221.62142512503036,
+      "risk_amount": 11.160160992055832,
+      "score": -0.49130434782608695,
+      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": -0.7,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.2,
+        "volatility": 0.0
+      }
+    },
+    {
+      "id": 19,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "XRPUSDT",
+      "qty": 298.66908824362247,
+      "entry": 0.74732615,
+      "stop": 0.782909916924259,
+      "target": 0.676158616151482,
+      "opened": "2026-12-05",
+      "cost": 223.42642306095775,
+      "notional": 223.20321984111663,
+      "risk_amount": 10.627771223542014,
+      "score": -0.47826086956521735,
+      "reason": "درجة صافية -0.48 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.8% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": -0.7,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.3,
+        "volatility": 0.0
       }
     }
   ],
@@ -492,6 +675,13 @@
       "by_currency": {
         "EGP": 100000.0,
         "USD": 10034.36
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "by_currency": {
+        "EGP": 100000.0,
+        "USD": 10054.92
       }
     }
   ],
@@ -923,11 +1113,217 @@
         "calls": 14,
         "controller_used": false
       }
+    },
+    {
+      "date": "2026-12-05",
+      "mode": "live",
+      "cycle": "full",
+      "source": "live",
+      "equity_by_currency": {
+        "EGP": 100000.0,
+        "USD": 10054.92
+      },
+      "closed": [],
+      "executed": [
+        {
+          "symbol": "ADAUSDT",
+          "side": "short",
+          "qty": 1804.7105,
+          "entry": 0.1237,
+          "stop": 0.1298
+        },
+        {
+          "symbol": "BTCUSDT",
+          "side": "short",
+          "qty": 0.004373,
+          "entry": 44741.3082,
+          "stop": 47061.5684
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "side": "short",
+          "qty": 4323.927411,
+          "entry": 0.0451,
+          "stop": 0.0477
+        },
+        {
+          "symbol": "ETHUSDT",
+          "side": "short",
+          "qty": 0.148316,
+          "entry": 1368.1056,
+          "stop": 1422.7445
+        },
+        {
+          "symbol": "SOLUSDT",
+          "side": "short",
+          "qty": 3.878473,
+          "entry": 57.1414,
+          "stop": 60.0189
+        },
+        {
+          "symbol": "XRPUSDT",
+          "side": "short",
+          "qty": 298.669088,
+          "entry": 0.7473,
+          "stop": 0.7829
+        }
+      ],
+      "decisions": [
+        {
+          "symbol": "AAVEUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ADAUSDT",
+          "action": "SELL",
+          "score": -0.491,
+          "notional": 223.2,
+          "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر)."
+        },
+        {
+          "symbol": "ATOMUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "BCHUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "BTCUSDT",
+          "action": "SELL",
+          "score": -0.472,
+          "notional": 195.64,
+          "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 391 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر)."
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "action": "SELL",
+          "score": -0.491,
+          "notional": 195.0,
+          "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 355 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر)."
+        },
+        {
+          "symbol": "DOTUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ETCUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ETHUSDT",
+          "action": "SELL",
+          "score": -0.488,
+          "notional": 202.91,
+          "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر)."
+        },
+        {
+          "symbol": "LINKUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "LTCUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "NEARUSDT",
+          "action": "BUY",
+          "score": 0.408,
+          "notional": 267.04,
+          "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 7.6% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 267 من عملة السوق بعد حدود المخاطر."
+        },
+        {
+          "symbol": "QQQ",
+          "action": "HOLD",
+          "score": 0.0,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "SOLUSDT",
+          "action": "SELL",
+          "score": -0.491,
+          "notional": 221.62,
+          "reason": "درجة صافية -0.49 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 5.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر)."
+        },
+        {
+          "symbol": "SPY",
+          "action": "HOLD",
+          "score": 0.0,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "UNIUSDT",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "XRPUSDT",
+          "action": "SELL",
+          "score": -0.478,
+          "notional": 223.2,
+          "reason": "درجة صافية -0.48 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.8% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر)."
+        },
+        {
+          "symbol": "^NDX",
+          "action": "HOLD",
+          "score": 0.0,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "^SPX",
+          "action": "HOLD",
+          "score": 0.0,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+        }
+      ],
+      "missing": [
+        "EGX30"
+      ],
+      "blocked_by_lesson": [],
+      "model": {
+        "configured": true,
+        "calls": 11,
+        "controller_used": false
+      }
     }
   ],
-  "next_id": 14,
+  "next_id": 20,
   "last_equity": {
-    "total": 110057.64036074758
+    "total": 110054.92003419925
   },
   "pre_day": {
     "2026-12-01": {
@@ -3868,6 +4264,2321 @@
           }
         }
       }
+    },
+    "2026-12-05": {
+      "version": "0.3.0",
+      "started": "2026-12-01",
+      "start_capital": {
+        "egx": 100000.0,
+        "global": 6000.0,
+        "crypto": 4000.0
+      },
+      "markets": {
+        "egx": {
+          "cash": 100000.0,
+          "equity": 100000.0
+        },
+        "global": {
+          "cash": 5399.4,
+          "equity": 5999.4
+        },
+        "crypto": {
+          "cash": 3804.7033296966833,
+          "equity": 4058.2403607475744
+        }
+      },
+      "positions": [
+        {
+          "id": 7,
+          "market": "global",
+          "side": "long",
+          "symbol": "^NDX",
+          "qty": 0.021912809835493905,
+          "entry": 27381.244327148437,
+          "stop": 26255.397227429516,
+          "target": 29632.938526586284,
+          "opened": "2026-12-03",
+          "cost": 600.6,
+          "notional": 600.0,
+          "risk_amount": 24.670473399983088,
+          "score": 0.30333333333333334,
+          "reason": "درجة صافية 0.30 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 4.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 600 من عملة السوق بعد حدود المخاطر.",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "global": 0.2,
+            "technical": 0.2,
+            "macro": 0.3,
+            "strat_meanrev": 0.0,
+            "strat_breakout": 0.0
+          }
+        },
+        {
+          "id": 13,
+          "market": "crypto",
+          "side": "long",
+          "symbol": "NEARUSDT",
+          "qty": 94.13969666229438,
+          "entry": 2.6945466,
+          "stop": 2.478982872,
+          "target": 3.1256740559999994,
+          "opened": "2026-12-05",
+          "cost": 253.91746336598308,
+          "notional": 253.66379956641666,
+          "risk_amount": 20.293103965313332,
+          "score": 0.408,
+          "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 254 من عملة السوق بعد حدود المخاطر.",
+          "strategy": [
+            "strat_meanrev",
+            "strat_rotation"
+          ],
+          "opinions": {
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.4
+          }
+        }
+      ],
+      "closed": [
+        {
+          "id": 1,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "BTCUSDT",
+          "qty": 0.006615400358078291,
+          "entry": 60464.97239,
+          "exit": 56601.976423091124,
+          "pnl": 25.15526490274399,
+          "r": 1.954384288434478,
+          "opened": "2026-12-01",
+          "closed": "2026-12-03",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "crypto_majors": -0.6,
+            "technical": -0.5,
+            "macro": -0.35
+          },
+          "score": -0.6683333333333333
+        },
+        {
+          "id": 2,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "ETHUSDT",
+          "qty": 0.23754272150172132,
+          "entry": 1683.907625,
+          "exit": 1559.5886680992767,
+          "pnl": 29.13106335645303,
+          "r": 1.9606179932885122,
+          "opened": "2026-12-01",
+          "closed": "2026-12-03",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "crypto_majors": -0.6,
+            "technical": -0.6,
+            "macro": -0.35
+          },
+          "score": -0.7216666666666666
+        },
+        {
+          "id": 4,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "ETHUSDT",
+          "qty": 0.263033133122728,
+          "entry": 1525.007115,
+          "exit": 1589.7652112021042,
+          "pnl": -17.43465233859537,
+          "r": -1.036262688229891,
+          "opened": "2026-12-03",
+          "closed": "2026-12-03",
+          "exit_reason": "وقف الخسارة",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "crypto_majors": -1.0,
+            "technical": -0.8,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "strat_funding": 0.0
+          },
+          "score": -0.7315151515151516,
+          "intraday": true
+        },
+        {
+          "id": 5,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "SOLUSDT",
+          "qty": 6.214432696263004,
+          "entry": 64.54771,
+          "exit": 67.55384852775722,
+          "pnl": -19.082572955883364,
+          "r": -1.0330737672833314,
+          "opened": "2026-12-03",
+          "closed": "2026-12-03",
+          "exit_reason": "وقف الخسارة",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "altcoins": -0.5,
+            "technical": -0.8,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "strat_funding": 0.0
+          },
+          "score": -0.4670707070707072,
+          "intraday": true
+        },
+        {
+          "id": 11,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "SOLUSDT",
+          "qty": 4.1008031179429185,
+          "entry": 66.66665,
+          "exit": 62.24838974921852,
+          "pnl": 17.84502860610517,
+          "r": 1.9560498160785342,
+          "opened": "2026-12-04",
+          "closed": "2026-12-04",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "altcoins": -0.6,
+            "technical": 0.0,
+            "fundamental": 0.0,
+            "macro": 0.0,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "strat_funding": 0.0,
+            "trend": -1.0,
+            "meanrev": 0.0,
+            "volatility": -0.3
+          },
+          "score": -0.5257142857142857,
+          "intraday": true
+        },
+        {
+          "id": 6,
+          "market": "crypto",
+          "side": "long",
+          "symbol": "LINKUSDT",
+          "qty": 48.39455456938334,
+          "entry": 8.372184,
+          "exit": 7.974609963103878,
+          "pnl": -20.0315142364214,
+          "r": -1.0516689080369304,
+          "opened": "2026-12-03",
+          "closed": "2026-12-04",
+          "exit_reason": "وقف الخسارة",
+          "strategy": [
+            "strat_meanrev",
+            "strat_rotation"
+          ],
+          "opinions": {
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.4
+          },
+          "score": 0.408,
+          "intraday": true
+        },
+        {
+          "id": 3,
+          "market": "crypto",
+          "side": "long",
+          "symbol": "DOGEUSDT",
+          "qty": 7404.006205445799,
+          "entry": 0.05417707499999999,
+          "exit": 0.05169693242090401,
+          "pnl": -19.14688285395681,
+          "r": -1.0536757586237187,
+          "opened": "2026-12-03",
+          "closed": "2026-12-04",
+          "exit_reason": "وقف الخسارة",
+          "strategy": [
+            "strat_meanrev",
+            "strat_rotation"
+          ],
+          "opinions": {
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.4
+          },
+          "score": 0.408,
+          "intraday": true
+        },
+        {
+          "id": 8,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "ADAUSDT",
+          "qty": 2054.5709871366166,
+          "entry": 0.13799097,
+          "exit": 0.12939737730195428,
+          "pnl": 17.372633989224965,
+          "r": 1.95318751166475,
+          "opened": "2026-12-04",
+          "closed": "2026-12-04",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "technical": 0.0,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "trend": -1.0,
+            "meanrev": 0.0,
+            "volatility": -0.3
+          },
+          "score": -0.4533333333333332,
+          "intraday": true
+        },
+        {
+          "id": 9,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "BTCUSDT",
+          "qty": 0.004559059836137883,
+          "entry": 51081.816315000004,
+          "exit": 47277.180993220434,
+          "pnl": 17.112675029558076,
+          "r": 1.9609699694047793,
+          "opened": "2026-12-04",
+          "closed": "2026-12-04",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "crypto_majors": -0.8,
+            "technical": 0.0,
+            "fundamental": 0.0,
+            "macro": 0.0,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "strat_funding": 0.0,
+            "trend": -1.0,
+            "meanrev": 0.5,
+            "volatility": -0.5
+          },
+          "score": -0.49028571428571444,
+          "intraday": true
+        },
+        {
+          "id": 10,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "ETHUSDT",
+          "qty": 0.1682109176801763,
+          "entry": 1565.067075,
+          "exit": 1479.8251613890297,
+          "pnl": 14.075359144398826,
+          "r": 1.9463928623626638,
+          "opened": "2026-12-04",
+          "closed": "2026-12-04",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "crypto_majors": -0.6,
+            "technical": 0.0,
+            "fundamental": 0.0,
+            "macro": 0.0,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "strat_funding": 0.0,
+            "trend": -1.0,
+            "meanrev": 0.0,
+            "volatility": -0.3
+          },
+          "score": -0.5534693877551021,
+          "intraday": true
+        },
+        {
+          "id": 12,
+          "market": "crypto",
+          "side": "short",
+          "symbol": "XRPUSDT",
+          "qty": 297.7005759947677,
+          "entry": 0.81629165,
+          "exit": 0.7599742860633031,
+          "pnl": 16.52270118807692,
+          "r": 1.9578078030895152,
+          "opened": "2026-12-04",
+          "closed": "2026-12-04",
+          "exit_reason": "الهدف",
+          "strategy": [
+            "panel"
+          ],
+          "opinions": {
+            "altcoins": -0.8,
+            "technical": 0.0,
+            "macro": 0.0,
+            "strat_meanrev": 0.5,
+            "strat_breakout": 0.0,
+            "strat_rotation": 0.0,
+            "trend": -1.0,
+            "meanrev": 0.4,
+            "volatility": -0.5
+          },
+          "score": -0.427846153846154,
+          "intraday": true
+        }
+      ],
+      "weights": {
+        "egx": 1.0,
+        "global": 1.0,
+        "crypto_majors": 1.0,
+        "altcoins": 1.0,
+        "technical": 1.0,
+        "fundamental": 1.0,
+        "macro": 1.0,
+        "risk": 1.0,
+        "discipline": 1.0,
+        "reviewer": 1.0
+      },
+      "counters": {
+        "losses": {
+          "LINKUSDT": {
+            "count": 1,
+            "last": "2026-12-04"
+          },
+          "DOGEUSDT": {
+            "count": 1,
+            "last": "2026-12-04"
+          }
+        }
+      },
+      "advisor_stats": {
+        "egx": {
+          "votes": 0,
+          "correct": 0
+        },
+        "global": {
+          "votes": 0,
+          "correct": 0
+        },
+        "crypto_majors": {
+          "votes": 5,
+          "correct": 4
+        },
+        "altcoins": {
+          "votes": 3,
+          "correct": 2
+        },
+        "technical": {
+          "votes": 4,
+          "correct": 2
+        },
+        "fundamental": {
+          "votes": 0,
+          "correct": 0
+        },
+        "macro": {
+          "votes": 2,
+          "correct": 2
+        },
+        "risk": {
+          "votes": 0,
+          "correct": 0
+        },
+        "discipline": {
+          "votes": 0,
+          "correct": 0
+        },
+        "reviewer": {
+          "votes": 0,
+          "correct": 0
+        },
+        "strat_meanrev": {
+          "votes": 9,
+          "correct": 0
+        },
+        "trend": {
+          "votes": 5,
+          "correct": 5
+        },
+        "volatility": {
+          "votes": 5,
+          "correct": 5
+        },
+        "strat_rotation": {
+          "votes": 2,
+          "correct": 0
+        },
+        "meanrev": {
+          "votes": 2,
+          "correct": 0
+        }
+      },
+      "equity_history": [
+        {
+          "date": "2026-12-01",
+          "by_currency": {
+            "EGP": 100000.0,
+            "USD": 9998.8
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "by_currency": {
+            "EGP": 100000.0,
+            "USD": 10003.27
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "by_currency": {
+            "EGP": 100000.0,
+            "USD": 10050.75
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "by_currency": {
+            "EGP": 100000.0,
+            "USD": 10034.36
+          }
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-12-01",
+          "mode": "live",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 9998.8
+          },
+          "closed": [],
+          "executed": [
+            {
+              "symbol": "BTCUSDT",
+              "side": "short",
+              "qty": 0.006615,
+              "entry": 60464.9724,
+              "stop": 62410.6138
+            },
+            {
+              "symbol": "ETHUSDT",
+              "side": "short",
+              "qty": 0.237543,
+              "entry": 1683.9076,
+              "stop": 1746.4568
+            }
+          ],
+          "decisions": [
+            {
+              "symbol": "BTCUSDT",
+              "action": "SELL",
+              "score": -0.668,
+              "notional": 400.0,
+              "reason": "درجة صافية -0.67 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 3.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "EGX30",
+              "action": "HOLD",
+              "score": -0.315,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.722,
+              "notional": 400.0,
+              "reason": "درجة صافية -0.72 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 3.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "HOLD",
+              "score": 0.149,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.15 ونسبة الاتفاق 67%. اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13."
+            },
+            {
+              "symbol": "^NDX",
+              "action": "HOLD",
+              "score": 0.086,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.09 ونسبة الاتفاق 67%. اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13."
+            },
+            {
+              "symbol": "^SPX",
+              "action": "HOLD",
+              "score": 0.076,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.08 ونسبة الاتفاق 67%. اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13."
+            }
+          ],
+          "missing": [
+            "EGX30"
+          ],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 10,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "mode": "live",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10003.27
+          },
+          "closed": [],
+          "executed": [],
+          "decisions": [
+            {
+              "symbol": "BTCUSDT",
+              "action": "SELL",
+              "score": -0.65,
+              "notional": 399.88,
+              "reason": "درجة صافية -0.65 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 2.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "EGX30",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.45,
+              "notional": 399.88,
+              "reason": "درجة صافية -0.45 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 3.3% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "HOLD",
+              "score": 0.18,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.18 ونسبة الاتفاق 100%. اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+            },
+            {
+              "symbol": "^NDX",
+              "action": "HOLD",
+              "score": 0.306,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.31 ونسبة الاتفاق 100%. اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30."
+            },
+            {
+              "symbol": "^SPX",
+              "action": "HOLD",
+              "score": 0.26,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.26 ونسبة الاتفاق 100%. اتفاق المستشارين 100% (عدد الآراء 4)، ومعامل الثقة 1.30."
+            }
+          ],
+          "missing": [
+            "EGX30"
+          ],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 15,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "mode": "live",
+          "cycle": "full",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10050.75
+          },
+          "closed": [],
+          "executed": [
+            {
+              "symbol": "LINKUSDT",
+              "side": "long",
+              "qty": 48.394555,
+              "entry": 8.3722,
+              "stop": 7.9786
+            },
+            {
+              "symbol": "^NDX",
+              "side": "long",
+              "qty": 0.021913,
+              "entry": 27381.2443,
+              "stop": 26255.3972
+            }
+          ],
+          "decisions": [
+            {
+              "symbol": "ADAUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "HOLD",
+              "score": -0.173,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.17 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "HOLD",
+              "score": -0.058,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.06 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "BUY",
+              "score": 0.408,
+              "notional": 405.17,
+              "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 4.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "QQQ",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "SELL",
+              "score": -0.467,
+              "notional": 405.17,
+              "reason": "درجة صافية -0.47 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 4.8% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "SPY",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "^NDX",
+              "action": "BUY",
+              "score": 0.303,
+              "notional": 600.0,
+              "reason": "درجة صافية 0.30 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 4.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 600 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "^SPX",
+              "action": "HOLD",
+              "score": 0.075,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.07 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00."
+            }
+          ],
+          "missing": [
+            "EGX30"
+          ],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 15,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "mode": "live",
+          "cycle": "full",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10034.36
+          },
+          "closed": [],
+          "executed": [],
+          "decisions": [
+            {
+              "symbol": "AAVEUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ADAUSDT",
+              "action": "SELL",
+              "score": -0.403,
+              "notional": 241.57,
+              "reason": "درجة صافية -0.40 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 3.4% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر)."
+            },
+            {
+              "symbol": "ATOMUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BCHUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "SELL",
+              "score": -0.37,
+              "notional": 211.38,
+              "reason": "درجة صافية -0.37 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 48% (حذر)."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "HOLD",
+              "score": -0.008,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.01 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+            },
+            {
+              "symbol": "DOTUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.45,
+              "notional": 231.51,
+              "reason": "درجة صافية -0.45 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 2.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر)."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "LTCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "NEARUSDT",
+              "action": "HOLD",
+              "score": 0.36,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "QQQ",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "SELL",
+              "score": -0.496,
+              "notional": 231.51,
+              "reason": "درجة صافية -0.50 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 3.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر)."
+            },
+            {
+              "symbol": "SPY",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "UNIUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "SELL",
+              "score": -0.416,
+              "notional": 221.44,
+              "reason": "درجة صافية -0.42 مع اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00. وقف الخسارة 4.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 403 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر)."
+            },
+            {
+              "symbol": "^NDX",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "^SPX",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            }
+          ],
+          "missing": [
+            "EGX30"
+          ],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 14,
+            "controller_used": false
+          }
+        }
+      ],
+      "next_id": 14,
+      "last_equity": {
+        "total": 110057.64036074758
+      },
+      "candidate_log": [
+        {
+          "date": "2026-12-01",
+          "closed": 0,
+          "adopted": false,
+          "reason": "عينة غير كافية: 0 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-03",
+          "closed": 2,
+          "adopted": false,
+          "reason": "عينة غير كافية: 2 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-03",
+          "closed": 3,
+          "adopted": false,
+          "reason": "عينة غير كافية: 3 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-03",
+          "closed": 4,
+          "adopted": false,
+          "reason": "عينة غير كافية: 4 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-04",
+          "closed": 5,
+          "adopted": false,
+          "reason": "عينة غير كافية: 5 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-04",
+          "closed": 6,
+          "adopted": false,
+          "reason": "عينة غير كافية: 6 من 20 صفقة مغلقة"
+        },
+        {
+          "date": "2026-12-04",
+          "closed": 11,
+          "adopted": false,
+          "reason": "عينة غير كافية: 11 من 20 صفقة مغلقة"
+        }
+      ],
+      "_last_closed_count": 11,
+      "mistakes": [
+        {
+          "date": "2026-12-03",
+          "symbol": "ETHUSDT",
+          "side": "short",
+          "r": -1.036262688229891,
+          "exit_reason": "وقف الخسارة",
+          "advisors_aligned_with_loss": [
+            "crypto_majors",
+            "technical"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "symbol": "SOLUSDT",
+          "side": "short",
+          "r": -1.0330737672833314,
+          "exit_reason": "وقف الخسارة",
+          "advisors_aligned_with_loss": [
+            "altcoins",
+            "technical"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "symbol": "LINKUSDT",
+          "side": "long",
+          "r": -1.0516689080369304,
+          "exit_reason": "وقف الخسارة",
+          "advisors_aligned_with_loss": [
+            "strat_meanrev",
+            "strat_rotation"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "symbol": "DOGEUSDT",
+          "side": "long",
+          "r": -1.0536757586237187,
+          "exit_reason": "وقف الخسارة",
+          "advisors_aligned_with_loss": [
+            "strat_meanrev",
+            "strat_rotation"
+          ]
+        }
+      ],
+      "lessons": [],
+      "daily_scores": {
+        "global": {
+          "n": 2,
+          "hits": 0
+        },
+        "crypto_majors": {
+          "n": 6,
+          "hits": 5
+        },
+        "altcoins": {
+          "n": 3,
+          "hits": 0
+        },
+        "technical": {
+          "n": 16,
+          "hits": 11
+        },
+        "macro": {
+          "n": 5,
+          "hits": 5
+        },
+        "strat_meanrev": {
+          "n": 26,
+          "hits": 6
+        },
+        "strat_rotation": {
+          "n": 3,
+          "hits": 1
+        },
+        "fundamental": {
+          "n": 1,
+          "hits": 1
+        },
+        "meanrev": {
+          "n": 2,
+          "hits": 0
+        },
+        "volatility": {
+          "n": 6,
+          "hits": 6
+        }
+      },
+      "score_pending": [
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "BTCUSDT",
+          "stance": 0.5,
+          "price": 43227.07
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "ETHUSDT",
+          "stance": 0.5,
+          "price": 1371.58
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "SOLUSDT",
+          "stance": 0.5,
+          "price": 56.33
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "XRPUSDT",
+          "stance": 0.5,
+          "price": 0.7328
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "DOGEUSDT",
+          "stance": 0.5,
+          "price": 0.04439
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "ADAUSDT",
+          "stance": 0.5,
+          "price": 0.11904
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "LINKUSDT",
+          "stance": 0.5,
+          "price": 7.346
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "AVAXUSDT",
+          "stance": 0.5,
+          "price": 5.332
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "LTCUSDT",
+          "stance": 0.5,
+          "price": 33.051
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "DOTUSDT",
+          "stance": 0.5,
+          "price": 0.492
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "ATOMUSDT",
+          "stance": 0.5,
+          "price": 0.9515
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "NEARUSDT",
+          "stance": 0.5,
+          "price": 2.6932
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "UNIUSDT",
+          "stance": 0.5,
+          "price": 3.7466
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "AAVEUSDT",
+          "stance": 0.5,
+          "price": 75.46
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "BCHUSDT",
+          "stance": 0.5,
+          "price": 160.23
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_meanrev",
+          "symbol": "ETCUSDT",
+          "stance": 0.5,
+          "price": 4.211
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "strat_rotation",
+          "symbol": "NEARUSDT",
+          "stance": 0.4,
+          "price": 2.6932
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "BTCUSDT",
+          "stance": -1.0,
+          "price": 43227.07
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "ETHUSDT",
+          "stance": -1.0,
+          "price": 1371.58
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "SOLUSDT",
+          "stance": -1.0,
+          "price": 56.33
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "XRPUSDT",
+          "stance": -1.0,
+          "price": 0.7328
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "DOGEUSDT",
+          "stance": -1.0,
+          "price": 0.04439
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "trend",
+          "symbol": "ADAUSDT",
+          "stance": -1.0,
+          "price": 0.11904
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "BTCUSDT",
+          "stance": 0.2,
+          "price": 43227.07
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "ETHUSDT",
+          "stance": 0.2,
+          "price": 1371.58
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "SOLUSDT",
+          "stance": 0.2,
+          "price": 56.33
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "XRPUSDT",
+          "stance": 0.2,
+          "price": 0.7328
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "DOGEUSDT",
+          "stance": 0.2,
+          "price": 0.04439
+        },
+        {
+          "date": "2026-12-05",
+          "advisor": "meanrev",
+          "symbol": "ADAUSDT",
+          "stance": 0.2,
+          "price": 0.11904
+        }
+      ],
+      "learning_history": [
+        {
+          "date": "2026-12-02",
+          "scores": {
+            "egx": {
+              "n": 0,
+              "hits": 0
+            },
+            "global": {
+              "n": 2,
+              "hits": 0
+            },
+            "crypto_majors": {
+              "n": 2,
+              "hits": 2
+            },
+            "altcoins": {
+              "n": 1,
+              "hits": 0
+            },
+            "technical": {
+              "n": 5,
+              "hits": 2
+            },
+            "fundamental": {
+              "n": 0,
+              "hits": 0
+            },
+            "macro": {
+              "n": 5,
+              "hits": 5
+            }
+          },
+          "weights": {
+            "egx": 1.0,
+            "global": 1.0,
+            "crypto_majors": 1.0,
+            "altcoins": 1.0,
+            "technical": 1.0,
+            "fundamental": 1.0,
+            "macro": 1.0,
+            "risk": 1.0,
+            "discipline": 1.0,
+            "reviewer": 1.0
+          },
+          "closed": 0,
+          "lessons": 0
+        },
+        {
+          "date": "2026-12-03",
+          "scores": {
+            "egx": {
+              "n": 0,
+              "hits": 0
+            },
+            "global": {
+              "n": 2,
+              "hits": 0
+            },
+            "crypto_majors": {
+              "n": 4,
+              "hits": 4
+            },
+            "altcoins": {
+              "n": 2,
+              "hits": 0
+            },
+            "technical": {
+              "n": 8,
+              "hits": 5
+            },
+            "fundamental": {
+              "n": 0,
+              "hits": 0
+            },
+            "macro": {
+              "n": 5,
+              "hits": 5
+            }
+          },
+          "weights": {
+            "egx": 1.0,
+            "global": 1.0,
+            "crypto_majors": 1.0,
+            "altcoins": 1.0,
+            "technical": 1.0,
+            "fundamental": 1.0,
+            "macro": 1.0,
+            "risk": 1.0,
+            "discipline": 1.0,
+            "reviewer": 1.0
+          },
+          "closed": 2,
+          "lessons": 0
+        },
+        {
+          "date": "2026-12-04",
+          "scores": {
+            "crypto_majors": {
+              "n": 6,
+              "hits": 5
+            },
+            "altcoins": {
+              "n": 3,
+              "hits": 0
+            },
+            "technical": {
+              "n": 11,
+              "hits": 6
+            },
+            "fundamental": {
+              "n": 1,
+              "hits": 1
+            },
+            "macro": {
+              "n": 5,
+              "hits": 5
+            },
+            "trend": {
+              "n": 0,
+              "hits": 0
+            },
+            "meanrev": {
+              "n": 0,
+              "hits": 0
+            },
+            "volatility": {
+              "n": 0,
+              "hits": 0
+            }
+          },
+          "weights": {
+            "egx": 1.0,
+            "global": 1.0,
+            "crypto_majors": 1.0,
+            "altcoins": 1.0,
+            "technical": 1.0,
+            "fundamental": 1.0,
+            "macro": 1.0,
+            "risk": 1.0,
+            "discipline": 1.0,
+            "reviewer": 1.0
+          },
+          "closed": 4,
+          "lessons": 0
+        }
+      ],
+      "knowledge": {
+        "enabled_since": "2026-12-02"
+      },
+      "midday_days": [
+        {
+          "date": "2026-12-02",
+          "mode": "live",
+          "cycle": "midday",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10011.27
+          },
+          "closed": [],
+          "executed": [],
+          "decisions": [
+            {
+              "symbol": "ADAUSDT",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "SELL",
+              "score": -0.376,
+              "notional": 400.33,
+              "reason": "درجة صافية -0.38 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 2.6% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "HOLD",
+              "score": 0.36,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.431,
+              "notional": 400.33,
+              "reason": "درجة صافية -0.43 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 3.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 400 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "HOLD",
+              "score": -0.072,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.07 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "HOLD",
+              "score": 0.0,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 0 أقل من الحد الأدنى 2."
+            }
+          ],
+          "missing": [],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 8,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "mode": "live",
+          "cycle": "midday",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10051.68
+          },
+          "closed": [
+            {
+              "id": 1,
+              "market": "crypto",
+              "side": "short",
+              "symbol": "BTCUSDT",
+              "qty": 0.006615400358078291,
+              "entry": 60464.97239,
+              "exit": 56601.976423091124,
+              "pnl": 25.15526490274399,
+              "r": 1.954384288434478,
+              "opened": "2026-12-01",
+              "closed": "2026-12-03",
+              "exit_reason": "الهدف",
+              "strategy": [
+                "panel"
+              ],
+              "opinions": {
+                "crypto_majors": -0.6,
+                "technical": -0.5,
+                "macro": -0.35
+              },
+              "score": -0.6683333333333333
+            },
+            {
+              "id": 2,
+              "market": "crypto",
+              "side": "short",
+              "symbol": "ETHUSDT",
+              "qty": 0.23754272150172132,
+              "entry": 1683.907625,
+              "exit": 1559.5886680992767,
+              "pnl": 29.13106335645303,
+              "r": 1.9606179932885122,
+              "opened": "2026-12-01",
+              "closed": "2026-12-03",
+              "exit_reason": "الهدف",
+              "strategy": [
+                "panel"
+              ],
+              "opinions": {
+                "crypto_majors": -0.6,
+                "technical": -0.6,
+                "macro": -0.35
+              },
+              "score": -0.7216666666666666
+            }
+          ],
+          "executed": [
+            {
+              "symbol": "DOGEUSDT",
+              "side": "long",
+              "qty": 7404.006205,
+              "entry": 0.0542,
+              "stop": 0.0517
+            },
+            {
+              "symbol": "ETHUSDT",
+              "side": "short",
+              "qty": 0.263033,
+              "entry": 1525.0071,
+              "stop": 1588.9707
+            },
+            {
+              "symbol": "SOLUSDT",
+              "side": "short",
+              "qty": 6.214433,
+              "entry": 64.5477,
+              "stop": 67.5201
+            }
+          ],
+          "decisions": [
+            {
+              "symbol": "ADAUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "HOLD",
+              "score": -0.214,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.21 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 4)، ومعامل الثقة 1.00."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "BUY",
+              "score": 0.408,
+              "notional": 401.13,
+              "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 4.5% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 401 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.732,
+              "notional": 401.13,
+              "reason": "درجة صافية -0.73 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 4.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 401 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "SELL",
+              "score": -0.467,
+              "notional": 401.13,
+              "reason": "درجة صافية -0.47 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 4.6% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 401 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            }
+          ],
+          "missing": [],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 8,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "mode": "live",
+          "cycle": "midday",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10025.61
+          },
+          "closed": [],
+          "executed": [
+            {
+              "symbol": "ADAUSDT",
+              "side": "short",
+              "qty": 2054.570987,
+              "entry": 0.138,
+              "stop": 0.1423
+            },
+            {
+              "symbol": "BTCUSDT",
+              "side": "short",
+              "qty": 0.004559,
+              "entry": 51081.8163,
+              "stop": 52995.9474
+            },
+            {
+              "symbol": "ETHUSDT",
+              "side": "short",
+              "qty": 0.168211,
+              "entry": 1565.0671,
+              "stop": 1608.0578
+            },
+            {
+              "symbol": "SOLUSDT",
+              "side": "short",
+              "qty": 4.100803,
+              "entry": 66.6667,
+              "stop": 68.8913
+            },
+            {
+              "symbol": "XRPUSDT",
+              "side": "short",
+              "qty": 297.700576,
+              "entry": 0.8163,
+              "stop": 0.8446
+            }
+          ],
+          "decisions": [
+            {
+              "symbol": "AAVEUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ADAUSDT",
+              "action": "SELL",
+              "score": -0.453,
+              "notional": 283.51,
+              "reason": "درجة صافية -0.45 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 3.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 30% (حذر)."
+            },
+            {
+              "symbol": "ATOMUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BCHUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "SELL",
+              "score": -0.49,
+              "notional": 232.89,
+              "reason": "درجة صافية -0.49 مع اتفاق المستشارين 60% (عدد الآراء 5)، ومعامل الثقة 1.08. وقف الخسارة 3.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر)."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "HOLD",
+              "score": 0.072,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية 0.07 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+            },
+            {
+              "symbol": "DOTUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "SELL",
+              "score": -0.553,
+              "notional": 263.26,
+              "reason": "درجة صافية -0.55 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 2.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 35% (حذر)."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "LTCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "NEARUSDT",
+              "action": "HOLD",
+              "score": -0.045,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.05 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "SELL",
+              "score": -0.526,
+              "notional": 273.39,
+              "reason": "درجة صافية -0.53 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 3.3% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 32% (حذر)."
+            },
+            {
+              "symbol": "UNIUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "SELL",
+              "score": -0.428,
+              "notional": 243.01,
+              "reason": "درجة صافية -0.43 مع اتفاق المستشارين 60% (عدد الآراء 5)، ومعامل الثقة 1.08. وقف الخسارة 3.5% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 405 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر)."
+            }
+          ],
+          "missing": [],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 14,
+            "controller_used": false
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "mode": "live",
+          "cycle": "midday",
+          "source": "live",
+          "equity_by_currency": {
+            "EGP": 100000.0,
+            "USD": 10057.64
+          },
+          "closed": [],
+          "executed": [
+            {
+              "symbol": "NEARUSDT",
+              "side": "long",
+              "qty": 94.139697,
+              "entry": 2.6945,
+              "stop": 2.479
+            }
+          ],
+          "decisions": [
+            {
+              "symbol": "AAVEUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ADAUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "ATOMUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "AVAXUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BCHUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "BTCUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "DOTUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "ETHUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "LINKUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "LTCUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "NEARUSDT",
+              "action": "BUY",
+              "score": 0.408,
+              "notional": 253.66,
+              "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 254 من عملة السوق بعد حدود المخاطر."
+            },
+            {
+              "symbol": "SOLUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            },
+            {
+              "symbol": "UNIUSDT",
+              "action": "HOLD",
+              "score": 0.45,
+              "notional": 0.0,
+              "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+            },
+            {
+              "symbol": "XRPUSDT",
+              "action": "HOLD",
+              "score": -0.347,
+              "notional": 0.0,
+              "reason": "لا قرار: الدرجة الصافية -0.35 ونسبة الاتفاق 33%. اتفاق المستشارين 33% (عدد الآراء 3)، ومعامل الثقة 0.87."
+            }
+          ],
+          "missing": [],
+          "blocked_by_lesson": [],
+          "model": {
+            "configured": true,
+            "calls": 10,
+            "controller_used": false
+          }
+        }
+      ],
+      "grid": {
+        "anchor": 43142.43,
+        "date": "2026-12-05",
+        "lots": [
+          {
+            "level": -0.03,
+            "price": 41848.1571,
+            "qty": 0.00023895914881279207
+          }
+        ],
+        "realized_usd": 0.44814265099979234,
+        "events": 13,
+        "last_price": 43368.99
+      },
+      "intraday_closed": [
+        {
+          "id": 4,
+          "date": "2026-12-03",
+          "ts": "2026-12-03T15:38:32.179420+00:00",
+          "symbol": "ETHUSDT",
+          "reason": "وقف الخسارة",
+          "pnl": -17.43,
+          "r": -1.04
+        },
+        {
+          "id": 5,
+          "date": "2026-12-03",
+          "ts": "2026-12-03T15:53:12.226742+00:00",
+          "symbol": "SOLUSDT",
+          "reason": "وقف الخسارة",
+          "pnl": -19.08,
+          "r": -1.03
+        },
+        {
+          "id": 11,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T20:34:17.352432+00:00",
+          "symbol": "SOLUSDT",
+          "reason": "الهدف",
+          "pnl": 17.85,
+          "r": 1.96
+        },
+        {
+          "id": 6,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T22:39:31.109197+00:00",
+          "symbol": "LINKUSDT",
+          "reason": "وقف الخسارة",
+          "pnl": -20.03,
+          "r": -1.05
+        },
+        {
+          "id": 3,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T23:40:06.820130+00:00",
+          "symbol": "DOGEUSDT",
+          "reason": "وقف الخسارة",
+          "pnl": -19.15,
+          "r": -1.05
+        },
+        {
+          "id": 8,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T23:40:06.820130+00:00",
+          "symbol": "ADAUSDT",
+          "reason": "الهدف",
+          "pnl": 17.37,
+          "r": 1.95
+        },
+        {
+          "id": 9,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T23:40:06.820130+00:00",
+          "symbol": "BTCUSDT",
+          "reason": "الهدف",
+          "pnl": 17.11,
+          "r": 1.96
+        },
+        {
+          "id": 10,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T23:40:06.820130+00:00",
+          "symbol": "ETHUSDT",
+          "reason": "الهدف",
+          "pnl": 14.08,
+          "r": 1.95
+        },
+        {
+          "id": 12,
+          "date": "2026-12-04",
+          "ts": "2026-12-04T23:40:06.820130+00:00",
+          "symbol": "XRPUSDT",
+          "reason": "الهدف",
+          "pnl": 16.52,
+          "r": 1.96
+        }
+      ],
+      "window_review": {
+        "date": "2026-12-05",
+        "day": 5,
+        "left": 25,
+        "goal": "إتقان تداول العملات الرقمية",
+        "lessons_active": 0,
+        "mistakes_logged": 4,
+        "notes_enabled": true,
+        "sent_in_calls": true
+      },
+      "caution": {
+        "date": "2026-12-05",
+        "by_symbol": {
+          "BTCUSDT": {
+            "risk_expert": {
+              "caution": 1.0,
+              "reason": "مستويات تشبع بيعي شديدة وانهيار حاد في الأسعار يتطلب حذراً قصوى."
+            },
+            "skeptic": {
+              "caution": 0.9,
+              "reason": "تشبع بيعي حاد وهبوط متسارع يرفع مخاطر المطاردة والانتقام."
+            }
+          },
+          "ETHUSDT": {
+            "risk_expert": {
+              "caution": 0.95,
+              "reason": "ضغوط بيعية واسعة النطاق وانخفاض كبير تحت المتوسطات المتحركة."
+            },
+            "skeptic": {
+              "caution": 0.85,
+              "reason": "ضغط بيعي قوي تحت المتوسطات يهدد بتكرار خسائر السلاسل السابقة."
+            }
+          },
+          "SOLUSDT": {
+            "risk_expert": {
+              "caution": 0.9,
+              "reason": "تقلبات مرتفعة وهبوط متواصل يهدد سلامة رأس المال."
+            },
+            "skeptic": {
+              "caution": 0.85,
+              "reason": "سجلنا خسارة سابقة هنا والبيانات توحي بانخفاض حاد يستوجب الحذر."
+            }
+          },
+          "XRPUSDT": {
+            "risk_expert": {
+              "caution": 0.95,
+              "reason": "تراجع ملحوظ وابتعاد واسع عن متوسط الخمسين يوماً."
+            },
+            "skeptic": {
+              "caution": 0.85,
+              "reason": "ابتتعاد تام عن المتوسطات مع زخم هابط يمنع التسرع في الشراء."
+            }
+          },
+          "DOGEUSDT": {
+            "risk_expert": {
+              "caution": 1.0,
+              "reason": "تقلب عالٍ جداً مع هبوط حاد يزيد من خطر الخراب."
+            },
+            "skeptic": {
+              "caution": 0.85,
+              "reason": "تقلب عال مع خسائر متكررة حديثاً يجعل الثقة في أي اتجاه مغامرة غير محسوبة."
+            }
+          },
+          "ADAUSDT": {
+            "risk_expert": {
+              "caution": 0.9,
+              "reason": "سوق سلبي بامتياز وتداول قرب أدنى المستويات يفرض أقصى درجات الحذر."
+            },
+            "skeptic": {
+              "caution": 0.85,
+              "reason": "استمرار الهبوط تحت المتوسطات المتحركة يفرض الحذر وعدم الاطمئنان للعينات الصغيرة."
+            }
+          }
+        }
+      },
+      "intraday_pending": [],
+      "intraday_scores": {
+        "crypto_majors": {
+          "h1": {
+            "n": 2,
+            "hits": 0
+          },
+          "h4": {
+            "n": 2,
+            "hits": 1
+          }
+        },
+        "altcoins": {
+          "h1": {
+            "n": 2,
+            "hits": 1
+          },
+          "h4": {
+            "n": 2,
+            "hits": 2
+          }
+        },
+        "strat_meanrev": {
+          "h1": {
+            "n": 47,
+            "hits": 19
+          },
+          "h4": {
+            "n": 47,
+            "hits": 2
+          }
+        },
+        "strat_rotation": {
+          "h1": {
+            "n": 3,
+            "hits": 2
+          },
+          "h4": {
+            "n": 3,
+            "hits": 1
+          }
+        },
+        "trend": {
+          "h1": {
+            "n": 11,
+            "hits": 7
+          },
+          "h4": {
+            "n": 11,
+            "hits": 10
+          }
+        },
+        "meanrev": {
+          "h1": {
+            "n": 10,
+            "hits": 2
+          },
+          "h4": {
+            "n": 10,
+            "hits": 1
+          }
+        },
+        "volatility": {
+          "h1": {
+            "n": 12,
+            "hits": 7
+          },
+          "h4": {
+            "n": 12,
+            "hits": 11
+          }
+        },
+        "technical": {
+          "h1": {
+            "n": 5,
+            "hits": 5
+          },
+          "h4": {
+            "n": 5,
+            "hits": 5
+          }
+        }
+      },
+      "coach": {
+        "mult": {
+          "crypto_majors": 1.0,
+          "altcoins": 1.0,
+          "technical": 1.0,
+          "fundamental": 1.0,
+          "macro": 1.0,
+          "trend": 1.0,
+          "meanrev": 1.0,
+          "volatility": 1.0
+        },
+        "red_days": {
+          "crypto_majors": 0,
+          "altcoins": 0,
+          "technical": 0,
+          "fundamental": 0,
+          "macro": 0,
+          "trend": 0,
+          "meanrev": 0,
+          "volatility": 0
+        },
+        "probation": {},
+        "notes": {
+          "crypto_majors": "يا بني، أراؤك ما زالت قليلة تحت الثلاثين، تشبه من يتعلم السباحة في بركة ضحلة قبل خوض البحر.",
+          "altcoins": "يا بني، الصفر في سِجل الخسائر والضربات يعني أنك تطارد السراب، تماماً كمن يشتري ورقة يانصيب ويظنها استثماراً.",
+          "technical": "يا بني، الشاشات المزدحمة بالخطوط لا تفيد إن غاب الانضباط، مثل من ينظر لعدادات السيارة ويترك عجلة القيادة.",
+          "fundamental": "يا بني، رأي واحد لا يصنع ربيعا، كمن يقرأ عنوان جريدة ويظن أنه فهم اقتصاد الدولة.",
+          "macro": "يا بني، البيانات الكلية ممتازة لكنها مبكرة جدا للحكم النهائي، كمن يحكم على الطقس من نسمة هواء واحدة.",
+          "trend": "يا بني، أنت لم تبدأ بعد، كمن يراقب المتسابقين من خلف السياج دون أن يدخل المضمار.",
+          "meanrev": "يا بني، العودة للمتوسط تحتاج لصبر صياد سمك، لا تحرق خطوتك الأولى قبل ظهور القاع الحقيقي.",
+          "volatility": "يا بني، تقلبات السوق تأكل المتهور، كمن يركب حصاناً هائجاً بلا لجام."
+        },
+        "last": {
+          "date": "2026-12-04",
+          "ran": true,
+          "reason": "",
+          "advisors": {
+            "crypto_majors": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، أراؤك ما زالت قليلة تحت الثلاثين، تشبه من يتعلم السباحة في بركة ضحلة قبل خوض البحر.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "altcoins": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، الصفر في سِجل الخسائر والضربات يعني أنك تطارد السراب، تماماً كمن يشتري ورقة يانصيب ويظنها استثماراً.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "technical": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، الشاشات المزدحمة بالخطوط لا تفيد إن غاب الانضباط، مثل من ينظر لعدادات السيارة ويترك عجلة القيادة.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "fundamental": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، رأي واحد لا يصنع ربيعا، كمن يقرأ عنوان جريدة ويظن أنه فهم اقتصاد الدولة.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "macro": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، البيانات الكلية ممتازة لكنها مبكرة جدا للحكم النهائي، كمن يحكم على الطقس من نسمة هواء واحدة.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "trend": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، أنت لم تبدأ بعد، كمن يراقب المتسابقين من خلف السياج دون أن يدخل المضمار.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "meanrev": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، العودة للمتوسط تحتاج لصبر صياد سمك، لا تحرق خطوتك الأولى قبل ظهور القاع الحقيقي.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            },
+            "volatility": {
+              "verdict": "training",
+              "code_status": "training",
+              "note": "يا بني، تقلبات السوق تأكل المتهور، كمن يركب حصاناً هائجاً بلا لجام.",
+              "applied_change": 0.0,
+              "mult": 1.0
+            }
+          },
+          "summary": "المجلس بأكمله في مرحلة التدريب وتحت اختبار الثلاثين رأياً، ورأس المال والانضباط هما بوصلتنا الوحيدة."
+        },
+        "history": [
+          {
+            "date": "2026-12-04",
+            "ran": true,
+            "reason": ""
+          }
+        ]
+      }
     }
   },
   "candidate_log": [
@@ -4007,206 +6718,248 @@
   "score_pending": [
     {
       "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "BTCUSDT",
+      "stance": -0.8,
+      "price": 44763.69
+    },
+    {
+      "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "ETHUSDT",
+      "stance": -0.8,
+      "price": 1368.79
+    },
+    {
+      "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "SOLUSDT",
+      "stance": -0.7,
+      "price": 57.17
+    },
+    {
+      "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "XRPUSDT",
+      "stance": -0.7,
+      "price": 0.7477
+    },
+    {
+      "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "DOGEUSDT",
+      "stance": -0.7,
+      "price": 0.04512
+    },
+    {
+      "date": "2026-12-05",
+      "advisor": "technical",
+      "symbol": "ADAUSDT",
+      "stance": -0.7,
+      "price": 0.12374
+    },
+    {
+      "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "BTCUSDT",
       "stance": 0.5,
-      "price": 43227.07
+      "price": 44763.69
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "ETHUSDT",
       "stance": 0.5,
-      "price": 1371.58
+      "price": 1368.79
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "SOLUSDT",
       "stance": 0.5,
-      "price": 56.33
+      "price": 57.17
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "XRPUSDT",
       "stance": 0.5,
-      "price": 0.7328
+      "price": 0.7477
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "DOGEUSDT",
       "stance": 0.5,
-      "price": 0.04439
+      "price": 0.04512
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "ADAUSDT",
       "stance": 0.5,
-      "price": 0.11904
+      "price": 0.12374
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "LINKUSDT",
       "stance": 0.5,
-      "price": 7.346
+      "price": 7.417
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "AVAXUSDT",
       "stance": 0.5,
-      "price": 5.332
+      "price": 5.443
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "LTCUSDT",
       "stance": 0.5,
-      "price": 33.051
+      "price": 33.135
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "DOTUSDT",
       "stance": 0.5,
-      "price": 0.492
+      "price": 0.5088
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "ATOMUSDT",
       "stance": 0.5,
-      "price": 0.9515
+      "price": 0.9827
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "NEARUSDT",
       "stance": 0.5,
-      "price": 2.6932
+      "price": 2.7975
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "UNIUSDT",
       "stance": 0.5,
-      "price": 3.7466
+      "price": 3.8115
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "AAVEUSDT",
       "stance": 0.5,
-      "price": 75.46
+      "price": 77.35
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "BCHUSDT",
       "stance": 0.5,
-      "price": 160.23
+      "price": 159.24
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_meanrev",
       "symbol": "ETCUSDT",
       "stance": 0.5,
-      "price": 4.211
+      "price": 4.33
     },
     {
       "date": "2026-12-05",
       "advisor": "strat_rotation",
       "symbol": "NEARUSDT",
       "stance": 0.4,
-      "price": 2.6932
+      "price": 2.7975
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "BTCUSDT",
       "stance": -1.0,
-      "price": 43227.07
+      "price": 44763.69
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "ETHUSDT",
       "stance": -1.0,
-      "price": 1371.58
+      "price": 1368.79
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "SOLUSDT",
       "stance": -1.0,
-      "price": 56.33
+      "price": 57.17
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "XRPUSDT",
       "stance": -1.0,
-      "price": 0.7328
+      "price": 0.7477
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "DOGEUSDT",
       "stance": -1.0,
-      "price": 0.04439
+      "price": 0.04512
     },
     {
       "date": "2026-12-05",
       "advisor": "trend",
       "symbol": "ADAUSDT",
       "stance": -1.0,
-      "price": 0.11904
+      "price": 0.12374
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "BTCUSDT",
-      "stance": 0.2,
-      "price": 43227.07
+      "stance": 0.4,
+      "price": 44763.69
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "ETHUSDT",
-      "stance": 0.2,
-      "price": 1371.58
+      "stance": 0.3,
+      "price": 1368.79
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "SOLUSDT",
       "stance": 0.2,
-      "price": 56.33
+      "price": 57.17
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "XRPUSDT",
-      "stance": 0.2,
-      "price": 0.7328
+      "stance": 0.3,
+      "price": 0.7477
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "DOGEUSDT",
       "stance": 0.2,
-      "price": 0.04439
+      "price": 0.04512
     },
     {
       "date": "2026-12-05",
       "advisor": "meanrev",
       "symbol": "ADAUSDT",
       "stance": 0.2,
-      "price": 0.11904
+      "price": 0.12374
     }
   ],
   "learning_history": [
@@ -4353,6 +7106,57 @@
         "reviewer": 1.0
       },
       "closed": 4,
+      "lessons": 0
+    },
+    {
+      "date": "2026-12-05",
+      "scores": {
+        "crypto_majors": {
+          "n": 6,
+          "hits": 5
+        },
+        "altcoins": {
+          "n": 3,
+          "hits": 0
+        },
+        "technical": {
+          "n": 16,
+          "hits": 11
+        },
+        "fundamental": {
+          "n": 1,
+          "hits": 1
+        },
+        "macro": {
+          "n": 5,
+          "hits": 5
+        },
+        "trend": {
+          "n": 0,
+          "hits": 0
+        },
+        "meanrev": {
+          "n": 2,
+          "hits": 0
+        },
+        "volatility": {
+          "n": 6,
+          "hits": 6
+        }
+      },
+      "weights": {
+        "egx": 1.0,
+        "global": 1.0,
+        "crypto_majors": 1.0,
+        "altcoins": 1.0,
+        "technical": 1.0,
+        "fundamental": 1.0,
+        "macro": 1.0,
+        "risk": 1.0,
+        "discipline": 1.0,
+        "reviewer": 1.0
+      },
+      "closed": 11,
       "lessons": 0
     }
   ],
@@ -5007,66 +7811,347 @@
       "BTCUSDT": {
         "risk_expert": {
           "caution": 1.0,
-          "reason": "مستويات تشبع بيعي شديدة وانهيار حاد في الأسعار يتطلب حذراً قصوى."
+          "reason": "تشبع بيعي شديد وهبوط حاد يستوجب أقصى درجات الحذر."
         },
         "skeptic": {
-          "caution": 0.9,
-          "reason": "تشبع بيعي حاد وهبوط متسارع يرفع مخاطر المطاردة والانتقام."
+          "caution": 0.95,
+          "reason": "مؤشر القوة النسبية المتدني بشدة وعوائد الخمسة أيام السالبة توحي بخطر التعرض لفخ القاع والانتقام من السوق."
         }
       },
       "ETHUSDT": {
         "risk_expert": {
-          "caution": 0.95,
-          "reason": "ضغوط بيعية واسعة النطاق وانخفاض كبير تحت المتوسطات المتحركة."
+          "caution": 1.0,
+          "reason": "انهيار سعري متواصل تحت المتوسطات المتحركة الرئيسية."
         },
         "skeptic": {
-          "caution": 0.85,
-          "reason": "ضغط بيعي قوي تحت المتوسطات يهدد بتكرار خسائر السلاسل السابقة."
+          "caution": 0.9,
+          "reason": "استمرار السلبية تحت المتوسطات مع قراءات متطرفة للقوة النسبية يستوجب الحذر الشديد من مطاردة الهبوط."
         }
       },
       "SOLUSDT": {
         "risk_expert": {
           "caution": 0.9,
-          "reason": "تقلبات مرتفعة وهبوط متواصل يهدد سلامة رأس المال."
+          "reason": "ضغط بيعي واضح وهبوط كبير عن المتوسط المتحرك عشرين."
         },
         "skeptic": {
           "caution": 0.85,
-          "reason": "سجلنا خسارة سابقة هنا والبيانات توحي بانخفاض حاد يستوجب الحذر."
+          "reason": "وجود سجل خسائر سابقة على هذا الرمز يرفع احتمالية الثقة الزائدة ومخاطر الوقوع في فخ العينات الصغيرة."
         }
       },
       "XRPUSDT": {
         "risk_expert": {
-          "caution": 0.95,
-          "reason": "تراجع ملحوظ وابتعاد واسع عن متوسط الخمسين يوماً."
+          "caution": 0.9,
+          "reason": "مستويات متدنية وتراجع حاد في الزخم والسعر."
         },
         "skeptic": {
           "caution": 0.85,
-          "reason": "ابتتعاد تام عن المتوسطات مع زخم هابط يمنع التسرع في الشراء."
+          "reason": "الضغط البيعي الواضح وبُعد السعر عن المتوسطين يعكسان بيئة غير مناسبة للتداول العشوائي."
         }
       },
       "DOGEUSDT": {
         "risk_expert": {
-          "caution": 1.0,
-          "reason": "تقلب عالٍ جداً مع هبوط حاد يزيد من خطر الخراب."
+          "caution": 0.9,
+          "reason": "تقلبات عالية وهبوط هيكلي تحت المتوسطات."
         },
         "skeptic": {
-          "caution": 0.85,
-          "reason": "تقلب عال مع خسائر متكررة حديثاً يجعل الثقة في أي اتجاه مغامرة غير محسوبة."
+          "caution": 0.9,
+          "reason": "التقلب العالي والسجل الخاسر السابق يفرضان أعلى درجات الحذر والابتعاد عن التداول القطيعي."
         }
       },
       "ADAUSDT": {
         "risk_expert": {
           "caution": 0.9,
-          "reason": "سوق سلبي بامتياز وتداول قرب أدنى المستويات يفرض أقصى درجات الحذر."
+          "reason": "تراجع ملحوظ في الأسعار وسلبيّة مستمرة في العوائد."
         },
         "skeptic": {
-          "caution": 0.85,
-          "reason": "استمرار الهبوط تحت المتوسطات المتحركة يفرض الحذر وعدم الاطمئنان للعينات الصغيرة."
+          "caution": 0.8,
+          "reason": "رغم انخفاض حدة التشبع قليلاً، إلا أن السعر أدنى المتوسطين يمنع أي تبني لرأي شراء."
         }
       }
     }
   },
-  "intraday_pending": [],
+  "intraday_pending": [
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "BTCUSDT",
+      "stance": -0.8,
+      "price": 44763.69,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "ETHUSDT",
+      "stance": -0.8,
+      "price": 1368.79,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "SOLUSDT",
+      "stance": -0.7,
+      "price": 57.17,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "XRPUSDT",
+      "stance": -0.7,
+      "price": 0.7477,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "DOGEUSDT",
+      "stance": -0.7,
+      "price": 0.04512,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "technical",
+      "symbol": "ADAUSDT",
+      "stance": -0.7,
+      "price": 0.12374,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "BTCUSDT",
+      "stance": 0.5,
+      "price": 44763.69,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ETHUSDT",
+      "stance": 0.5,
+      "price": 1368.79,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SOLUSDT",
+      "stance": 0.5,
+      "price": 57.17,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "XRPUSDT",
+      "stance": 0.5,
+      "price": 0.7477,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "DOGEUSDT",
+      "stance": 0.5,
+      "price": 0.04512,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ADAUSDT",
+      "stance": 0.5,
+      "price": 0.12374,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LINKUSDT",
+      "stance": 0.5,
+      "price": 7.417,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "AVAXUSDT",
+      "stance": 0.5,
+      "price": 5.443,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LTCUSDT",
+      "stance": 0.5,
+      "price": 33.135,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "DOTUSDT",
+      "stance": 0.5,
+      "price": 0.5088,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ATOMUSDT",
+      "stance": 0.5,
+      "price": 0.9827,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "NEARUSDT",
+      "stance": 0.5,
+      "price": 2.7975,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "UNIUSDT",
+      "stance": 0.5,
+      "price": 3.8115,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "AAVEUSDT",
+      "stance": 0.5,
+      "price": 77.35,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "BCHUSDT",
+      "stance": 0.5,
+      "price": 159.24,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ETCUSDT",
+      "stance": 0.5,
+      "price": 4.33,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "strat_rotation",
+      "symbol": "NEARUSDT",
+      "stance": 0.4,
+      "price": 2.7975,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "BTCUSDT",
+      "stance": -1.0,
+      "price": 44763.69,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "ETHUSDT",
+      "stance": -1.0,
+      "price": 1368.79,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "SOLUSDT",
+      "stance": -1.0,
+      "price": 57.17,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "XRPUSDT",
+      "stance": -1.0,
+      "price": 0.7477,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "DOGEUSDT",
+      "stance": -1.0,
+      "price": 0.04512,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "trend",
+      "symbol": "ADAUSDT",
+      "stance": -1.0,
+      "price": 0.12374,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "BTCUSDT",
+      "stance": 0.4,
+      "price": 44763.69,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "ETHUSDT",
+      "stance": 0.3,
+      "price": 1368.79,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "SOLUSDT",
+      "stance": 0.2,
+      "price": 57.17,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "XRPUSDT",
+      "stance": 0.3,
+      "price": 0.7477,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "DOGEUSDT",
+      "stance": 0.2,
+      "price": 0.04512,
+      "done": []
+    },
+    {
+      "ts": "2026-12-05T17:50:50.165891+00:00",
+      "advisor": "meanrev",
+      "symbol": "ADAUSDT",
+      "stance": 0.2,
+      "price": 0.12374,
+      "done": []
+    }
+  ],
   "intraday_scores": {
     "crypto_majors": {
       "h1": {
@@ -5172,82 +8257,87 @@
     },
     "probation": {},
     "notes": {
-      "crypto_majors": "يا بني، أراؤك ما زالت قليلة تحت الثلاثين، تشبه من يتعلم السباحة في بركة ضحلة قبل خوض البحر.",
-      "altcoins": "يا بني، الصفر في سِجل الخسائر والضربات يعني أنك تطارد السراب، تماماً كمن يشتري ورقة يانصيب ويظنها استثماراً.",
-      "technical": "يا بني، الشاشات المزدحمة بالخطوط لا تفيد إن غاب الانضباط، مثل من ينظر لعدادات السيارة ويترك عجلة القيادة.",
-      "fundamental": "يا بني، رأي واحد لا يصنع ربيعا، كمن يقرأ عنوان جريدة ويظن أنه فهم اقتصاد الدولة.",
-      "macro": "يا بني، البيانات الكلية ممتازة لكنها مبكرة جدا للحكم النهائي، كمن يحكم على الطقس من نسمة هواء واحدة.",
-      "trend": "يا بني، أنت لم تبدأ بعد، كمن يراقب المتسابقين من خلف السياج دون أن يدخل المضمار.",
-      "meanrev": "يا بني، العودة للمتوسط تحتاج لصبر صياد سمك، لا تحرق خطوتك الأولى قبل ظهور القاع الحقيقي.",
-      "volatility": "يا بني، تقلبات السوق تأكل المتهور، كمن يركب حصاناً هائجاً بلا لجام."
+      "crypto_majors": "يا بني، البدايات المبكرة خداعة كمن يربح في أول رهان ويظن نفسه ملك القمار. الخطأ الشائع هو الإفراط في الثقة لعدد قليل من الآراء، فاصبر ولا تتعجل.",
+      "altcoins": "يا بني، العملات الرقمية الصغيرة تلتهم الرأس مال كالنار في الهشيم لمن لا يحذر. الخطأ الشائع هو مطاردة الارتفاعات الوهمية بلا علم، فالتزم بالصبر وحجم العقد.",
+      "technical": "يا بني، الشاشات والرسومات تخدع من لا يقرأ ما وراء الخطوط. الخطأ الشائع هو التعلق بالإطارات القصيرة ونسيان الاتجاه العام، فاحذر ضجيج الساعات.",
+      "fundamental": "يا بني، الأساسيات هي صخرة الحقيقة ولكن العبرة بالنفس الطويل. الخطأ الشائع هو تجاهل توقيت السوق والدخول مبكراً جداً، فاصبر حتى ينضج السعر.",
+      "macro": "يا بني، الاقتصاد الكلي هو الطقس الذي لا يمكنك الهروب منه. الخطأ الشائع هو نسيان أن الأسواق تسعر المستقبل لا الماضي، فكن واعياً للصور الكبرى.",
+      "trend": "يا بني، الاتجاه هو صديقك الوحيد المخلص في السوق. الخطأ الشائع هو محاولة عكس التيار قبل أن يتوقف بنفسه، فابق مع الموجة ولا تقاومها.",
+      "meanrev": "يا بني، العودة للقيم العادلة حتمية لكن الصبر فيها مرير. الخطأ الشائع هو الدخول المبكر عكس السعر المندفع، فانتظر تأكيد الانعكاس ولا تخمن.",
+      "volatility": "يا بني، التقلب هو نبض السوق الذي يحرق المستعجلين. الخطأ الشائع هو الخوف من الحركة العنيفة أو ركوبها بلا حماية، فاجعل إدارة المخاطر درعك."
     },
     "last": {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "ran": true,
       "reason": "",
       "advisors": {
         "crypto_majors": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، أراؤك ما زالت قليلة تحت الثلاثين، تشبه من يتعلم السباحة في بركة ضحلة قبل خوض البحر.",
+          "note": "يا بني، البدايات المبكرة خداعة كمن يربح في أول رهان ويظن نفسه ملك القمار. الخطأ الشائع هو الإفراط في الثقة لعدد قليل من الآراء، فاصبر ولا تتعجل.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "altcoins": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، الصفر في سِجل الخسائر والضربات يعني أنك تطارد السراب، تماماً كمن يشتري ورقة يانصيب ويظنها استثماراً.",
+          "note": "يا بني، العملات الرقمية الصغيرة تلتهم الرأس مال كالنار في الهشيم لمن لا يحذر. الخطأ الشائع هو مطاردة الارتفاعات الوهمية بلا علم، فالتزم بالصبر وحجم العقد.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "technical": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، الشاشات المزدحمة بالخطوط لا تفيد إن غاب الانضباط، مثل من ينظر لعدادات السيارة ويترك عجلة القيادة.",
+          "note": "يا بني، الشاشات والرسومات تخدع من لا يقرأ ما وراء الخطوط. الخطأ الشائع هو التعلق بالإطارات القصيرة ونسيان الاتجاه العام، فاحذر ضجيج الساعات.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "fundamental": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، رأي واحد لا يصنع ربيعا، كمن يقرأ عنوان جريدة ويظن أنه فهم اقتصاد الدولة.",
+          "note": "يا بني، الأساسيات هي صخرة الحقيقة ولكن العبرة بالنفس الطويل. الخطأ الشائع هو تجاهل توقيت السوق والدخول مبكراً جداً، فاصبر حتى ينضج السعر.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "macro": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، البيانات الكلية ممتازة لكنها مبكرة جدا للحكم النهائي، كمن يحكم على الطقس من نسمة هواء واحدة.",
+          "note": "يا بني، الاقتصاد الكلي هو الطقس الذي لا يمكنك الهروب منه. الخطأ الشائع هو نسيان أن الأسواق تسعر المستقبل لا الماضي، فكن واعياً للصور الكبرى.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "trend": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، أنت لم تبدأ بعد، كمن يراقب المتسابقين من خلف السياج دون أن يدخل المضمار.",
+          "note": "يا بني، الاتجاه هو صديقك الوحيد المخلص في السوق. الخطأ الشائع هو محاولة عكس التيار قبل أن يتوقف بنفسه، فابق مع الموجة ولا تقاومها.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "meanrev": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، العودة للمتوسط تحتاج لصبر صياد سمك، لا تحرق خطوتك الأولى قبل ظهور القاع الحقيقي.",
+          "note": "يا بني، العودة للقيم العادلة حتمية لكن الصبر فيها مرير. الخطأ الشائع هو الدخول المبكر عكس السعر المندفع، فانتظر تأكيد الانعكاس ولا تخمن.",
           "applied_change": 0.0,
           "mult": 1.0
         },
         "volatility": {
           "verdict": "training",
           "code_status": "training",
-          "note": "يا بني، تقلبات السوق تأكل المتهور، كمن يركب حصاناً هائجاً بلا لجام.",
+          "note": "يا بني، التقلب هو نبض السوق الذي يحرق المستعجلين. الخطأ الشائع هو الخوف من الحركة العنيفة أو ركوبها بلا حماية، فاجعل إدارة المخاطر درعك.",
           "applied_change": 0.0,
           "mult": 1.0
         }
       },
-      "summary": "المجلس بأكمله في مرحلة التدريب وتحت اختبار الثلاثين رأياً، ورأس المال والانضباط هما بوصلتنا الوحيدة."
+      "summary": "جميع المستشارين دون عتبة الثلاثين رأياً، والحذر واجب برأس المال قبل أي تقييم نهائي."
     },
     "history": [
       {
         "date": "2026-12-04",
+        "ran": true,
+        "reason": ""
+      },
+      {
+        "date": "2026-12-05",
         "ran": true,
         "reason": ""
       }
