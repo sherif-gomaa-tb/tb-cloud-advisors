@@ -4911,7 +4911,7 @@
     ],
     "realized_usd": 0.36713254998969164,
     "events": 12,
-    "last_price": 42497.36
+    "last_price": 42351.37
   },
   "intraday_closed": [
     {
@@ -5071,298 +5071,7 @@
       }
     }
   },
-  "intraday_pending": [
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "BTCUSDT",
-      "stance": 0.5,
-      "price": 43227.07,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ETHUSDT",
-      "stance": 0.5,
-      "price": 1371.58,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "SOLUSDT",
-      "stance": 0.5,
-      "price": 56.33,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "XRPUSDT",
-      "stance": 0.5,
-      "price": 0.7328,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "DOGEUSDT",
-      "stance": 0.5,
-      "price": 0.04439,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ADAUSDT",
-      "stance": 0.5,
-      "price": 0.11904,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "LINKUSDT",
-      "stance": 0.5,
-      "price": 7.346,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "AVAXUSDT",
-      "stance": 0.5,
-      "price": 5.332,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "LTCUSDT",
-      "stance": 0.5,
-      "price": 33.051,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "DOTUSDT",
-      "stance": 0.5,
-      "price": 0.492,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ATOMUSDT",
-      "stance": 0.5,
-      "price": 0.9515,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "NEARUSDT",
-      "stance": 0.5,
-      "price": 2.6932,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "UNIUSDT",
-      "stance": 0.5,
-      "price": 3.7466,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "AAVEUSDT",
-      "stance": 0.5,
-      "price": 75.46,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "BCHUSDT",
-      "stance": 0.5,
-      "price": 160.23,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ETCUSDT",
-      "stance": 0.5,
-      "price": 4.211,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "strat_rotation",
-      "symbol": "NEARUSDT",
-      "stance": 0.4,
-      "price": 2.6932,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "BTCUSDT",
-      "stance": -1.0,
-      "price": 43227.07,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "ETHUSDT",
-      "stance": -1.0,
-      "price": 1371.58,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "SOLUSDT",
-      "stance": -1.0,
-      "price": 56.33,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "XRPUSDT",
-      "stance": -1.0,
-      "price": 0.7328,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "DOGEUSDT",
-      "stance": -1.0,
-      "price": 0.04439,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "trend",
-      "symbol": "ADAUSDT",
-      "stance": -1.0,
-      "price": 0.11904,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "BTCUSDT",
-      "stance": 0.2,
-      "price": 43227.07,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "ETHUSDT",
-      "stance": 0.2,
-      "price": 1371.58,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "SOLUSDT",
-      "stance": 0.2,
-      "price": 56.33,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "XRPUSDT",
-      "stance": 0.2,
-      "price": 0.7328,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "DOGEUSDT",
-      "stance": 0.2,
-      "price": 0.04439,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-05T11:57:57.071476+00:00",
-      "advisor": "meanrev",
-      "symbol": "ADAUSDT",
-      "stance": 0.2,
-      "price": 0.11904,
-      "done": [
-        1
-      ]
-    }
-  ],
+  "intraday_pending": [],
   "intraday_scores": {
     "crypto_majors": {
       "h1": {
@@ -5390,7 +5099,7 @@
         "hits": 19
       },
       "h4": {
-        "n": 31,
+        "n": 47,
         "hits": 2
       }
     },
@@ -5400,7 +5109,7 @@
         "hits": 2
       },
       "h4": {
-        "n": 2,
+        "n": 3,
         "hits": 1
       }
     },
@@ -5410,8 +5119,8 @@
         "hits": 7
       },
       "h4": {
-        "n": 5,
-        "hits": 4
+        "n": 11,
+        "hits": 10
       }
     },
     "meanrev": {
@@ -5420,7 +5129,7 @@
         "hits": 2
       },
       "h4": {
-        "n": 4,
+        "n": 10,
         "hits": 1
       }
     },
