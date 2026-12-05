@@ -38,6 +38,11 @@ jobs:
         run: |
           cd app
           python3 -X utf8 run.py watch-tick --force | tail -5
+      - name: Daily snapshot + mid-run checkpoint
+        if: steps.gate.outputs.skip == '0'
+        env:
+          TB_STATE_DIR: ${{ github.workspace }}/state
+        run: python3 snapshot.py
       - name: Commit state
         if: steps.gate.outputs.skip == '0'
         run: |
