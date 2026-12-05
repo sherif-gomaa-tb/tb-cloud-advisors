@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tb import advisors, broker, config, model, model_advisors, panel  # noqa: E402
+from tb.model_advisors import model_expert_batch  # noqa: E402
 from tests.test_engine import snapshot_for  # noqa: E402
 
 SYMS = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT"]
@@ -59,12 +60,14 @@ class TestRoster(unittest.TestCase):
 
 class TestBatch(unittest.TestCase):
     def test_one_call_covers_all_symbols(self):
+        # v0.8.2: الخبير يغطي كل عملات السوق، والرموز التي لا بيانات لها تمتنع بلا استدعاء.
         c = Fake([directional(SYMS)])
-        ops, caut, sts = model_advisors.model_expert_batch(c, "trend", snap(), {})
+        ops, caut, sts = model_expert_batch(c, "trend", snap(), {})
         self.assertEqual(c.calls, 1)
-        self.assertEqual({o.symbol for o in ops}, set(SYMS))
-        self.assertTrue(all(o.active for o in ops))
-        self.assertTrue(all(s["ok"] for s in sts))
+        self.assertEqual({o.symbol for o in ops}, set(model_advisors.ADVISOR_SYMBOLS["trend"]))
+        active = {o.symbol for o in ops if o.active}
+        self.assertEqual(active, set(SYMS))
+        self.assertTrue(all(s["ok"] for s in sts if s.get("symbol") in SYMS))
 
     def test_ten_experts_ten_calls_per_cycle(self):
         c = Fake([directional(model_advisors.ADVISOR_SYMBOLS[a]) if a not in model_advisors.CAUTION_ADVISORS
