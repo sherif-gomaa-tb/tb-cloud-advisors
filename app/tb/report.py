@@ -32,6 +32,15 @@ def _pct(value):
     return "%.1f%%" % (value * 100)
 
 
+def _decision_rows(decisions, limit=25):
+    """يختار صفوف جدول القرارات: المنفَّذة أولاً ثم أعلى الانتظار درجة، ويعيد (الصفوف، عدد المخفي)."""
+    acted = [d for d in decisions if d.action in ("BUY", "SELL")]
+    holds = sorted([d for d in decisions if d.action not in ("BUY", "SELL")],
+                   key=lambda d: -abs(d.net_score))
+    rows = _crypto_first(acted, lambda d: d.symbol) + holds[:max(0, limit - len(acted))]
+    return rows, max(0, len(decisions) - len(rows))
+
+
 def _crypto_first(items, symbol_of):
     crypto = set(config.MARKETS.get("crypto", {}).get("symbols", []))
     return sorted(items, key=lambda item: 0 if symbol_of(item) in crypto else 1)
@@ -217,7 +226,9 @@ def build_markdown(result):
     lines.append("")
     lines.append("| الرمز | القرار | الدرجة الصافية | الحجم المقترح | وقف الخسارة | السبب |")
     lines.append("| --- | --- | --- | --- | --- | --- |")
-    for decision in _crypto_first(decisions, lambda d: d.symbol):
+    # v0.8.2: مع 100 عملة لا يُطبع جدول كامل. الصفقات أولاً، ثم أعلى الانتظار درجةً، والباقي يُعدّ فقط.
+    shown, hidden = _decision_rows(decisions, limit=25)
+    for decision in shown:
         lines.append("| %s | %s | %.2f | %s | %s | %s |" % (
             decision.symbol,
             _action_ar(decision.action),
@@ -226,6 +237,10 @@ def build_markdown(result):
             _pct(decision.stop_pct) if decision.stop_pct else "—",
             decision.reason.replace("|", "/"),
         ))
+    if hidden:
+        lines.append("")
+        lines.append("> جدول القرارات مختصر: أُخفيت %d قرارات انتظار بدرجات أقل (كل الرموز فُحصت: %d)."
+                     % (hidden, len(decisions)))
     lines.append("")
 
     lines.append("## حالة طبقة النموذج")
