@@ -42,4 +42,16 @@ os.makedirs("status", exist_ok=True)
 json.dump(status, open("status/latest.json", "w"), ensure_ascii=False, indent=1)
 with open("status/history.jsonl", "a") as f:
     f.write(json.dumps(status, ensure_ascii=False) + "\n")
+
+# v0.8.4: نقطة حفظ وسط التشغيل + لقطة يومية، قبل خطوة الحفظ الأخيرة في الوركفلو.
+# لو مات التشغيل بعد هذه النقطة لا تضيع الدورة. لا تغيير في أي قاعدة تداول.
+if not dry:
+    try:
+        import snapshot
+        snap, sha = snapshot.checkpoint(os.environ.get("TB_STATE_DIR") or "state", tag="cycle checkpoint")
+        print("daily snapshot: %s" % snap)
+        print("checkpoint commit: %s" % sha)
+    except Exception as exc:  # الحفظ النهائي في الوركفلو يبقى شبكة أمان
+        print("mid-run checkpoint skipped: %s" % exc)
+
 sys.exit(0 if p.returncode in (0, 2) else p.returncode)
