@@ -4,8 +4,8 @@
  "cycle": "daily",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-05T17:50:54.089806Z",
- "event": "schedule",
+ "run_at_utc": "2026-12-05T20:23:51.780009Z",
+ "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-05",
@@ -15,7 +15,7 @@
   "closed": 0,
   "equity": {
    "EGP": 100000.0,
-   "USD": 10054.92003419925
+   "USD": 10054.92
   },
   "model_configured": true,
   "model_calls": 11,
@@ -24,6 +24,6 @@
   "closed_total": 11,
   "win_rate": 0.636,
   "active_lessons": 0,
-  "version": "0.8.0"
+  "version": "0.8.2"
  }
 }
