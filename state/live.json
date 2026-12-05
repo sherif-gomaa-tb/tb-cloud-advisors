@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3475.8422834801036,
-      "equity": 4017.966051659958
+      "cash": 3528.38630916238,
+      "equity": 4018.8098210514195
     }
   },
   "positions": [
@@ -590,36 +590,6 @@
       }
     },
     {
-      "id": 32,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "STRKUSDT",
-      "qty": 932.5776864519273,
-      "entry": 0.048644309999999996,
-      "stop": 0.044752765199999996,
-      "target": 0.05642739959999999,
-      "opened": "2026-12-05",
-      "cost": 45.4099626769292,
-      "notional": 45.36459807885035,
-      "risk_amount": 3.629167846308028,
-      "score": 0.6339583333333333,
-      "reason": "درجة صافية 0.63 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 91 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
-      "strategy": [
-        "strat_breakout"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": -0.5,
-        "strat_breakout": 0.6,
-        "strat_rotation": 0.0,
-        "trend": 1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
       "id": 33,
       "market": "crypto",
       "side": "short",
@@ -984,6 +954,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 32,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "STRKUSDT",
+      "qty": 932.5776864519273,
+      "entry": 0.048644309999999996,
+      "exit": 0.056399185900199995,
+      "pnl": 7.1340630053468885,
+      "r": 1.9657572499999991,
+      "opened": "2026-12-05",
+      "closed": "2026-12-05",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "strat_breakout"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": -0.5,
+        "strat_breakout": 0.6,
+        "strat_rotation": 0.0,
+        "trend": 1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": 0.6339583333333333,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1056,12 +1056,12 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 10,
+      "votes": 11,
       "correct": 0
     },
     "trend": {
-      "votes": 6,
-      "correct": 5
+      "votes": 7,
+      "correct": 6
     },
     "volatility": {
       "votes": 5,
@@ -1074,6 +1074,10 @@
     "meanrev": {
       "votes": 2,
       "correct": 0
+    },
+    "strat_breakout": {
+      "votes": 1,
+      "correct": 1
     }
   },
   "equity_history": [
@@ -2060,9 +2064,15 @@
       "closed": 12,
       "adopted": false,
       "reason": "عينة غير كافية: 12 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-05",
+      "closed": 13,
+      "adopted": false,
+      "reason": "عينة غير كافية: 13 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 12,
+  "_last_closed_count": 13,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3927,7 +3937,7 @@
     ],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 43616.43
+    "last_price": 43640.96
   },
   "intraday_closed": [
     {
@@ -4019,6 +4029,15 @@
       "reason": "وقف الخسارة",
       "pnl": -13.56,
       "r": -1.03
+    },
+    {
+      "id": 32,
+      "date": "2026-12-05",
+      "ts": "2026-12-05T22:31:18.420971+00:00",
+      "symbol": "STRKUSDT",
+      "reason": "الهدف",
+      "pnl": 7.13,
+      "r": 1.97
     }
   ],
   "window_review": {
