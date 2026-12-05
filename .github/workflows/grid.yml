@@ -1,0 +1,28 @@
+name: grid-backtest
+# اختبار شبكة النطاق على بيانات ماضية. لا يتداول ولا يمسّ الحالة الحية.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: grid-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run grid backtest
+        env:
+          TB_STATE_DIR: ${{ github.workspace }}/state
+        run: python3 grid_backtest.py
+      - name: Commit grid ledger
+        run: |
+          git config user.name "cloud-advisors"
+          git config user.email "cloud-advisors@users.noreply.github.com"
+          git add state/grid.json
+          git diff --cached --quiet || (git commit -m "grid backtest $(date -u +%FT%TZ)" && git pull --rebase -X theirs && git push)
