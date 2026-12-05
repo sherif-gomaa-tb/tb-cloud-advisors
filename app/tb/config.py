@@ -11,7 +11,7 @@ DATA_DIR = ROOT / "data"
 STATE_DIR = Path(os.environ.get("TB_STATE_DIR") or (ROOT / "state"))
 REPORT_DIR = Path(os.environ.get("TB_REPORT_DIR") or (ROOT / "reports"))
 
-VERSION = "0.8.2"
+VERSION = "0.8.3"
 
 # ---------------------------------------------------------------------------
 # الأسواق ورأس المال الافتراضي (محفظة ورقية بالكامل)
@@ -215,8 +215,13 @@ FEES = {"fee_pct": 0.001, "slippage_pct": 0.0005}
 MODEL = {
     # v0.8.2: 100 عملة × 10 خبراء تُقسَّم دفعات (batch_symbols) حتى لا يتجاوز الرد حدود المزود.
     # 10 خبراء × 4 دفعات = 40 استدعاءً في الدورة كحد أقصى، والسقف 60.
+    # v0.8.3: المزود المجاني يسمح بعدد محدود من الطلبات في الدقيقة، فنتقدم بخطوة ثابتة
+    # ونعيد المحاولة عند 429 بدل إسقاط باقي الدورة.
     "max_calls_per_run": 60,
     "batch_symbols": 25,
+    "min_call_interval_seconds": 5.0,
+    "rate_limit_retries": 2,
+    "rate_limit_backoff_seconds": 30.0,
     "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",
                          "trend", "meanrev", "volatility", "risk_expert", "skeptic"],
 }
