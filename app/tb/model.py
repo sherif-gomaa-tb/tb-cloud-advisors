@@ -14,6 +14,7 @@
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -111,10 +112,22 @@ class ModelClient:
         self.failures: List[str] = []
         self.rate_limited = False
         self.max_calls = config.MODEL["max_calls_per_run"]
+        self._last_call_at = 0.0
+        self._sleep = time.sleep
 
     @property
     def available(self):
         return self.config.configured
+
+    def _pace(self):
+        """يباعد بين الطلبات حتى لا يتجاوز معدل المزود المسموح."""
+        gap = float(config.MODEL.get("min_call_interval_seconds") or 0)
+        if gap <= 0:
+            return
+        wait = self._last_call_at + gap - time.monotonic()
+        if wait > 0:
+            self._sleep(wait)
+        self._last_call_at = time.monotonic()
 
     def complete_json(self, system_prompt, user_prompt):
         try:
@@ -145,13 +158,23 @@ class ModelClient:
             "Content-Type": "application/json",
             "Authorization": "Bearer %s" % self.config.api_key,
         }
-        self.calls += 1
         url = "%s/chat/completions" % self.config.base_url
-        try:
-            response = self._transport(url, headers, payload, self.config.timeout)
-        except RateLimitError:
-            self.rate_limited = True
-            raise
+        attempts = 1 + max(0, int(config.MODEL.get("rate_limit_retries") or 0))
+        backoff = float(config.MODEL.get("rate_limit_backoff_seconds") or 0)
+        response = None
+        for attempt in range(attempts):
+            self._pace()
+            self.calls += 1
+            try:
+                response = self._transport(url, headers, payload, self.config.timeout)
+                break
+            except RateLimitError:
+                if attempt + 1 < attempts:
+                    if backoff > 0:
+                        self._sleep(backoff * (attempt + 1))
+                    continue
+                self.rate_limited = True
+                raise
         try:
             content = response["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
