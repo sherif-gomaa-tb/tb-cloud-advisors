@@ -68,18 +68,21 @@ def window_note(today=None):
 
 
 # كل خبير يغطي رموزه فقط. v0.8.0: عشرة خبراء عملات رقمية بدل المستشارين السبعة القدامى.
-ALL6 = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT"]
+# v0.8.2: كل خبير يغطي كل العملات الرقمية داخل مهمته (100 زوج)، والمكالمة تُقسَّم دفعات.
+CRYPTO = list(config.MARKETS["crypto"]["symbols"])
+MAJORS = [symbol for symbol in CRYPTO if symbol in ("BTCUSDT", "ETHUSDT")]
+ALTS = [symbol for symbol in CRYPTO if symbol not in ("BTCUSDT", "ETHUSDT")]
 ADVISOR_SYMBOLS = {
-    "crypto_majors": ["BTCUSDT", "ETHUSDT"],
-    "altcoins": ["SOLUSDT", "XRPUSDT", "DOGEUSDT"],
-    "technical": list(ALL6),
-    "fundamental": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
-    "macro": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT"],
-    "trend": list(ALL6),
-    "meanrev": list(ALL6),
-    "volatility": list(ALL6),
-    "risk_expert": list(ALL6),
-    "skeptic": list(ALL6),
+    "crypto_majors": list(MAJORS),
+    "altcoins": list(ALTS),
+    "technical": list(CRYPTO),
+    "fundamental": list(CRYPTO),
+    "macro": [symbol for symbol in ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT") if symbol in CRYPTO],
+    "trend": list(CRYPTO),
+    "meanrev": list(CRYPTO),
+    "volatility": list(CRYPTO),
+    "risk_expert": list(CRYPTO),
+    "skeptic": list(CRYPTO),
 }
 
 # خبيران ينصحان بالحذر فقط (لا صوت لهما في الدرجة الصافية): يقلّلان حجم الصفقة ولا يزيدانه ولا يمنعانها.
@@ -268,10 +271,24 @@ def _batch_error_item(advisor_id, symbol, message):
 
 
 def model_expert_batch(client, advisor_id, snapshot, state=None):
-    """مكالمة واحدة لخبير واحد تغطي كل رموزه. يرجع (آراء، حذر لكل رمز، حالات). محاولة ثانية واحدة فقط إن فشل الرد كله."""
+    """آراء خبير واحد على كل رموزه، مقسّمة دفعات بحجم config.MODEL['batch_symbols'].
+    يرجع (آراء، حذر لكل رمز، حالات). كل دفعة لها محاولة ثانية واحدة فقط إن فشل ردها."""
     symbols = ADVISOR_SYMBOLS.get(advisor_id) or []
     if advisor_id not in REMITS or not symbols:
         return [], {}, []
+    size = max(5, int(config.MODEL.get("batch_symbols") or 25))
+    opinions, caution, statuses = [], {}, []
+    for start in range(0, len(symbols), size):
+        chunk_opinions, chunk_caution, chunk_statuses = _batch_chunk(
+            client, advisor_id, snapshot, state, symbols[start:start + size])
+        opinions.extend(chunk_opinions)
+        caution.update(chunk_caution)
+        statuses.extend(chunk_statuses)
+    return opinions, caution, statuses
+
+
+def _batch_chunk(client, advisor_id, snapshot, state, symbols):
+    """مكالمة واحدة تغطي دفعة رموز. تُرجع (آراء، حذر، حالات)."""
     blocks, usable = [], []
     for symbol in symbols:
         text = _market_snapshot_text(snapshot, symbol)
