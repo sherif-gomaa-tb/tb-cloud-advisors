@@ -11,7 +11,7 @@ DATA_DIR = ROOT / "data"
 STATE_DIR = Path(os.environ.get("TB_STATE_DIR") or (ROOT / "state"))
 REPORT_DIR = Path(os.environ.get("TB_REPORT_DIR") or (ROOT / "reports"))
 
-VERSION = "0.8.1"
+VERSION = "0.8.2"
 
 # ---------------------------------------------------------------------------
 # الأسواق ورأس المال الافتراضي (محفظة ورقية بالكامل)
@@ -37,10 +37,27 @@ MARKETS = {
         "name_ar": "العملات الرقمية",
         "currency": "USD",
         "capital": 4000.0,
-        "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT",
-                    "ADAUSDT", "LINKUSDT", "AVAXUSDT",
-                    # v0.7.2: 8 عملات إضافية (بيانات يومية من Coinbase) لتوسيع الفرص
-                    "LTCUSDT", "DOTUSDT", "ATOMUSDT", "NEARUSDT", "UNIUSDT", "AAVEUSDT", "BCHUSDT", "ETCUSDT"],
+        # v0.8.2: 100 زوجاً سائلاً بدل 16، بطلب المستخدم (ورقي فقط).
+        # الاختيار: أعلى 100 زوج دولار على Coinbase بفوليوم 24 ساعة، مع الاحتفاظ بالـ16 القديمة.
+        # كل زوج تحقّقنا أن المصدر يرجع له 60 شمعة يومية على الأقل. القائمة تُراجع دورياً.
+        "symbols": [
+                    "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT",
+                    "LINKUSDT", "AVAXUSDT", "LTCUSDT", "DOTUSDT", "ATOMUSDT", "NEARUSDT",
+                    "UNIUSDT", "AAVEUSDT", "BCHUSDT", "ETCUSDT", "HYPEUSDT", "SUIUSDT",
+                    "STRKUSDT", "XLMUSDT", "TAOUSDT", "ALGOUSDT", "HBARUSDT", "QNTUSDT",
+                    "PEPEUSDT", "ENAUSDT", "BNBUSDT", "ONDOUSDT", "LIGHTERUSDT", "ICPUSDT",
+                    "PAXGUSDT", "ZROUSDT", "TRUMPUSDT", "MANTLEUSDT", "WLFIUSDT", "RENDERUSDT",
+                    "MORPHOUSDT", "FARTCOINUSDT", "PENGUUSDT", "DRVUSDT", "CRVUSDT", "SHIBUSDT",
+                    "WLDUSDT", "POLUSDT", "ARBUSDT", "FILUSDT", "EULUSDT", "OUSDT",
+                    "DASHUSDT", "JASMYUSDT", "BONKUSDT", "GRTUSDT", "SUPERUSDT", "APTUSDT",
+                    "TIAUSDT", "VETUSDT", "PYTHUSDT", "CVXUSDT", "XCNUSDT", "SEIUSDT",
+                    "GRASSUSDT", "JITOSOLUSDT", "CROUSDT", "SKYUSDT", "OPUSDT", "SPKUSDT",
+                    "LDOUSDT", "STXUSDT", "TRACUSDT", "RLCUSDT", "ETHFIUSDT", "ZKUSDT",
+                    "PENDLEUSDT", "BILLUSDT", "TOSHIUSDT", "NMRUSDT", "SYRUPUSDT", "VTHOUSDT",
+                    "REUSDT", "SENTUSDT", "KITEUSDT", "METUSDT", "JTOUSDT", "DBRUSDT",
+                    "SAFEUSDT", "IRYSUSDT", "MEGAUSDT", "BERAUSDT", "FUN1USDT", "GFIUSDT",
+                    "CHIPUSDT", "EDGEUSDT", "TRUSTUSDT", "ZAMAUSDT", "ZENUSDT", "XANUSDT",
+                    "SIGNUSDT", "LCXUSDT", "SUSDT", "SKRUSDT"],
     },
 }
 
@@ -78,6 +95,67 @@ SYMBOL_NAMES_AR = {
     "AAVEUSDT": "آفي",
     "BCHUSDT": "بيتكوين كاش",
     "ETCUSDT": "إيثريوم كلاسيك",
+    "HYPEUSDT": "هايب",
+    "SUIUSDT": "سوي",
+    "STRKUSDT": "ستارك نت",
+    "XLMUSDT": "ستيلر",
+    "TAOUSDT": "تاو",
+    "ALGOUSDT": "ألجوراند",
+    "HBARUSDT": "هيديرا",
+    "QNTUSDT": "كوانت",
+    "PEPEUSDT": "بيبي",
+    "ENAUSDT": "إينا",
+    "BNBUSDT": "بينانس كوين",
+    "ONDOUSDT": "أوندو",
+    "ICPUSDT": "إنترنت كمبيوتر",
+    "PAXGUSDT": "باكس جولد",
+    "ZROUSDT": "زيرو",
+    "TRUMPUSDT": "ترامب",
+    "MANTLEUSDT": "مانتل",
+    "WLFIUSDT": "ورلد ليبرتي",
+    "RENDERUSDT": "ريندر",
+    "MORPHOUSDT": "مورفو",
+    "FARTCOINUSDT": "فارتكوين",
+    "PENGUUSDT": "بينغو",
+    "CRVUSDT": "كيرف",
+    "SHIBUSDT": "شيبا إينو",
+    "WLDUSDT": "ورلدكوين",
+    "POLUSDT": "بوليجون",
+    "ARBUSDT": "أربيتروم",
+    "FILUSDT": "فايلكوين",
+    "DASHUSDT": "داش",
+    "BONKUSDT": "بونك",
+    "GRTUSDT": "ذا جراف",
+    "APTUSDT": "أبتوس",
+    "TIAUSDT": "سيليستيا",
+    "VETUSDT": "في تشين",
+    "PYTHUSDT": "بايث",
+    "CVXUSDT": "كونفيكس",
+    "SEIUSDT": "سي",
+    "CROUSDT": "كريبتو دوت كوم",
+    "OPUSDT": "أوبتيميزم",
+    "LDOUSDT": "ليدو",
+    "STXUSDT": "ستاكس",
+    "ETHFIUSDT": "إيثرفاي",
+    "PENDLEUSDT": "بندل",
+    "ZKUSDT": "زيك سينك",
+    "JTOUSDT": "جيتو",
+    "BERAUSDT": "بيرا",
+    "ZENUSDT": "زين",
+    "SAFEUSDT": "سيف",
+    "NMRUSDT": "نوميرا",
+    "SUPERUSDT": "سوبر",
+    "GRASSUSDT": "جراس",
+    "SKYUSDT": "سكاي",
+    "SUSDT": "سونيك",
+    "SKRUSDT": "سيكر",
+    "LIGHTERUSDT": "لايتر",
+    "XCNUSDT": "أونيكس كوين",
+    "JASMYUSDT": "جازمي",
+    "TRACUSDT": "أوريجن تريل",
+    "RLCUSDT": "آي إكس إل",
+    "EULUSDT": "يولر",
+    "GFIUSDT": "جولدفينش",
 }
 
 # ---------------------------------------------------------------------------
@@ -135,7 +213,10 @@ FEES = {"fee_pct": 0.001, "slippage_pct": 0.0005}
 # طبقة النموذج اللغوي (اختيارية بالكامل، وتُهيأ من متغيرات البيئة فقط)
 # ---------------------------------------------------------------------------
 MODEL = {
-    "max_calls_per_run": 28,
+    # v0.8.2: 100 عملة × 10 خبراء تُقسَّم دفعات (batch_symbols) حتى لا يتجاوز الرد حدود المزود.
+    # 10 خبراء × 4 دفعات = 40 استدعاءً في الدورة كحد أقصى، والسقف 60.
+    "max_calls_per_run": 60,
+    "batch_symbols": 25,
     "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",
                          "trend", "meanrev", "volatility", "risk_expert", "skeptic"],
 }
