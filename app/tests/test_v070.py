@@ -267,17 +267,17 @@ class TestMiddayCycle(TempDirs):
 class TestStrategyTags(TempDirs):
     def test_decision_carries_tag_and_close_keeps_it(self):
         from tb import advisors
-        votes = [advisors.Opinion("egx", "EGX30", 0.8, 0.8, "x"),
-                 advisors.Opinion("strat_breakout", "EGX30", 0.6, 0.45, "y")]
+        votes = [advisors.Opinion("egx", "COMI.CA", 0.8, 0.8, "x"),
+                 advisors.Opinion("strat_breakout", "COMI.CA", 0.6, 0.45, "y")]
         tags = strategies.tags_for(votes, "BUY")
         self.assertEqual(tags, ["strat_breakout"])
         today = "2026-12-02"
         state = make_state(today)
         history = [{"date": today, "close": 100.0 + i} for i in range(60)]
         snap = {"as_of": "t", "source": "sample", "errors": [],
-                "symbols": {"EGX30": {"history": history, "price": 160.0, "prev_close": 159.0}}}
-        opinions = {"egx": votes[:1] + [advisors.Opinion("egx", "EGX30", 0.8, 0.8, "x2")],
-                    "technical": [advisors.Opinion("technical", "EGX30", 0.7, 0.7, "t")],
+                "symbols": {"COMI.CA": {"history": history, "price": 160.0, "prev_close": 159.0}}}
+        opinions = {"egx": votes[:1] + [advisors.Opinion("egx", "COMI.CA", 0.8, 0.8, "x2")],
+                    "technical": [advisors.Opinion("technical", "COMI.CA", 0.7, 0.7, "t")],
                     "strat_breakout": [votes[1]]}
         decisions = panel.decide(snap, state, opinions, today)
         buy = [d for d in decisions if d.action == "BUY"]

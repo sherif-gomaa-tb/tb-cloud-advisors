@@ -79,6 +79,7 @@ def decide(snapshot, state, opinions, today):
         pass
     scored = score_symbol(opinions, weights)
     decisions: List[Decision] = []
+    planned: Dict[str, float] = {}   # تعرض الصفقات المقرّة في هذه الدورة لكل سوق
 
     for symbol, (net, votes) in sorted(scored.items()):
         market = _market_of(symbol)
@@ -106,7 +107,8 @@ def decide(snapshot, state, opinions, today):
                                       % (adjusted, agreement * 100, review_note), votes))
             continue
 
-        risk = advisors.risk_verdict(snapshot, state, market, symbol, equity, cash)
+        risk = advisors.risk_verdict(snapshot, state, market, symbol, equity, cash,
+                                     extra_exposure=planned.get(market, 0.0))
         if not risk.approved:
             decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, risk.stop_pct,
                                       "رفضت إدارة المخاطر: " + " ".join(risk.notes), votes,
@@ -125,6 +127,7 @@ def decide(snapshot, state, opinions, today):
         action = "BUY" if wants_long else "SELL"
         reason = "درجة صافية %.2f مع %s %s%s" % (adjusted, review_note, " ".join(risk.notes), caution_note)
         tags = strategies.tags_for(active, action) or ["panel"]
+        planned[market] = planned.get(market, 0.0) + notional
         decisions.append(Decision(market, symbol, action, adjusted, agreement, notional,
                                   risk.stop_pct, reason, votes, strategy=tags))
     return decisions

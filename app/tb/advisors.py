@@ -104,20 +104,25 @@ def _missing(advisor, symbol):
 # 1) البورصة المصرية
 # ---------------------------------------------------------------------------
 def advisor_egx(snapshot, state):
-    symbol = "EGX30"
-    values = closes(snapshot, symbol)
-    if len(values) < 25:
-        return [_missing("egx", symbol)]
-    r20 = pct_change(values, 20)
-    r5 = pct_change(values, 5)
-    if r20 is None or r5 is None:
-        return [_missing("egx", symbol)]
-    stance = clamp(r20 * 12 + r5 * 6, -1.0, 1.0)
-    confidence = clamp(abs(r20) * 8 + 0.25, 0.25, 0.85)
-    trend = "صاعد" if r20 > 0 else "هابط"
-    return [Opinion("egx", symbol, stance, confidence,
-                    "المؤشر %s: عائد عشرين يوماً %.1f%% وعائد خمسة أيام %.1f%%."
-                    % (trend, r20 * 100, r5 * 100))]
+    """خبير البورصة المصرية: زخم الأسهم القيادية بالجنيه (عائد 20 و5 أيام)."""
+    out = []
+    for symbol in config.MARKETS["egx"]["symbols"]:
+        values = closes(snapshot, symbol)
+        if len(values) < 25:
+            out.append(_missing("egx", symbol))
+            continue
+        r20 = pct_change(values, 20)
+        r5 = pct_change(values, 5)
+        if r20 is None or r5 is None:
+            out.append(_missing("egx", symbol))
+            continue
+        stance = clamp(r20 * 12 + r5 * 6, -1.0, 1.0)
+        confidence = clamp(abs(r20) * 8 + 0.25, 0.25, 0.85)
+        trend = "صاعد" if r20 > 0 else "هابط"
+        out.append(Opinion("egx", symbol, stance, confidence,
+                           "الاتجاه %s: عائد عشرين يوماً %.1f%% وعائد خمسة أيام %.1f%%."
+                           % (trend, r20 * 100, r5 * 100)))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -317,7 +322,7 @@ def advisor_macro(snapshot, state):
 # ---------------------------------------------------------------------------
 # 8) إدارة المخاطر (ضابط لا صاحب اتجاه)
 # ---------------------------------------------------------------------------
-def risk_verdict(snapshot, state, market, symbol, market_equity, cash):
+def risk_verdict(snapshot, state, market, symbol, market_equity, cash, extra_exposure=0.0):
     notes = []
     stop_pct = config.RISK["default_stop_pct"]
     values = closes(snapshot, symbol)
@@ -329,7 +334,10 @@ def risk_verdict(snapshot, state, market, symbol, market_equity, cash):
         notes.append("وقف الخسارة %.1f%% افتراضي لعدم كفاية البيانات." % (stop_pct * 100))
 
     exposure = sum(p.get("notional", 0.0) for p in state.get("positions", []) if p["market"] == market)
-    exposure_after_cap = market_equity * config.RISK["max_exposure_pct"]
+    exposure += float(extra_exposure or 0.0)   # صفقات أُقرّت في نفس الدورة ولم تُنفّذ بعد
+    cap_pct = (config.MARKET_LIMITS.get(market) or {}).get(
+        "max_exposure_pct", config.RISK["max_exposure_pct"])
+    exposure_after_cap = market_equity * cap_pct
     room = max(0.0, exposure_after_cap - exposure)
     if room <= 0:
         return RiskVerdict(False, 0.0, stop_pct, notes + ["التعرض الإجمالي وصل الحد الأقصى."])
@@ -412,6 +420,8 @@ def reviewer_adjust(net_score, votes):
 def collect_opinions(snapshot, state):
     opinions: Dict[str, List[Opinion]] = {}
     for advisor, function in (
+        ("egx", advisor_egx),
+        ("global", advisor_global),
         ("crypto_majors", advisor_crypto_majors),
         ("altcoins", advisor_altcoins),
         ("technical", advisor_technical),

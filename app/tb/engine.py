@@ -2,7 +2,12 @@
 
 import copy
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+
+try:  # Python 3.9+
+    from zoneinfo import ZoneInfo
+except Exception:  # noqa: BLE001
+    ZoneInfo = None
 
 from . import advisors, broker, config, controller, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
 
@@ -14,6 +19,41 @@ def _days_between(start, end):
     except (ValueError, TypeError):
         return 0
     return abs((b - a).days)
+
+
+def _local_now(now=None):
+    """الوقت الحالي بتوقيت القاهرة (أو الوقت الممرر للاختبار)."""
+    if now is not None:
+        return now
+    if ZoneInfo is not None:
+        return datetime.now(ZoneInfo(config.MARKET_TZ))
+    return datetime.now(timezone.utc).astimezone()
+
+
+def market_window(market, now=None):
+    """هل السوق داخل نافذة قرار الآن؟ يرجع (مسموح، وصف عربي للسبب)."""
+    spec = config.SESSIONS.get(market)
+    if not spec:
+        return True, ""
+    if spec.get("always"):
+        return True, "السوق يعمل ٢٤ ساعة"
+    now = _local_now(now)
+    name = config.MARKETS.get(market, {}).get("name_ar", market)
+    if now.weekday() not in spec["days"]:
+        return False, "%s مغلقة اليوم (عطلة)؛ لا قرار حتى الجلسة القادمة." % name
+    open_h, open_m = [int(part) for part in spec["open"].split(":")]
+    close_h, close_m = [int(part) for part in spec["close"].split(":")]
+    open_at, close_at = time(open_h, open_m), time(close_h, close_m)
+    current = now.time()
+    if open_at <= current <= close_at:
+        return True, "الجلسة مفتوحة الآن"
+    if current > close_at:
+        grace = timedelta(hours=float(spec.get("grace_hours", 0) or 0))
+        grace_end = (datetime.combine(now.date(), close_at) + grace).time()
+        if current <= grace_end:
+            return True, "أغلقت جلسة اليوم؛ القرار على إغلاق اليوم"
+        return False, "%s أغلقت اليوم وانتهت نافذة القرار." % name
+    return False, "%s لم تفتح بعد اليوم." % name
 
 
 def mark_stale(snapshot, today):
@@ -86,7 +126,7 @@ def _update_stats_only(state, closed_trades):
 
 
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
-            cycle="full", usd_egp=None):
+            cycle="full", usd_egp=None, now=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
 
     الدورتان تتعايشان: لكل منهما سجل أيام مستقل، ونسخة ما قبل اليوم (لإعادة التشغيل)
@@ -196,6 +236,30 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         model_status["calls"] = client.calls
         model_status["errors"] = client.failures
 
+    # 4.5) ساعات السوق الحقيقية: لا قرار تنفيذي على سوق خارج نافذته
+    now_local = _local_now(now)
+    cycle_markets = config.CYCLE_MARKETS.get(cycle, tuple(config.MARKETS))
+    windows = {}
+    market_open = {}
+    for name in config.MARKETS:
+        if name not in cycle_markets:
+            market_open[name] = False
+            windows[name] = "خارج دورة %s" % ("منتصف اليوم" if cycle == "midday" else "المساء")
+            continue
+        allowed, label = market_window(name, now_local)
+        market_open[name] = allowed
+        windows[name] = label
+    deferred = []
+    for decision in decisions:
+        if decision.action not in ("BUY", "SELL") or market_open.get(decision.market, True):
+            continue
+        deferred.append({"symbol": decision.symbol, "action": decision.action,
+                         "score": round(decision.net_score, 3)})
+        decision.reason = "مؤجل خارج ساعات السوق (%s): الإشارة كانت %s بدرجة %.2f." % (
+            windows.get(decision.market, ""), decision.action, decision.net_score)
+        decision.action = "HOLD"
+        decision.notional = 0.0
+
     # 5) التنفيذ الورقي (مركز واحد لكل رمز)
     held = {position["symbol"] for position in state["positions"]}
     executed = []
@@ -233,6 +297,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
                        "notional": round(d.notional, 2), "reason": d.reason} for d in decisions],
         "missing": [item["symbol"] for item in snapshot.get("errors", [])],
         "blocked_by_lesson": blocked_by_lesson,
+        "windows": windows,
+        "deferred": deferred,
+        "cycle_markets": list(cycle_markets),
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
     }
@@ -256,6 +323,8 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "equity_by_currency": by_currency,
         "equity_total": by_currency.get("EGP", 0.0) + by_currency.get("USD", 0.0),
         "model_status": model_status,
+        "windows": windows,
+        "deferred": deferred,
     }
 
     if save:

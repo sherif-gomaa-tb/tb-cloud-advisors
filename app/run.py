@@ -102,6 +102,8 @@ def _summary_from_existing(result):
         "active_lessons": lesson_info["active_lessons"],
         "version": config.VERSION,
         "scored_opinions": sum(r["n"] for r in scoring.table(state)),
+        "windows": day.get("windows") or {},
+        "deferred": len(day.get("deferred") or []),
     })
 
 
@@ -127,6 +129,8 @@ def _print_summary(result):
     for decision in decisions:
         label = {"BUY": "شراء", "SELL": "بيع", "HOLD": "انتظار"}.get(decision.action, decision.action)
         print("  - %-8s %-6s درجة %.2f | %s" % (decision.symbol, label, decision.net_score, decision.reason[:90]))
+    for market, label in (result.get("windows") or {}).items():
+        print("  سوق %s: %s" % (config.MARKETS.get(market, {}).get("name_ar", market), label))
     print("إجمالي المحفظة الورقية: %s" % _totals_text(result.get("equity_by_currency") or {}))
     status = result.get("model_status") or {}
     print("طبقة النموذج: %s" % ("مهيأة ومستخدمة" if status.get("configured") else "غير مهيأة (قواعد حتمية فقط)"))
@@ -151,6 +155,8 @@ def _print_summary(result):
         "active_lessons": lessons.summary(result["state"])["active_lessons"],
         "version": config.VERSION,
         "scored_opinions": sum(r["n"] for r in scoring.table(result["state"])),
+        "windows": result.get("windows") or {},
+        "deferred": len(result.get("deferred") or []),
     })
     _LAST_SUMMARY.update(_extra_summary(result["state"], result["date"], decisions))
 
@@ -164,32 +170,15 @@ def _report_path(result):
     return config.REPORT_DIR / result.get("mode", "live") / ("%s.md" % stamp)
 
 
-def _crypto_snapshot():
-    """لقطة للعملات الرقمية فقط (دورة منتصف اليوم)."""
-    snapshot = {"as_of": data.datetime.now().isoformat(timespec="seconds"),
-                "source": "live", "symbols": {}, "errors": []}
-    for symbol in config.MARKETS["crypto"]["symbols"]:
-        try:
-            history = data.fetch_history(symbol)
-        except data.DataError as exc:
-            snapshot["errors"].append({"symbol": symbol, "error": str(exc)})
-            continue
-        snapshot["symbols"][symbol] = {
-            "history": history,
-            "price": history[-1]["close"],
-            "prev_close": history[-2]["close"] if len(history) > 1 else history[-1]["close"],
-            "source": "public",
-        }
-    if not snapshot["symbols"]:
-        raise data.DataError("تعذر جلب أي بيانات عملات رقمية")
-    return snapshot
-
-
 def cmd_midday(args):
+    """دورة منتصف اليوم: العملات الرقمية والبورصة المصرية (جلستها مفتوحة في هذا الوقت).
+
+    اللقطة تشمل كل الرموز، لكن بوابة ساعات السوق تمنع أي قرار على سوق خارج نافذته،
+    فالأسهم العالمية لا تُقرَّر في هذه الدورة."""
     client = _client()
     try:
-        snapshot = _crypto_snapshot()
-        print("تم جلب بيانات العملات الرقمية لدورة منتصف اليوم.")
+        snapshot = data.fetch_snapshot()
+        print("تم جلب بيانات السوق لدورة منتصف اليوم.")
     except data.DataError as exc:
         print("تعذر جلب البيانات الحية: %s" % exc)
         return 2
@@ -369,7 +358,7 @@ def main(argv=None):
     daily.add_argument("--force", action="store_true", help="إعادة تشغيل نفس اليوم رغم أنه نُفذ")
     daily.set_defaults(func=cmd_daily)
 
-    midday = sub.add_parser("midday", help="دورة منتصف اليوم للعملات الرقمية فقط")
+    midday = sub.add_parser("midday", help="دورة منتصف اليوم: العملات الرقمية والبورصة المصرية")
     midday.add_argument("--date", help="تاريخ الدورة بصيغة YYYY-MM-DD")
     midday.add_argument("--force", action="store_true")
     midday.set_defaults(func=cmd_midday)

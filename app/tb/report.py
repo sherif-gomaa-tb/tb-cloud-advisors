@@ -190,7 +190,7 @@ def build_markdown(result):
     decisions = result["decisions"]
     lines = []
     if result.get("cycle") == "midday":
-        lines.append("# تقرير دورة منتصف اليوم (عملات رقمية فقط) — %s" % result["date"])
+        lines.append("# تقرير دورة منتصف اليوم (العملات الرقمية والبورصة المصرية) — %s" % result["date"])
     else:
         lines.append("# تقرير مجلس المستشارين — %s" % result["date"])
     lines.append("")
@@ -371,6 +371,18 @@ def build_markdown(result):
             row["name"], row["weight"], row["votes"], row["correct"],
             _pct(row["accuracy"]) if row["accuracy"] is not None else "—"))
     lines.append("")
+
+    windows = result.get("windows") or {}
+    if windows:
+        lines.append("## ساعات السوق اليوم")
+        lines.append("")
+        for market, label in windows.items():
+            lines.append("- %s: %s" % (config.MARKETS.get(market, {}).get("name_ar", market), label))
+        deferred = result.get("deferred") or []
+        if deferred:
+            lines.append("")
+            lines.append("إشارات جاهزة لكن خارج ساعات السوق: %d (لم تُنفّذ، تُترك للجلسة القادمة)." % len(deferred))
+        lines.append("")
 
     missing = snapshot.get("errors", [])
     if missing:

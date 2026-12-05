@@ -37,20 +37,24 @@ class Fake:
 
 
 class TestRoster(unittest.TestCase):
-    def test_ten_experts_plus_three_code_gates(self):
+    def test_ten_experts_plus_market_experts_plus_three_gates(self):
         ids = [a for a, _ in config.ADVISORS]
-        self.assertEqual(len(ids), 13)
-        self.assertNotIn("egx", ids)
-        self.assertNotIn("global", ids)
+        # v0.8.1: عشرة خبراء رقمية + خبير البورصة المصرية + خبير الأسهم العالمية + ثلاثة ضوابط
+        self.assertEqual(len(ids), 15)
+        self.assertIn("egx", ids)
+        self.assertIn("global", ids)
         self.assertEqual(set(config.MODEL["default_advisors"]), set(ids[:10]))
         for gate in ("risk", "discipline", "reviewer"):
             self.assertIn(gate, ids)
             self.assertNotIn(gate, model_advisors.REMITS)
 
-    def test_rules_fallback_has_no_stock_advisors(self):
+    def test_rules_fallback_has_stock_advisors(self):
         ops = advisors.collect_opinions(snap(), broker.new_state("2026-12-04"))
-        self.assertNotIn("egx", ops)
-        self.assertNotIn("global", ops)
+        self.assertIn("egx", ops)
+        self.assertIn("global", ops)
+        # لا بيانات أسهم في هذه اللقطة، فيمتنع الخبيران بدل التخمين
+        self.assertTrue(all(not opinion.active for opinion in ops["egx"]))
+        self.assertTrue(all(not opinion.active for opinion in ops["global"]))
 
 
 class TestBatch(unittest.TestCase):
