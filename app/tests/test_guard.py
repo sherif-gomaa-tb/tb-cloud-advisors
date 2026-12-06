@@ -1,0 +1,74 @@
+"""اختبارات حارس الكتب - المواصفة المعدلة (6 ديسمبر 2026): لا سقف أسماء، تكبير اتجاهي."""
+
+from tb import guard
+
+
+def _state(cr=4018.81, cash=3528.39, pos=None):
+    return {"markets": {"crypto": {"equity": cr, "cash": cash},
+                        "global": {"equity": 5988.75, "cash": 5399.4},
+                        "egx": {"equity": 100000.0, "cash": 100000.0}},
+            "positions": pos or []}
+
+
+def _pos(sym, n, book="crypto", side="long"):
+    return {"symbol": sym, "market": book, "notional": n, "qty": 1.0, "entry": 1.0, "side": side}
+
+
+def test_latch_on_breach_and_no_auto_clear():
+    s = _state(cr=3400.0)
+    guard.latch(s, "2026-12-10")
+    assert "crypto" in guard.halted(s)
+    s["markets"]["crypto"]["equity"] = 4100.0
+    guard.latch(s, "2026-12-11")
+    assert "crypto" in guard.halted(s)
+
+
+def test_resume_only_manually():
+    s = _state(cr=3400.0)
+    guard.latch(s, "2026-12-10")
+    assert guard.resume(s, "crypto") is not None
+    assert "crypto" not in guard.halted(s)
+
+
+def test_no_name_cap_at_nineteen_positions():
+    s = _state(pos=[_pos("A%d" % i, 150.0) for i in range(19)])
+    assert guard.block_reason(s, "crypto", "NEW") != "name_cap"
+
+
+def test_exposure_cap_blocks_at_85pct():
+    s = _state(pos=[_pos("A", 3416.0)])
+    assert guard.block_reason(s, "crypto", "NEW") == "exposure_cap"
+
+
+def test_size_12pct_when_room_allows():
+    assert abs(guard.size_for(_state(), "crypto", "BUY") - 4018.81 * 0.12) < 0.01
+
+
+def test_size_respects_room_and_floor():
+    s = _state(pos=[_pos("A", 3300.0)])            # room = 115.99
+    assert abs(guard.size_for(s, "crypto", "BUY") - (4018.81 * 0.85 - 3300.0)) < 0.01
+    s2 = _state(pos=[_pos("A", 3215.0)])           # room = 200.99 > floor 200.94
+    assert abs(guard.size_for(s2, "crypto", "BUY") - 200.94) < 1.0
+
+
+def test_sell_short_allowed_only_crypto():
+    assert guard.size_for(_state(), "crypto", "SELL") > 0
+    assert guard.size_for(_state(), "global", "SELL") == 0
+
+
+def test_upsize_is_direction_aware():
+    s = _state(pos=[_pos("BTC", 200.0, side="short"), _pos("ADA", 200.0, side="long")])
+    assert guard.upsize_for(s, "crypto", "BTC", "SELL") > 0      # SELL يوافق short
+    assert guard.upsize_for(s, "crypto", "BTC", "BUY") == 0      # BUY على short = خروج
+    assert guard.upsize_for(s, "crypto", "ADA", "BUY") > 0
+    assert guard.upsize_for(s, "crypto", "ADA", "SELL") == 0
+
+
+def test_controller_clamp():
+    assert abs(guard.clamp(9999.0, _state(), "crypto") - 4018.81 * 0.12) < 0.01
+
+
+def test_block_log_records_reason():
+    s = _state(pos=[_pos("A", 3416.0)])
+    guard.log_block(s, "2026-12-10", "crypto", "NEW", guard.block_reason(s, "crypto", "NEW"))
+    assert s["block_log"][-1]["reason"] == "exposure_cap"

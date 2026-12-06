@@ -9,7 +9,7 @@ try:  # Python 3.9+
 except Exception:  # noqa: BLE001
     ZoneInfo = None
 
-from . import advisors, broker, config, controller, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
+from . import advisors, broker, config, controller, guard, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
 
 
 def _days_between(start, end):
@@ -154,6 +154,34 @@ def _decision_counts(decisions):
     return counts
 
 
+def apply_guard(state, decisions, today=""):
+    """يمنع الدخول الجديد فقط: قفل إيقاف، سقف تعرض 85%، حجم 12% بحد أدنى 5%."""
+    blocked = []
+    for decision in decisions:
+        if decision.action not in ("BUY", "SELL"):
+            continue
+        book = decision.market
+        reason = guard.block_reason(state, book, decision.symbol)
+        if reason:
+            guard.log_block(state, today, book, decision.symbol, reason)
+            decision.reason = "منع دخول %s في %s: %s." % (decision.symbol, book, reason)
+            decision.action = "HOLD"
+            decision.notional = 0.0
+            blocked.append({"book": book, "symbol": decision.symbol, "reason": reason})
+            continue
+        allowed = guard.size_for(state, book, decision.action)
+        if allowed <= 0:
+            guard.log_block(state, today, book, decision.symbol, "no_size")
+            decision.reason = "منع دخول %s في %s: لا حجم متاح." % (decision.symbol, book)
+            decision.action = "HOLD"
+            decision.notional = 0.0
+            blocked.append({"book": book, "symbol": decision.symbol, "reason": "no_size"})
+            continue
+        if decision.notional and decision.notional > allowed:
+            decision.notional = allowed
+    return blocked
+
+
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
             cycle="full", usd_egp=None, now=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
@@ -289,6 +317,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         decision.action = "HOLD"
         decision.notional = 0.0
 
+    # 4.6) حارس الكتب (مواصفة المدير التنفيذي، 6 ديسمبر 2026): قفل الإيقاف،
+    # منع الدخول عند سقف التعرض 85%، وحجم 12% بحد أدنى 5%. المراكز المفتوحة لا تُمس.
+    guard.latch(state, today)
+    guard_blocked = apply_guard(state, decisions, today)
+
     # 5) التنفيذ الورقي (مركز واحد لكل رمز)
     held = {position["symbol"] for position in state["positions"]}
     executed = []
@@ -330,6 +363,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "blocked_by_lesson": blocked_by_lesson,
         "windows": windows,
         "deferred": deferred,
+        "halted_books": guard.halted(state),
+        "block_log": (state.get("block_log") or [])[-50:],
+        "guard_blocked": guard_blocked,
         "cycle_markets": list(cycle_markets),
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
