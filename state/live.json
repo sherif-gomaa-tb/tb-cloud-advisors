@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3390.9791060526013,
-      "equity": 3878.744447796157
+      "cash": 3378.550487648761,
+      "equity": 3847.8388758862675
     }
   },
   "positions": [
@@ -147,36 +147,6 @@
       "risk_amount": 11.667441037149278,
       "score": -0.4679999999999999,
       "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 293 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 30,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "QNTUSDT",
-      "qty": 1.4679332624048906,
-      "entry": 112.5437,
-      "stop": 120.83748378026333,
-      "target": 95.95613243947332,
-      "opened": "2026-12-05",
-      "cost": 165.37184734482142,
-      "notional": 165.2066407041173,
-      "risk_amount": 12.174721082242725,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 7.4% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 275 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
       "strategy": [
         "panel"
       ],
@@ -1545,6 +1515,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 30,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "QNTUSDT",
+      "qty": 1.4679332624048906,
+      "entry": 112.5437,
+      "exit": 120.89790252215346,
+      "pnl": -12.428618403840007,
+      "r": -1.0208544672097335,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1620,6 +1620,10 @@
       "HYPEUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "QNTUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1665,11 +1669,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 25,
+      "votes": 26,
       "correct": 0
     },
     "trend": {
-      "votes": 21,
+      "votes": 22,
       "correct": 6
     },
     "volatility": {
@@ -3052,9 +3056,18 @@
       "candidate_score": -0.1914,
       "current_score": -0.0572,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 28,
+      "adopted": false,
+      "heldout": 9,
+      "candidate_score": -0.1165,
+      "current_score": 0.0,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 27,
+  "_last_closed_count": 28,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3248,6 +3261,16 @@
       "symbol": "LINKUSDT",
       "side": "short",
       "r": -1.0265408906822056,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "QNTUSDT",
+      "side": "short",
+      "r": -1.0208544672097335,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
@@ -5761,7 +5784,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46658.6
+    "last_price": 46765.91
   },
   "intraday_closed": [
     {
@@ -5988,6 +6011,15 @@
       "reason": "وقف الخسارة",
       "pnl": -13.02,
       "r": -1.03
+    },
+    {
+      "id": 30,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T20:42:03.954447+00:00",
+      "symbol": "QNTUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -12.43,
+      "r": -1.02
     }
   ],
   "window_review": {
