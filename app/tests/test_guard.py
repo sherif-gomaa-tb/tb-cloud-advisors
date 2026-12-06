@@ -91,3 +91,67 @@ def test_pending_counts_in_exposure_and_block():
     s = _state(pos=[_pos("A", 3000.0)])
     assert guard.exposure(s, "crypto", {"crypto": 400.0}) == 3400.0
     assert guard.block_reason(s, "crypto", "NEW", {"crypto": 416.0}) == "exposure_cap"
+
+
+
+# ---- سقف الاتجاه الواحد (6 ديسمبر 2026، بموافقة شريف) ----
+import unittest
+
+
+def _split(shorts_n, longs_n):
+    pos = [_pos("S%d" % i, shorts_n, side="short") for i in range(19)]
+    pos += [_pos("L%d" % i, longs_n, side="long") for i in range(3)]
+    return pos
+
+
+class OneSideCapTest(unittest.TestCase):
+    def test_blocks_short_that_breaks_sixty(self):
+        # 19 قصير مقابل 3 طويل، كل مركز 100 دولار: القصير 1900 من 2200 = 86%
+        s = _state(pos=_split(100.0, 100.0))
+        reason, info = guard.one_side_check(s, "crypto", "SELL", 200.0)
+        self.assertEqual(reason, "one_side_cap")
+        self.assertEqual(info["side"], "short")
+        self.assertGreater(info["side_pct"], 60.0)
+        self.assertEqual(info["cap_pct"], 60.0)
+        self.assertAlmostEqual(info["side_pct"] + info["other_pct"], 100.0, places=1)
+
+    def test_allows_opposite_side_entry(self):
+        s = _state(pos=_split(100.0, 100.0))
+        reason, _ = guard.one_side_check(s, "crypto", "BUY", 200.0)
+        self.assertIsNone(reason)
+
+    def test_counts_entries_accepted_in_the_same_cycle(self):
+        s = _state(pos=[_pos("L0", 500.0), _pos("L1", 500.0)])
+        reason, info = guard.one_side_check(s, "crypto", "SELL", 600.0,
+                                           {("crypto", "short"): 1000.0})
+        self.assertEqual(reason, "one_side_cap")
+        self.assertGreater(info["side_pct"], 60.0)
+
+    def test_does_not_apply_to_other_books(self):
+        s = _state(pos=[_pos("E%d" % i, 5000.0, book="egx", side="long") for i in range(19)])
+        reason, _ = guard.one_side_check(s, "egx", "BUY", 5000.0)
+        self.assertIsNone(reason)
+
+    def test_never_touches_open_positions(self):
+        s = _state(pos=_split(100.0, 100.0))
+        before = [dict(p) for p in s["positions"]]
+        guard.one_side_check(s, "crypto", "SELL", 500.0)
+        self.assertEqual(s["positions"], before)
+
+    def test_engine_blocks_one_side_and_logs_both_percentages(self):
+        from tb import engine
+
+        class D:
+            def __init__(self, symbol, action, notional):
+                self.symbol, self.market, self.action = symbol, "crypto", action
+                self.notional, self.reason, self.score = notional, "", -0.4
+
+        s = _state(pos=_split(100.0, 100.0))
+        decisions = [D("S99", "SELL", 200.0), D("L99", "BUY", 200.0)]
+        blocked = engine.apply_guard(s, decisions, "2026-12-06")
+        self.assertTrue(any(b["reason"] == "one_side_cap" for b in blocked))
+        self.assertEqual(decisions[0].action, "HOLD")
+        self.assertNotEqual(decisions[1].action, "HOLD")
+        logged = [e for e in s["block_log"] if e.get("reason") == "one_side_cap"]
+        self.assertTrue(logged and "side_pct" in logged[-1] and "other_pct" in logged[-1])
+        self.assertEqual(len(s["positions"]), 22)

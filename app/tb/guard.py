@@ -1,4 +1,4 @@
-"""حارس الكتب: إيقاف مقفول، سقف تعرض 85%، حجم واعٍ بالاتجاه، قفل المتحكم، سجل منع.
+"""حارس الكتب: إيقاف مقفول، سقف تعرض 85%، سقف اتجاه واحد، حجم واعٍ بالاتجاه، سجل منع.
 
 مواصفة المدير التنفيذي (6 ديسمبر 2026، عبر Main) بعد تعديلها الأخير:
 - لا سقف لعدد الأسماء. سقف التعرض 85% هو الذي يقوم بعمل سقف الأسماء.
@@ -7,6 +7,9 @@
 - التكبير اتجاهي: يُكبَّر الاسم فقط إذا كانت الدرجة تتفق مع الجهة التي هو عليها.
   SELL على مركز قصير = اتفاق. BUY على مركز قصير = خروج.
 - الإيقاف مقفول (latch) ولا ترفعه الدورة.
+- سقف الاتجاه الواحد (6 ديسمبر 2026، بموافقة شريف عبر Main): في كتاب العملات الرقمية
+  فقط، لا يُسمح بدخول جديد يدفع جهة واحدة فوق 60% من notional الكتاب المنشور.
+  يمنع الدخول فقط ولا يغلق ولا يقلّص أي مركز مفتوح، وكل منع يُسجَّل بنسبتي الجهتين.
 
 لم يُنشر بعد: لا يملك هذا الوكيل صلاحية كتابة على محتوى المستودع.
 """
@@ -20,6 +23,10 @@ SIZE_PCT = 0.12
 SIZE_FLOOR_PCT = 0.05
 EXPOSURE_CAP = 0.85
 SHORT_MARKETS = ("crypto",)
+
+# سقف الاتجاه الواحد: إعداد واحد باسم واحد. الكتاب غير المذكور هنا بلا سقف اتجاه.
+# 0.60 يعني ألا يزيد اتجاه واحد عن 60% من notional الكتاب المنشور بعد الدخول الجديد.
+ONE_SIDE_CAP = {"crypto": 0.60}
 
 
 def _equity(state, book):
@@ -89,6 +96,42 @@ def upsize_for(state, book, symbol, action):
             return 0.0
         return max(0.0, _equity(state, book) * SIZE_PCT - float(p.get("notional") or 0))
     return 0.0
+
+
+def one_side_check(state, book, action, amount, pending_side=None):
+    """سقف الاتجاه الواحد: (سبب المنع أو None، تفاصيل للسجل).
+
+    يُقاس على notional المراكز المفتوحة + ما أُقرّ في نفس الدورة لنفس الجهة.
+    يمنع الدخول الجديد فقط: لا يمس أي مركز مفتوح ولا يغيّر وقفه أو هدفه.
+    """
+    cap = ONE_SIDE_CAP.get(book)
+    if not cap or action not in ("BUY", "SELL") or float(amount or 0) <= 0:
+        return None, None
+    side = "short" if action == "SELL" else "long"
+    totals = {"long": 0.0, "short": 0.0}
+    for p in open_positions(state, book):
+        totals["short" if p.get("side") == "short" else "long"] += float(p.get("notional") or 0)
+    for (b, s), value in (pending_side or {}).items():
+        if b == book and s in totals:
+            totals[s] += float(value or 0)
+    amount = float(amount)
+    other = "long" if side == "short" else "short"
+    side_after = totals[side] + amount
+    other_after = totals[other]
+    total_after = side_after + other_after
+    if total_after <= 0:
+        return None, None
+    share = side_after / total_after
+    if share <= cap:
+        return None, None
+    return "one_side_cap", {
+        "side": side,
+        "side_pct": round(share * 100, 1),
+        "other_pct": round((1.0 - share) * 100, 1),
+        "side_notional": round(side_after, 2),
+        "other_notional": round(other_after, 2),
+        "cap_pct": round(cap * 100, 1),
+    }
 
 
 def block_reason(state, book, symbol=None, pending=None):

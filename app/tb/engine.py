@@ -155,9 +155,10 @@ def _decision_counts(decisions):
 
 
 def apply_guard(state, decisions, today=""):
-    """يمنع الدخول الجديد فقط: قفل إيقاف، سقف تعرض 85%، حجم 12% بحد أدنى 5%."""
+    """يمنع الدخول الجديد فقط: قفل إيقاف، سقف تعرض 85%، سقف اتجاه واحد، حجم 12% بحد أدنى 5%."""
     blocked = []
     pending = {}  # ما أُقرّ في هذه الدورة ولم يُكتب بعد، حتى لا يرى كل قرار نفس المساحة القديمة
+    pending_side = {}  # نفس الشيء لكن لكل جهة، لسقف الاتجاه الواحد
     for decision in decisions:
         if decision.action not in ("BUY", "SELL"):
             continue
@@ -180,7 +181,22 @@ def apply_guard(state, decisions, today=""):
             continue
         if decision.notional and decision.notional > allowed:
             decision.notional = allowed
+        side_reason, side_info = guard.one_side_check(
+            state, book, decision.action, decision.notional, pending_side)
+        if side_reason:
+            guard.log_block(state, today, book, decision.symbol, side_reason, side_info)
+            decision.reason = (
+                "منع دخول %s في %s: %s — الجهة %s ستصل %s%% مقابل %s%% للجهة الأخرى (السقف %s%%)."
+                % (decision.symbol, book, side_reason, side_info["side"], side_info["side_pct"],
+                   side_info["other_pct"], side_info["cap_pct"]))
+            decision.action = "HOLD"
+            decision.notional = 0.0
+            blocked.append(dict({"book": book, "symbol": decision.symbol, "reason": side_reason},
+                                **side_info))
+            continue
         pending[book] = pending.get(book, 0.0) + float(decision.notional or 0.0)
+        side = "short" if decision.action == "SELL" else "long"
+        pending_side[(book, side)] = pending_side.get((book, side), 0.0) + float(decision.notional or 0.0)
     return blocked
 
 
