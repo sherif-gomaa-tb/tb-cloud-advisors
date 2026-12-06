@@ -19,3 +19,6 @@ One sentence each. Nothing here is applied; the repo is untouched.
 8. **Intrabar stop check.** The stop is evaluated against the bar's own high/low rather than only against the snapshot mark, so a breach between snapshots is caught on the bar it happened rather than at the next run.
 
 Not changed, on purpose: the 7-day time exit, the 2x-stop target, the ATR stop clamp of 1.5-8% with 3% default, the 40% EGX and 100% crypto/global exposure ceilings in config (the guard's 85% is stricter and applies per book), and every workflow file.
+
+## 2026-12-06: crypto exposure reached 99.3% (stale-room bug)
+The 85% exposure cap was checked for every entry in a cycle against the same pre-cycle exposure. In the 11:24Z midday cycle 12 crypto entries (1,573 USD) passed together on 2,324 USD of existing exposure, so the book reached 99.3% of equity against an 85% cap. 5 of the 12 should have been blocked or cut. Fixed in PR #4 (main 579fc3f): apply_guard now adds approved entries to the exposure within the cycle. No position was closed or trimmed, and no size, stop or strategy value changed.
