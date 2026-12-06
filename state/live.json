@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3656.5357119648347,
-      "equity": 3992.6440611088906
+      "cash": 3645.5951891925274,
+      "equity": 3953.61295208542
     }
   },
   "positions": [
@@ -370,38 +370,6 @@
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
         "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 24,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ETHUSDT",
-      "qty": 0.17752684474165115,
-      "entry": 1314.44245,
-      "stop": 1374.0684009547892,
-      "target": 1195.1905480904213,
-      "opened": "2026-12-05",
-      "cost": 233.5821695637285,
-      "notional": 233.34882074298554,
-      "risk_amount": 10.58520693772419,
-      "score": -0.4846153846153846,
-      "reason": "درجة صافية -0.48 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 4.5% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "crypto_majors": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "strat_funding": 0.0,
         "trend": -1.0,
         "meanrev": 0.0,
         "volatility": 0.0
@@ -984,6 +952,38 @@
       },
       "score": 0.6339583333333333,
       "intraday": true
+    },
+    {
+      "id": 24,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ETHUSDT",
+      "qty": 0.17752684474165115,
+      "entry": 1314.44245,
+      "exit": 1374.7554351552665,
+      "pnl": -10.940522772307485,
+      "r": -1.0335672072047075,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4846153846153846,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1013,6 +1013,10 @@
         "last": "2026-12-05"
       },
       "OUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
+      },
+      "ETHUSDT": {
         "count": 1,
         "last": "2026-12-06"
       }
@@ -1060,11 +1064,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 12,
+      "votes": 13,
       "correct": 0
     },
     "trend": {
-      "votes": 8,
+      "votes": 9,
       "correct": 6
     },
     "volatility": {
@@ -2080,9 +2084,15 @@
       "closed": 14,
       "adopted": false,
       "reason": "عينة غير كافية: 14 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 15,
+      "adopted": false,
+      "reason": "عينة غير كافية: 15 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 14,
+  "_last_closed_count": 15,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2146,6 +2156,16 @@
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "strat_breakout",
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "r": -1.0335672072047075,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
         "trend"
       ]
     }
@@ -3952,7 +3972,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 43444.91
+    "last_price": 44238.14
   },
   "intraday_closed": [
     {
@@ -4061,6 +4081,15 @@
       "symbol": "OUSDT",
       "reason": "وقف الخسارة",
       "pnl": -11.49,
+      "r": -1.03
+    },
+    {
+      "id": 24,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T03:41:04.599717+00:00",
+      "symbol": "ETHUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -10.94,
       "r": -1.03
     }
   ],
