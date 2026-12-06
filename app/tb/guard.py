@@ -53,8 +53,10 @@ def open_positions(state, book):
     return [p for p in (state or {}).get("positions", []) if p.get("market") == book]
 
 
-def exposure(state, book):
-    return sum(float(p.get("notional") or 0) for p in open_positions(state, book))
+def exposure(state, book, pending=None):
+    """التعرض الحالي + ما أُقرّ في نفس الدورة ولم يُكتب بعد (pending: كتاب -> مبلغ)."""
+    held = sum(float(p.get("notional") or 0) for p in open_positions(state, book))
+    return held + float((pending or {}).get(book, 0.0))
 
 
 def agrees(action, side):
@@ -62,7 +64,7 @@ def agrees(action, side):
     return (action == "BUY" and side == "long") or (action == "SELL" and side == "short")
 
 
-def size_for(state, book, action=None):
+def size_for(state, book, action=None, pending=None):
     """حجم دخول جديد: min(12%، نقد، المساحة) وبحد أدنى 5% إن سمحت المساحة."""
     equity = _equity(state, book)
     if not equity:
@@ -70,7 +72,7 @@ def size_for(state, book, action=None):
     if action == "SELL" and book not in SHORT_MARKETS:
         return 0.0
     cash = float(((state or {}).get("markets") or {}).get(book, {}).get("cash") or 0.0)
-    room = max(0.0, equity * EXPOSURE_CAP - exposure(state, book))
+    room = max(0.0, equity * EXPOSURE_CAP - exposure(state, book, pending))
     base = min(equity * SIZE_PCT, cash, room)
     floor = equity * SIZE_FLOOR_PCT
     if base < floor and room >= floor and cash >= floor:
@@ -89,12 +91,12 @@ def upsize_for(state, book, symbol, action):
     return 0.0
 
 
-def block_reason(state, book, symbol=None):
+def block_reason(state, book, symbol=None, pending=None):
     """سبب منع الدخول الآن، أو None إن كان مسموحاً. لا سقف أسماء."""
     if book in halted(state):
         return "halt"
     equity = _equity(state, book)
-    if equity and exposure(state, book) >= equity * EXPOSURE_CAP:
+    if equity and exposure(state, book, pending) >= equity * EXPOSURE_CAP:
         return "exposure_cap"
     if symbol and any(p.get("symbol") == symbol for p in open_positions(state, book)):
         return "already_open"
