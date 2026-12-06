@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3365.5798002497095,
-      "equity": 3859.9608495000266
+      "cash": 3478.0400000699033,
+      "equity": 3846.6305241063437
     }
   },
   "positions": [
@@ -418,37 +418,6 @@
         "egx": 1.0,
         "strat_meanrev": -0.5,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 44,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "STRKUSDT",
-      "qty": 1920.3035142878286,
-      "entry": 0.06375186,
-      "stop": 0.0586517112,
-      "target": 0.07395215759999998,
-      "opened": "2026-12-06",
-      "cost": 122.54534372118603,
-      "notional": 122.42292080038564,
-      "risk_amount": 9.793833664030851,
-      "score": 0.6369230769230771,
-      "reason": "درجة صافية 0.64 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 245 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
-      "strategy": [
-        "strat_breakout",
-        "strat_rotation"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": -0.5,
-        "strat_breakout": 0.6,
-        "strat_rotation": 0.4,
-        "trend": 1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
       }
     },
     {
@@ -1545,6 +1514,37 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 44,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "STRKUSDT",
+      "qty": 1920.3035142878286,
+      "entry": 0.06375186,
+      "exit": 0.0586223853444,
+      "pnl": -10.085143900992193,
+      "r": -1.0297442499999991,
+      "opened": "2026-12-06",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "strat_breakout",
+        "strat_rotation"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": -0.5,
+        "strat_breakout": 0.6,
+        "strat_rotation": 0.4,
+        "trend": 1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": 0.6369230769230771,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1628,6 +1628,10 @@
       "ATOMUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "STRKUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1673,11 +1677,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 27,
+      "votes": 28,
       "correct": 0
     },
     "trend": {
-      "votes": 23,
+      "votes": 24,
       "correct": 6
     },
     "volatility": {
@@ -1685,7 +1689,7 @@
       "correct": 5
     },
     "strat_rotation": {
-      "votes": 3,
+      "votes": 4,
       "correct": 0
     },
     "meanrev": {
@@ -1693,7 +1697,7 @@
       "correct": 0
     },
     "strat_breakout": {
-      "votes": 3,
+      "votes": 4,
       "correct": 1
     }
   },
@@ -3078,9 +3082,18 @@
       "candidate_score": -0.0904,
       "current_score": 0.0,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 30,
+      "adopted": false,
+      "heldout": 9,
+      "candidate_score": -0.1166,
+      "current_score": -0.0572,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 29,
+  "_last_closed_count": 30,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3296,6 +3309,18 @@
       "r": -1.022763463653482,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "STRKUSDT",
+      "side": "long",
+      "r": -1.0297442499999991,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "strat_breakout",
+        "strat_rotation",
         "trend"
       ]
     }
@@ -5807,7 +5832,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46245.51
+    "last_price": 46251.05
   },
   "intraday_closed": [
     {
@@ -6052,6 +6077,15 @@
       "reason": "وقف الخسارة",
       "pnl": -12.97,
       "r": -1.02
+    },
+    {
+      "id": 44,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T23:32:31.812591+00:00",
+      "symbol": "STRKUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -10.09,
+      "r": -1.03
     }
   ],
   "window_review": {
