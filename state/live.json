@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3528.38630916238,
-      "equity": 4018.8098210514195
+      "cash": 3656.5357119648347,
+      "equity": 3992.6440611088906
     }
   },
   "positions": [
@@ -498,36 +498,6 @@
       }
     },
     {
-      "id": 29,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "OUSDT",
-      "qty": 148.33223005592728,
-      "entry": 0.9404699999999999,
-      "stop": 0.8652324,
-      "target": 1.0909451999999997,
-      "opened": "2026-12-05",
-      "cost": 139.6415144130986,
-      "notional": 139.5020124006979,
-      "risk_amount": 11.160160992055832,
-      "score": 0.6339583333333333,
-      "reason": "درجة صافية 0.63 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 254 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
-      "strategy": [
-        "strat_breakout"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": -0.5,
-        "strat_breakout": 0.6,
-        "strat_rotation": 0.0,
-        "trend": 1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
       "id": 30,
       "market": "crypto",
       "side": "short",
@@ -984,6 +954,36 @@
       },
       "score": 0.6339583333333333,
       "intraday": true
+    },
+    {
+      "id": 29,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "OUSDT",
+      "qty": 148.33223005592728,
+      "entry": 0.9404699999999999,
+      "exit": 0.8647997838000001,
+      "pnl": -11.492111610643747,
+      "r": -1.0297442499999963,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "strat_breakout"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": -0.5,
+        "strat_breakout": 0.6,
+        "strat_rotation": 0.0,
+        "trend": 1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": 0.6339583333333333,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1011,6 +1011,10 @@
       "HBARUSDT": {
         "count": 1,
         "last": "2026-12-05"
+      },
+      "OUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1056,11 +1060,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 11,
+      "votes": 12,
       "correct": 0
     },
     "trend": {
-      "votes": 7,
+      "votes": 8,
       "correct": 6
     },
     "volatility": {
@@ -1076,7 +1080,7 @@
       "correct": 0
     },
     "strat_breakout": {
-      "votes": 1,
+      "votes": 2,
       "correct": 1
     }
   },
@@ -2070,9 +2074,15 @@
       "closed": 13,
       "adopted": false,
       "reason": "عينة غير كافية: 13 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 14,
+      "adopted": false,
+      "reason": "عينة غير كافية: 14 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 13,
+  "_last_closed_count": 14,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2125,6 +2135,17 @@
       "r": -1.0282472274125838,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "OUSDT",
+      "side": "long",
+      "r": -1.0297442499999963,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "strat_breakout",
         "trend"
       ]
     }
@@ -3931,7 +3952,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 43666.61
+    "last_price": 43444.91
   },
   "intraday_closed": [
     {
@@ -4032,6 +4053,15 @@
       "reason": "الهدف",
       "pnl": 7.13,
       "r": 1.97
+    },
+    {
+      "id": 29,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T02:01:31.787241+00:00",
+      "symbol": "OUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -11.49,
+      "r": -1.03
     }
   ],
   "window_review": {
