@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3645.5951891925274,
-      "equity": 3953.61295208542
+      "cash": 3633.12159572872,
+      "equity": 3985.772840491001
     }
   },
   "positions": [
@@ -208,36 +208,6 @@
       "risk_amount": 12.612582199464267,
       "score": -0.4679999999999999,
       "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 5.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 406 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 19,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "BCHUSDT",
-      "qty": 1.2581346337106387,
-      "entry": 155.14239,
-      "stop": 164.81919306704188,
-      "target": 135.78878386591623,
-      "opened": "2026-12-05",
-      "cost": 195.38520402965872,
-      "notional": 195.19001401564307,
-      "risk_amount": 12.174721082242725,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.2% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 325 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
       "strategy": [
         "panel"
       ],
@@ -984,6 +954,36 @@
       },
       "score": -0.4846153846153846,
       "intraday": true
+    },
+    {
+      "id": 19,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BCHUSDT",
+      "qty": 1.2581346337106387,
+      "entry": 155.14239,
+      "exit": 164.9016026635754,
+      "pnl": -12.473593463807301,
+      "r": -1.024548601938856,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1017,6 +1017,10 @@
         "last": "2026-12-06"
       },
       "ETHUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
+      },
+      "BCHUSDT": {
         "count": 1,
         "last": "2026-12-06"
       }
@@ -1064,11 +1068,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 13,
+      "votes": 14,
       "correct": 0
     },
     "trend": {
-      "votes": 9,
+      "votes": 10,
       "correct": 6
     },
     "volatility": {
@@ -2090,9 +2094,15 @@
       "closed": 15,
       "adopted": false,
       "reason": "عينة غير كافية: 15 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 16,
+      "adopted": false,
+      "reason": "عينة غير كافية: 16 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 15,
+  "_last_closed_count": 16,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2164,6 +2174,16 @@
       "symbol": "ETHUSDT",
       "side": "short",
       "r": -1.0335672072047075,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "BCHUSDT",
+      "side": "short",
+      "r": -1.024548601938856,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
@@ -3972,7 +3992,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 44238.14
+    "last_price": 43509.08
   },
   "intraday_closed": [
     {
@@ -4091,6 +4111,15 @@
       "reason": "وقف الخسارة",
       "pnl": -10.94,
       "r": -1.03
+    },
+    {
+      "id": 19,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T07:03:39.177910+00:00",
+      "symbol": "BCHUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -12.47,
+      "r": -1.02
     }
   ],
   "window_review": {
