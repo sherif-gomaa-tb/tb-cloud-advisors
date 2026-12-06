@@ -72,3 +72,22 @@ def test_block_log_records_reason():
     s = _state(pos=[_pos("A", 3416.0)])
     guard.log_block(s, "2026-12-10", "crypto", "NEW", guard.block_reason(s, "crypto", "NEW"))
     assert s["block_log"][-1]["reason"] == "exposure_cap"
+
+
+def test_batch_of_entries_cannot_pass_a_stale_room():
+    """12 كانت تمر معاً لأن كل قرار يرى نفس التعرض القديم. الآن التعرض يتراكم داخل الدورة."""
+    from types import SimpleNamespace
+    from tb import engine
+    s = _state(pos=[_pos("OLD", 2324.0)])
+    decisions = [SimpleNamespace(action="SELL", market="crypto", symbol="C%d" % i, notional=150.0,
+                                 reason="", net_score=-0.5) for i in range(12)]
+    engine.apply_guard(s, decisions, "2026-12-06")
+    taken = sum(d.notional for d in decisions if d.action != "HOLD")
+    assert 2324.0 + taken <= 4018.81 * 0.85 + 0.01
+    assert any(d.action == "HOLD" for d in decisions)
+
+
+def test_pending_counts_in_exposure_and_block():
+    s = _state(pos=[_pos("A", 3000.0)])
+    assert guard.exposure(s, "crypto", {"crypto": 400.0}) == 3400.0
+    assert guard.block_reason(s, "crypto", "NEW", {"crypto": 416.0}) == "exposure_cap"

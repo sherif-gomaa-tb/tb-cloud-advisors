@@ -157,11 +157,12 @@ def _decision_counts(decisions):
 def apply_guard(state, decisions, today=""):
     """يمنع الدخول الجديد فقط: قفل إيقاف، سقف تعرض 85%، حجم 12% بحد أدنى 5%."""
     blocked = []
+    pending = {}  # ما أُقرّ في هذه الدورة ولم يُكتب بعد، حتى لا يرى كل قرار نفس المساحة القديمة
     for decision in decisions:
         if decision.action not in ("BUY", "SELL"):
             continue
         book = decision.market
-        reason = guard.block_reason(state, book, decision.symbol)
+        reason = guard.block_reason(state, book, decision.symbol, pending)
         if reason:
             guard.log_block(state, today, book, decision.symbol, reason)
             decision.reason = "منع دخول %s في %s: %s." % (decision.symbol, book, reason)
@@ -169,7 +170,7 @@ def apply_guard(state, decisions, today=""):
             decision.notional = 0.0
             blocked.append({"book": book, "symbol": decision.symbol, "reason": reason})
             continue
-        allowed = guard.size_for(state, book, decision.action)
+        allowed = guard.size_for(state, book, decision.action, pending)
         if allowed <= 0:
             guard.log_block(state, today, book, decision.symbol, "no_size")
             decision.reason = "منع دخول %s في %s: لا حجم متاح." % (decision.symbol, book)
@@ -179,6 +180,7 @@ def apply_guard(state, decisions, today=""):
             continue
         if decision.notional and decision.notional > allowed:
             decision.notional = allowed
+        pending[book] = pending.get(book, 0.0) + float(decision.notional or 0.0)
     return blocked
 
 
