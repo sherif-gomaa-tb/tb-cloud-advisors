@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3624.9794977473516,
-      "equity": 3932.432931715538
+      "cash": 3612.4911418620145,
+      "equity": 3925.4472588899494
     }
   },
   "positions": [
@@ -70,36 +70,6 @@
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
         "strat_rotation": 0.4
-      }
-    },
-    {
-      "id": 14,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "AAVEUSDT",
-      "qty": 2.720251895858242,
-      "entry": 75.372295,
-      "stop": 79.84788091937,
-      "target": 66.42112316125997,
-      "opened": "2026-12-05",
-      "cost": 205.23665999730562,
-      "notional": 205.03162836893668,
-      "risk_amount": 12.174721082242723,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 5.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 342 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
       }
     },
     {
@@ -984,6 +954,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 14,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "AAVEUSDT",
+      "qty": 2.720251895858242,
+      "entry": 75.372295,
+      "exit": 79.88780485982969,
+      "pnl": -12.48835588533724,
+      "r": -1.025761148939335,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1025,6 +1025,10 @@
         "last": "2026-12-06"
       },
       "SOLUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
+      },
+      "AAVEUSDT": {
         "count": 1,
         "last": "2026-12-06"
       }
@@ -1072,11 +1076,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 15,
+      "votes": 16,
       "correct": 0
     },
     "trend": {
-      "votes": 11,
+      "votes": 12,
       "correct": 6
     },
     "volatility": {
@@ -2110,9 +2114,15 @@
       "closed": 17,
       "adopted": false,
       "reason": "عينة غير كافية: 17 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 18,
+      "adopted": false,
+      "reason": "عينة غير كافية: 18 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 17,
+  "_last_closed_count": 18,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2204,6 +2214,16 @@
       "symbol": "SOLUSDT",
       "side": "short",
       "r": -1.029170690803317,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "AAVEUSDT",
+      "side": "short",
+      "r": -1.025761148939335,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
@@ -4012,7 +4032,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 44807.31
+    "last_price": 44930.06
   },
   "intraday_closed": [
     {
@@ -4148,6 +4168,15 @@
       "symbol": "SOLUSDT",
       "reason": "وقف الخسارة",
       "pnl": -8.14,
+      "r": -1.03
+    },
+    {
+      "id": 14,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T10:22:50.916166+00:00",
+      "symbol": "AAVEUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -12.49,
       "r": -1.03
     }
   ],
