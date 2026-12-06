@@ -193,6 +193,18 @@ def _strategy_lines(state, snapshot):
     return lines
 
 
+def _closed_today_line(result, state):
+    """سطر إغلاقات اليوم: إغلاقات الدورة + إغلاقات المراقبة اللحظية بين الدورات.
+
+    كان السطر يعدّ إغلاقات الدورة وحدها، فيقرأ القارئ «صفر إغلاقات» في يوم
+    أُغلق فيه أربعة عشر مركزاً بوقف الخسارة بين دورتين."""
+    intraday_today = [entry for entry in (state.get("intraday_closed") or [])
+                      if entry.get("date") == result["date"]]
+    total = len(result.get("closed") or []) + len(intraday_today)
+    suffix = (" (منها %d أُغلقت بين الدورات)" % len(intraday_today)) if intraday_today else ""
+    return "- مراكز مغلقة اليوم: %d%s" % (total, suffix)
+
+
 def build_markdown(result):
     state = result["state"]
     snapshot = result["snapshot"]
@@ -218,7 +230,7 @@ def build_markdown(result):
     lines.append("- قرارات شراء: %d" % len(buys))
     lines.append("- قرارات بيع (مراكز قصيرة): %d" % len(sells))
     lines.append("- صفقات ورقية منفذة: %d" % len(result["executed"]))
-    lines.append("- مراكز مغلقة اليوم: %d" % len(result["closed"]))
+    lines.append(_closed_today_line(result, state))
     lines.append("- إجمالي المحفظة الورقية: %s" % _totals_text(result.get("equity_by_currency") or {}))
     lines.append("")
 
