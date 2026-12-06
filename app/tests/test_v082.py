@@ -67,7 +67,7 @@ class TestBatching(unittest.TestCase):
 class TestRulesUnchanged(unittest.TestCase):
     def test_risk_and_decision_numbers(self):
         self.assertEqual(config.RISK["risk_per_trade_pct"], 0.005)
-        self.assertEqual(config.RISK["max_position_pct"], 0.10)
+        self.assertEqual(config.RISK["max_position_pct"], 0.12)
         self.assertEqual(config.RISK["max_exposure_pct"], 1.00)
         self.assertEqual(config.MARKET_LIMITS["egx"]["max_exposure_pct"], 0.40)
         self.assertEqual(config.DISCIPLINE["max_new_positions_per_day"], 15)
@@ -84,7 +84,7 @@ class TestExposureCapBinds(unittest.TestCase):
         state = broker.new_state("2026-12-04")
         cap = config.MARKETS["crypto"]["capital"] * config.RISK["max_exposure_pct"]
         per_trade = config.MARKETS["crypto"]["capital"] * config.RISK["max_position_pct"]
-        self.assertLessEqual(per_trade * len(CRYPTO), cap * 10)  # 100 صفقة × 10% = 10 أضعاف السقف
+        self.assertLessEqual(per_trade * len(CRYPTO), cap * 12)  # 100 صفقة × 12% = 12 أضعاف السقف
         self.assertGreater(len(CRYPTO), int(cap / per_trade))    # أي أن السقف هو القيد الفعلي
         self.assertTrue(hasattr(advisors, "risk_verdict"))
 

@@ -308,7 +308,7 @@ class TestV072Limits(unittest.TestCase):
     def test_new_limits(self):
         from tb import config, data
         self.assertEqual(config.RISK["max_exposure_pct"], 1.0)
-        self.assertEqual(config.RISK["max_position_pct"], 0.10)
+        self.assertEqual(config.RISK["max_position_pct"], 0.12)
         self.assertEqual(config.DECISION["min_net_score"], 0.20)
         self.assertEqual(config.DECISION["min_agreement"], 0.40)
         self.assertEqual(config.DISCIPLINE["max_consecutive_losses"], 2)
