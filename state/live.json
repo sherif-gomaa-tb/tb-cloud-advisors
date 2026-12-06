@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3612.4911418620145,
-      "equity": 3925.4472588899494
+      "cash": 3728.9905989551553,
+      "equity": 3924.078021000487
     }
   },
   "positions": [
@@ -98,37 +98,6 @@
         "strat_breakout": 0.0,
         "strat_rotation": 0.0,
         "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 16,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "ALGOUSDT",
-      "qty": 981.3923270121037,
-      "entry": 0.12922457999999998,
-      "stop": 0.11888661359999998,
-      "target": 0.14990051279999997,
-      "opened": "2026-12-05",
-      "cost": 126.9468312846351,
-      "notional": 126.82001127336173,
-      "risk_amount": 10.145600901868939,
-      "score": 0.651,
-      "reason": "درجة صافية 0.65 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 254 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
-      "strategy": [
-        "strat_breakout",
-        "strat_rotation"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": -0.5,
-        "strat_breakout": 0.6,
-        "strat_rotation": 0.4,
-        "trend": 1.0,
         "meanrev": 0.0,
         "volatility": 0.0
       }
@@ -984,6 +953,37 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 16,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "ALGOUSDT",
+      "qty": 981.3923270121037,
+      "entry": 0.12922457999999998,
+      "exit": 0.11882717029319999,
+      "pnl": -10.447374191494347,
+      "r": -1.0297442499999994,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "strat_breakout",
+        "strat_rotation"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": -0.5,
+        "strat_breakout": 0.6,
+        "strat_rotation": 0.4,
+        "trend": 1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": 0.651,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1031,6 +1031,10 @@
       "AAVEUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "ALGOUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1076,11 +1080,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 16,
+      "votes": 17,
       "correct": 0
     },
     "trend": {
-      "votes": 12,
+      "votes": 13,
       "correct": 6
     },
     "volatility": {
@@ -1088,7 +1092,7 @@
       "correct": 5
     },
     "strat_rotation": {
-      "votes": 2,
+      "votes": 3,
       "correct": 0
     },
     "meanrev": {
@@ -1096,7 +1100,7 @@
       "correct": 0
     },
     "strat_breakout": {
-      "votes": 2,
+      "votes": 3,
       "correct": 1
     }
   },
@@ -2120,9 +2124,15 @@
       "closed": 18,
       "adopted": false,
       "reason": "عينة غير كافية: 18 من 20 صفقة مغلقة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 19,
+      "adopted": false,
+      "reason": "عينة غير كافية: 19 من 20 صفقة مغلقة"
     }
   ],
-  "_last_closed_count": 18,
+  "_last_closed_count": 19,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2226,6 +2236,18 @@
       "r": -1.025761148939335,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "ALGOUSDT",
+      "side": "long",
+      "r": -1.0297442499999994,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "strat_breakout",
+        "strat_rotation",
         "trend"
       ]
     }
@@ -4032,7 +4054,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 44930.06
+    "last_price": 44746.2
   },
   "intraday_closed": [
     {
@@ -4177,6 +4199,15 @@
       "symbol": "AAVEUSDT",
       "reason": "وقف الخسارة",
       "pnl": -12.49,
+      "r": -1.03
+    },
+    {
+      "id": 16,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T10:44:06.106106+00:00",
+      "symbol": "ALGOUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -10.45,
       "r": -1.03
     }
   ],
