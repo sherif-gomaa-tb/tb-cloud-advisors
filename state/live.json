@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3378.550487648761,
-      "equity": 3847.8388758862675
+      "cash": 3365.5798002497095,
+      "equity": 3859.9608495000266
     }
   },
   "positions": [
@@ -70,36 +70,6 @@
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
         "strat_rotation": 0.4
-      }
-    },
-    {
-      "id": 17,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ATOMUSDT",
-      "qty": 193.11355920773934,
-      "entry": 0.9747124,
-      "stop": 1.0403836101385573,
-      "target": 0.8433699797228854,
-      "opened": "2026-12-05",
-      "cost": 188.41841094868565,
-      "notional": 188.23018076791772,
-      "risk_amount": 12.682001127336171,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 301 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
       }
     },
     {
@@ -1545,6 +1515,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 17,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ATOMUSDT",
+      "qty": 193.11355920773934,
+      "entry": 0.9747124,
+      "exit": 1.0409038019436265,
+      "pnl": -12.970687399051705,
+      "r": -1.022763463653482,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1624,6 +1624,10 @@
       "QNTUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "ATOMUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1669,11 +1673,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 26,
+      "votes": 27,
       "correct": 0
     },
     "trend": {
-      "votes": 22,
+      "votes": 23,
       "correct": 6
     },
     "volatility": {
@@ -3065,9 +3069,18 @@
       "candidate_score": -0.1165,
       "current_score": 0.0,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 29,
+      "adopted": false,
+      "heldout": 9,
+      "candidate_score": -0.0904,
+      "current_score": 0.0,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 28,
+  "_last_closed_count": 29,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3271,6 +3284,16 @@
       "symbol": "QNTUSDT",
       "side": "short",
       "r": -1.0208544672097335,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "ATOMUSDT",
+      "side": "short",
+      "r": -1.022763463653482,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
@@ -5784,7 +5807,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46483.66
+    "last_price": 46245.51
   },
   "intraday_closed": [
     {
@@ -6019,6 +6042,15 @@
       "symbol": "QNTUSDT",
       "reason": "وقف الخسارة",
       "pnl": -12.43,
+      "r": -1.02
+    },
+    {
+      "id": 17,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T22:20:31.068816+00:00",
+      "symbol": "ATOMUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -12.97,
       "r": -1.02
     }
   ],
