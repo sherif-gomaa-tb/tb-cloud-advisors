@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3418.81601741584,
-      "equity": 3845.338022081437
+      "cash": 3404.765891220742,
+      "equity": 3862.9922446791766
     }
   },
   "positions": [
@@ -117,36 +117,6 @@
       "risk_amount": 11.667441037149276,
       "score": -0.4679999999999999,
       "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 295 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 26,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "HYPEUSDT",
-      "qty": 3.8998329627567325,
-      "entry": 59.27035,
-      "stop": 62.782439196723224,
-      "target": 52.246171606553546,
-      "opened": "2026-12-05",
-      "cost": 231.37560910877264,
-      "notional": 231.1444646441285,
-      "risk_amount": 13.696561217523065,
-      "score": -0.45,
-      "reason": "درجة صافية -0.45 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 5.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 342 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 32% (حذر).",
       "strategy": [
         "panel"
       ],
@@ -1393,6 +1363,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 26,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "HYPEUSDT",
+      "qty": 3.8998329627567325,
+      "entry": 59.27035,
+      "exit": 62.81383041632158,
+      "pnl": -14.05012619509797,
+      "r": -1.0258141421017826,
+      "opened": "2026-12-05",
+      "closed": "2026-12-06",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.45,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1464,6 +1464,10 @@
       "SUIUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "HYPEUSDT": {
+        "count": 1,
+        "last": "2026-12-06"
       }
     }
   },
@@ -1509,11 +1513,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 23,
+      "votes": 24,
       "correct": 0
     },
     "trend": {
-      "votes": 19,
+      "votes": 20,
       "correct": 6
     },
     "volatility": {
@@ -2577,9 +2581,18 @@
       "candidate_score": -0.2215,
       "current_score": -0.0644,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-06",
+      "closed": 26,
+      "adopted": false,
+      "heldout": 8,
+      "candidate_score": -0.1975,
+      "current_score": -0.0644,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 25,
+  "_last_closed_count": 26,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -2753,6 +2766,16 @@
       "symbol": "SUIUSDT",
       "side": "short",
       "r": -1.030983339750596,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "symbol": "HYPEUSDT",
+      "side": "short",
+      "r": -1.0258141421017826,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
@@ -4844,7 +4867,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46892.45
+    "last_price": 46679.4
   },
   "intraday_closed": [
     {
@@ -5052,6 +5075,15 @@
       "symbol": "SUIUSDT",
       "reason": "وقف الخسارة",
       "pnl": -1.5,
+      "r": -1.03
+    },
+    {
+      "id": 26,
+      "date": "2026-12-06",
+      "ts": "2026-12-06T13:05:18.985077+00:00",
+      "symbol": "HYPEUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -14.05,
       "r": -1.03
     }
   ],
