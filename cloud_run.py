@@ -17,6 +17,12 @@ if os.environ.get("EVENT") == "schedule":
             slot = "%02d:%02d" % (int(fields[1]), int(fields[0]))
         else:
             slot = "intraday"
+# 7 ديسمبر 2026 (قرار المالك، عبر Main): المونيتور يطلق الخانات العشر في مواعيدها،
+# فتصل الخانة مع الإطلاق اليدوي. الجدولة تبقى خطاً ثانياً، والدورة نفسها idempotent
+# لكل (تاريخ، خانة)، فإطلاق مكرر لنفس الخانة يُتخطّى ولا ينفّذ دورتين.
+slot_input = (os.environ.get("SLOT") or "").strip()
+if os.environ.get("EVENT") != "schedule" and slot_input:
+    slot = slot_input
 if cycle not in ("daily", "midday", "intraday"):
     cycle = "daily"
 if not os.environ.get("TB_MODEL_API_KEY"):
