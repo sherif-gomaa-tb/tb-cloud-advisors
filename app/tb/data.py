@@ -215,7 +215,7 @@ def tradingview_quote(symbol, timeout=20):
     try:
         stamp = row[4] if len(row) > 4 else None
         if stamp:
-            day = datetime.datetime.fromtimestamp(float(stamp), datetime.timezone.utc).date().isoformat()
+            day = datetime.fromtimestamp(float(stamp), timezone.utc).date().isoformat()
     except (TypeError, ValueError, OSError, OverflowError):
         day = None
     return {"price": price, "change_pct": change, "session": session, "update_mode": mode, "date": day}

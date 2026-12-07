@@ -107,3 +107,24 @@ class TestWatchEgxDate(unittest.TestCase):
             price, src, day = watch._mark_price("ORAS.CA", {})
         self.assertEqual((price, src), (750.0, "tradingview"))
         self.assertIsNone(day)
+
+
+class TestScannerDate(unittest.TestCase):
+    """خطأ حقيقي في 7 ديسمبر 19:44: قراءة تاريخ الماسح استخدمت datetime.datetime
+    داخل وحدة تستورد الصنف مباشرة، فسقطت كل فحوص السوق من 19:14 إلى 19:46."""
+
+    def test_the_scanner_date_is_parsed_from_update_time(self):
+        from unittest import mock
+        stamp = 1796652000  # 2026-12-07 14:00 UTC
+        payload = {"data": [{"s": "EGX:COMI", "d": [126.89, 1.1075, "out_of_session", "delayed", stamp]}]}
+        with mock.patch.object(watch.data, "_http_post_json", return_value=payload):
+            quote = watch.data.tradingview_quote("COMI.CA")
+        self.assertEqual(quote["price"], 126.89)
+        self.assertEqual(quote["date"], "2026-12-07")
+
+    def test_a_missing_update_time_leaves_the_date_empty(self):
+        from unittest import mock
+        payload = {"data": [{"s": "EGX:COMI", "d": [126.89, 1.1075, "out_of_session", "delayed"]}]}
+        with mock.patch.object(watch.data, "_http_post_json", return_value=payload):
+            quote = watch.data.tradingview_quote("COMI.CA")
+        self.assertIsNone(quote["date"])
