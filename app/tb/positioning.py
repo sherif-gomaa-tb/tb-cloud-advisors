@@ -25,6 +25,84 @@ def _fng_base():
     return os.environ.get("TB_FNG_BASE") or "https://api.alternative.me"
 
 
+def _okx_base():
+    return os.environ.get("TB_OKX_BASE") or "https://www.okx.com"
+
+
+def _okx_inst(symbol):
+    base = symbol[:-4] if symbol.endswith("USDT") else symbol
+    return "%s-USDT-SWAP" % base
+
+
+def _okx_ccy(symbol):
+    return symbol[:-4] if symbol.endswith("USDT") else symbol
+
+
+def _funding_binance(symbol):
+    rows = data._http_json("%s/fapi/v1/fundingRate?symbol=%s&limit=1" % (_fapi_base(), symbol), timeout=12)
+    if isinstance(rows, list) and rows:
+        return float(rows[-1]["fundingRate"])
+    return None
+
+
+def _funding_okx(symbol):
+    row = data._http_json("%s/api/v5/public/funding-rate?instId=%s" % (_okx_base(), _okx_inst(symbol)), timeout=12)
+    rows = (row or {}).get("data") or []
+    if rows:
+        return float(rows[0]["fundingRate"])
+    return None
+
+
+def _open_interest_binance(symbol):
+    row = data._http_json("%s/fapi/v1/openInterest?symbol=%s" % (_fapi_base(), symbol), timeout=12)
+    return float(row["openInterest"])
+
+
+def _open_interest_okx(symbol):
+    row = data._http_json("%s/api/v5/public/open-interest?instType=SWAP&instId=%s"
+                          % (_okx_base(), _okx_inst(symbol)), timeout=12)
+    rows = (row or {}).get("data") or []
+    if rows:
+        # oiCcy بالعملة نفسها، بنفس معنى openInterest في باينانس (مش عدد عقود)
+        return float(rows[0].get("oiCcy") or rows[0]["oi"])
+    return None
+
+
+def _long_short_binance(symbol):
+    rows = data._http_json("%s/futures/data/topLongShortAccountRatio?symbol=%s&period=1d&limit=1"
+                           % (_fapi_base(), symbol), timeout=12)
+    if isinstance(rows, list) and rows:
+        return float(rows[-1]["longShortRatio"])
+    return None
+
+
+def _long_short_okx(symbol):
+    row = data._http_json("%s/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=%s&period=1D"
+                          % (_okx_base(), _okx_ccy(symbol)), timeout=12)
+    rows = (row or {}).get("data") or []
+    if rows:
+        return float(rows[0][1])  # الأحدث أولاً
+    return None
+
+
+def _binance_then_okx(metric_ar, symbol, binance_fn, okx_fn):
+    """يحاول باينانس ثم OKX: (القيمة أو None، اسم المصدر أو None، أخطاء).
+
+    باينانس ترجع 451 من مناطق كثيرة (سيرفرات GitHub في أمريكا)، فـOKX بديل عام
+    بنفس المعنى: تمويل، فائدة مفتوحة، ونسبة حسابات شراء/بيع.
+    """
+    errors = []
+    for provider, fetch in (("binance", binance_fn), ("okx", okx_fn)):
+        try:
+            value = fetch()
+            if value is not None:
+                return value, provider, errors
+            errors.append("%s %s: استجابة فارغة من %s" % (metric_ar, symbol, provider))
+        except (data.DataError, KeyError, TypeError, ValueError) as exc:
+            errors.append("%s %s (%s): %s" % (metric_ar, symbol, provider, str(exc)[:60]))
+    return None, None, errors
+
+
 def _path():
     return config.STATE_DIR / FILE_NAME
 
@@ -56,29 +134,27 @@ def save_cache(doc):
 def fetch_live():
     """يجلب البيانات الحية. يرمي DataError عند فشل كلي، ويكمل بالفشل الجزئي."""
     out = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "symbols": {}, "fear_greed": None, "errors": []}
+           "symbols": {}, "fear_greed": None, "errors": [], "providers": {}}
     for symbol in FUTURES_SYMBOLS:
         entry = {}
-        try:
-            rows = data._http_json("%s/fapi/v1/fundingRate?symbol=%s&limit=1" % (_fapi_base(), symbol), timeout=12)
-            if isinstance(rows, list) and rows:
-                entry["funding_rate"] = float(rows[-1]["fundingRate"])
-        except (data.DataError, KeyError, TypeError, ValueError) as exc:
-            out["errors"].append("تمويل %s: %s" % (symbol, str(exc)[:80]))
-        try:
-            row = data._http_json("%s/fapi/v1/openInterest?symbol=%s" % (_fapi_base(), symbol), timeout=12)
-            entry["open_interest"] = float(row["openInterest"])
-        except (data.DataError, KeyError, TypeError, ValueError) as exc:
-            out["errors"].append("فائدة مفتوحة %s: %s" % (symbol, str(exc)[:80]))
-        try:
-            rows = data._http_json("%s/futures/data/topLongShortAccountRatio?symbol=%s&period=1d&limit=1"
-                                   % (_fapi_base(), symbol), timeout=12)
-            if isinstance(rows, list) and rows:
-                entry["long_short_ratio"] = float(rows[-1]["longShortRatio"])
-        except (data.DataError, KeyError, TypeError, ValueError) as exc:
-            out["errors"].append("نسبة شراء/بيع %s: %s" % (symbol, str(exc)[:80]))
+        for key, metric_ar, binance_fn, okx_fn in (
+            ("funding_rate", "تمويل", _funding_binance, _funding_okx),
+            ("open_interest", "فائدة مفتوحة", _open_interest_binance, _open_interest_okx),
+            ("long_short_ratio", "نسبة شراء/بيع", _long_short_binance, _long_short_okx),
+        ):
+            value, provider, errors = _binance_then_okx(
+                metric_ar, symbol,
+                lambda fn=binance_fn, sym=symbol: fn(sym),
+                lambda fn=okx_fn, sym=symbol: fn(sym))
+            out["errors"].extend(errors)
+            if value is not None:
+                entry[key] = value
+                entry.setdefault("sources", {})[key] = provider
         if entry:
             out["symbols"][symbol] = entry
+    for entry in out["symbols"].values():
+        for provider in (entry.get("sources") or {}).values():
+            out["providers"][provider] = out["providers"].get(provider, 0) + 1
     try:
         row = data._http_json("%s/fng/?limit=1" % _fng_base(), timeout=12)
         items = row.get("data") or []
@@ -98,7 +174,9 @@ def get(force=False, fetch=None):
     if cache and not force:
         try:
             age = time.time() - datetime.fromisoformat(cache["fetched_at"].replace("Z", "+00:00")).timestamp()
-            if age < CACHE_MINUTES * 60:
+            # كاش بلا رموز (عطل مصدر) ما يصلحش يمنع محاولة جديدة: ده اللي خلّى
+            # التمركز يفضل أعمى ثلاث أيام والدورة تفضل "ناجحة".
+            if age < CACHE_MINUTES * 60 and (cache.get("symbols") or {}):
                 cache["from_cache"] = True
                 return cache
         except (KeyError, ValueError):
@@ -140,6 +218,11 @@ def summary_lines(doc):
     fng = doc.get("fear_greed")
     if fng:
         lines.append("مؤشر الخوف والطمع: %d (%s)" % (fng["value"], FNG_AR.get(fng.get("label_en"), fng.get("label_en") or "—")))
+    if not (doc.get("symbols") or {}):
+        lines.append("بيانات التمركز لكل رمز غير متاحة اليوم (تمويل/فائدة مفتوحة/شراء-بيع).")
+    providers = doc.get("providers") or {}
+    if providers and "binance" not in providers:
+        lines.append("مصدر بيانات التمركز: OKX (باينانس ترجع 451 من هذه المنطقة).")
     if doc.get("stale_note"):
         lines.append(doc["stale_note"])
     return lines
