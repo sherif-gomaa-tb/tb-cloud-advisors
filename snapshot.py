@@ -48,12 +48,25 @@ def commit(message, paths=PATHS, retries=3):
     if _git("diff", "--cached", "--quiet").returncode == 0:
         return None
     _git("commit", "-q", "-m", message)
+    # 7 Dec 16:27: -X theirs, so a concurrent commit from the monitor (a mark
+    # reset, say) resolves in favour of the run's own state instead of aborting
+    # the rebase and leaving the commit unpushed. On total failure return
+    # "push-failed" and print the reason: None must keep meaning "nothing to
+    # commit", or a lost state looks exactly like an unchanged one.
+    last = None
     for _ in range(retries):
-        if _git("pull", "--rebase", "-q").returncode == 0 and _git("push", "-q").returncode == 0:
-            return _git("rev-parse", "HEAD").stdout.strip()
+        pull = _git("pull", "--rebase", "-X", "theirs", "-q")
+        if pull.returncode == 0:
+            push = _git("push", "-q")
+            if push.returncode == 0:
+                return _git("rev-parse", "HEAD").stdout.strip()
+            last = push.stderr.strip()
+        else:
+            last = pull.stderr.strip()
         _git("rebase", "--abort")
         time.sleep(5)
-    return None
+    print("checkpoint push failed after %d attempts: %s" % (retries, (last or "")[:300]))
+    return "push-failed"
 
 
 def checkpoint(state_dir="state", tag="checkpoint"):

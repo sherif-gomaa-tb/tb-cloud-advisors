@@ -69,4 +69,14 @@ jobs:
           git config user.name "cloud-advisors"
           git config user.email "cloud-advisors@users.noreply.github.com"
           git add -A state reports status
-          git diff --cached --quiet || (git commit -m "cycle state $(date -u +%FT%TZ)" && git pull --rebase -X theirs && git push)
+          # 7 Dec 16:27: commit if there is anything staged, then ALWAYS try to
+          # push, so a commit left behind by snapshot.py (push retries exhausted)
+          # still reaches the repo. A failed push fails the step.
+          git diff --cached --quiet || git commit -q -m "cycle state $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::cycle state push failed after 3 attempts"
+          exit 1

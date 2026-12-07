@@ -51,10 +51,13 @@ jobs:
           git add -A state
           git diff --cached --quiet && exit 0
           git commit -m "watch $(date -u +%FT%TZ)"
+          # 7 Dec 16:27: -X theirs so a concurrent commit from the monitor (e.g. a
+          # mark reset) cannot block the save; a failed push now fails the step
+          # instead of quietly keeping a local commit that never reaches the repo.
           for i in 1 2 3; do
-            if git pull --rebase -q && git push -q; then exit 0; fi
+            if git pull --rebase -X theirs -q && git push -q; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep 5
           done
-          echo "watch state not saved this time (conflict); next tick retries"
-          exit 0
+          echo "::error::watch state push failed after 3 attempts"
+          exit 1
