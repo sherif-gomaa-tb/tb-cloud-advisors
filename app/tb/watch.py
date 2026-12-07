@@ -196,7 +196,9 @@ def _write_marks(state, prices, now):
             snap["symbols"][symbol] = {"price": price}
             marked[symbol] = round(price, 6)
             # v0.8.9: تاريخ السعر يُحفظ معه، فإغلاق يوم سابق لا يبدو سعراً حالياً.
-            dates[symbol] = day
+            # 7 Dec 2026: سعر لحظي بلا تاريخ لا يمحو تاريخاً معروفاً.
+            if day:
+                dates[symbol] = day
             if day and day < today_iso:
                 print("mark_daily_close %s %s من %s" % (market, symbol, day))
         if not ok:

@@ -127,6 +127,19 @@ GATE_MAX_FAILED_PCT = 20.0
 MODEL_ADVISOR_IDS = frozenset(model_advisors.REMITS)
 
 
+def _slot_source():
+    """مصدر الخانة: جدولة GitHub أم إطلاق المراقب أم تشغيل محلي.
+
+    7 ديسمبر 2026 (Main): يُسجَّل مع الخانة، فجدولة GitHub المتأخرة لا تلتبس
+    بإطلاق المراقب عند مراجعة السجل."""
+    event = os.environ.get("EVENT") or ""
+    if event == "schedule":
+        return "github_cron"
+    if event == "workflow_dispatch":
+        return "monitor"
+    return "local"
+
+
 def _active_votes(decision):
     """عدد الآراء الفاعلة في القرار: الكل، ومن الخبراء العشرة فقط.
 
@@ -523,11 +536,15 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     by_currency = currency_totals(state, snapshot)
 
     # 7) تسجيل اليوم
+    # 7 Dec 2026 (Main): مصدر الخانة يُسجَّل معها، فلا يلتبس إطلاق المراقب
+    # بجدولة GitHub المتأخرة عند مراجعة السجل.
+    slot_source = _slot_source()
     day_record = {
         "date": today,
         "mode": mode,
         "cycle": cycle,
         "slot": slot,
+        "slot_source": slot_source,
         "source": snapshot.get("source", "unknown"),
         "equity_by_currency": {code: round(value, 2) for code, value in by_currency.items()},
         "closed": closed_today,

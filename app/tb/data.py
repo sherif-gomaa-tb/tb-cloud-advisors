@@ -192,7 +192,7 @@ def tradingview_quote(symbol, timeout=20):
     payload = _http_post_json(
         TV_EGX_SCAN,
         {"symbols": {"tickers": ["EGX:" + code], "query": {"types": []}},
-         "columns": ["close", "change", "current_session", "update_mode"]},
+         "columns": ["close", "change", "current_session", "update_mode", "update_time"]},
         timeout=timeout,
     )
     try:
@@ -209,7 +209,16 @@ def tradingview_quote(symbol, timeout=20):
         change = float(change) if change is not None else None
     except (TypeError, ValueError):
         change = None
-    return {"price": price, "change_pct": change, "session": session, "update_mode": mode}
+    # 7 Dec 2026: تاريخ الجلسة التي يخصها السعر، من update_time في الماسح نفسه.
+    # بدونه كانت العلامة تُحفظ بلا تاريخ، فيختفي تاريخ إغلاق صحيح كان معروفاً.
+    day = None
+    try:
+        stamp = row[4] if len(row) > 4 else None
+        if stamp:
+            day = datetime.datetime.fromtimestamp(float(stamp), datetime.timezone.utc).date().isoformat()
+    except (TypeError, ValueError, OSError, OverflowError):
+        day = None
+    return {"price": price, "change_pct": change, "session": session, "update_mode": mode, "date": day}
 
 
 def tradingview_last(symbol, timeout=20):
@@ -298,6 +307,7 @@ def fetch_snapshot(days=60):
             # إغلاق يومي في Yahoo. قبل هذا كانت الدورة تعيد تسعير الكتاب المصري
             # على إغلاق الجلسة السابقة، والفحص التالي يعيده لسعر الجلسة، فيتحرك
             # الرصيد 351 جنيهاً ذهاباً وإياباً بلا حركة سوق.
+            tv_date = None
             if symbol.upper().endswith(".CA"):
                 try:
                     quote = tradingview_quote(symbol)
@@ -306,13 +316,14 @@ def fetch_snapshot(days=60):
                 if quote and quote.get("price"):
                     price = quote["price"]
                     price_src = "tradingview"
+                    tv_date = quote.get("date")
             snapshot["symbols"][symbol] = {
                 "history": history,
                 "price": price,
                 "prev_close": history[-2]["close"] if len(history) > 1 else history[-1]["close"],
                 "source": "public",
                 "price_src": price_src,
-                "price_date": history[-1]["date"] if price_src != "tradingview" else None,
+                "price_date": tv_date if price_src == "tradingview" else history[-1]["date"],
             }
     if not snapshot["symbols"]:
         raise DataError("تعذر جلب أي بيانات سوق من المصادر العامة")

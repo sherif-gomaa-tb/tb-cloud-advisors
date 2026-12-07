@@ -192,6 +192,8 @@ def manage_positions(state, snapshot, today):
 # ويُسجَّل الرفض. السبب: 7 ديسمبر ظهر الكتاب المصري 100,192.87 ثم 99,841.24 ثم
 # عاد، لأن الدورة سعّرته من إغلاق يومي قديم والفحص من سعر الجلسة.
 MARK_MOVE_LIMIT = {"egx": 0.10, "global": 0.10}
+# معاملات المقياس التي تدل على خطأ وحدة أو إعادة تقسيم، لا على سعر جديد.
+SCALE_FACTORS = (10.0, 100.0, 1000.0)
 MARK_REJECT_LOG_MAX = 100
 
 
@@ -223,9 +225,18 @@ def mark_problem(state, market, symbol, price):
         return "سعر غير صالح"
     limit = MARK_MOVE_LIMIT.get(market)
     prev = previous_mark(state, symbol)
-    if not limit or not prev:
+    if not prev:
         return None
-    move = price / prev - 1.0
+    ratio = price / prev
+    # 7 Dec 2026 (Main, من ملاحظة المحاسب التنفيذي): سعر ينحرف بمعامل مقياس
+    # (×10 أو ÷10 وما شابه، كأنه وحدة عملة أو إعادة تقسيم) يُرفض كخطأ مقياس،
+    # لا كسعر جديد. يُحفظ آخر سعر سليم مع تاريخه، ويُسجَّل بكود scale.
+    for factor in SCALE_FACTORS:
+        if 0.9 * factor <= ratio <= 1.1 * factor or 0.9 / factor <= ratio <= 1.1 / factor:
+            return "قفزة مقياس ×%.2f عن العلامة السابقة %.4f" % (ratio, prev)
+    if not limit:
+        return None
+    move = ratio - 1.0
     if abs(move) > limit:
         return "قفزة %.1f%% عن العلامة السابقة %.4f" % (move * 100.0, prev)
     return None
@@ -237,8 +248,18 @@ def log_mark_reject(state, market, symbol, price, reason, source=None, action="k
         shown = round(float(price), 6)
     except (TypeError, ValueError):
         shown = None
+    text = str(reason or "")
+    if text.startswith("قفزة مقياس"):
+        code = "scale"
+    elif text.startswith("قفزة"):
+        code = "jump"
+    elif text.startswith("سعر غير صالح"):
+        code = "invalid"
+    else:
+        code = "other"
     entry = {
         "ts": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        "code": code,
         "market": market,
         "symbol": symbol,
         "price": shown,
@@ -328,7 +349,10 @@ def _stamp_marks(state, snapshot):
         if price > 0:
             marked[symbol] = round(price, 6)
             # v0.8.9: تاريخ السعر يُحفظ معه، فإغلاق يوم سابق لا يبدو سعراً حالياً.
-            dates[symbol] = (entry or {}).get("price_date")
+            # 7 Dec 2026: مصدر بلا تاريخ جلسة لا يمحو تاريخاً معروفاً - يُترك القديم.
+            new_date = (entry or {}).get("price_date")
+            if new_date:
+                dates[symbol] = new_date
     if not marked:
         return
     state["marks"] = {"as_of": datetime.now(timezone.utc).isoformat(timespec="seconds"),
