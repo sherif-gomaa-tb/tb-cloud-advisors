@@ -37,6 +37,9 @@ jobs:
           PYTHONUTF8: '1'
         run: |
           cd app
+          # 7 Dec 19:52: بدون pipefail كان سقوط الفحص يظهر أخضر في السجل،
+          # فبقيت العلامات واقفة 25 دقيقة والجولة "ناجحة". الفشل لازم يبان.
+          set -o pipefail
           python3 -X utf8 run.py watch-tick --force | tail -5
       - name: Daily snapshot + mid-run checkpoint
         if: steps.gate.outputs.skip == '0'
