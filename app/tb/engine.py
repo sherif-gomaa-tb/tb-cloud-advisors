@@ -93,6 +93,7 @@ def _model_quality(statuses, model_opinions, advisor_ids):
             if getattr(opinion, "stance", 0.0):
                 per_symbol[opinion.symbol] = per_symbol.get(opinion.symbol, 0) + 1
     counts = sorted(per_symbol.values())
+    by_symbol = dict(sorted(per_symbol.items(), key=lambda kv: kv[1]))
     slots = len(rows)
     failed_pct = round(100.0 * len(failed) / slots, 1) if slots else 0.0
     return {
@@ -107,8 +108,86 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         "symbols_voted": len(counts),
         "min_opinions": counts[0] if counts else 0,
         "median_opinions": counts[len(counts) // 2] if counts else 0,
+        "opinions_by_symbol": by_symbol,
         "reduced_panel": bool(silent) or failed_pct >= 20.0,
     }
+
+
+GATE_MIN_OPINIONS = 3
+GATE_MAX_FAILED_PCT = 20.0
+
+
+def _active_votes(decision):
+    """عدد الآراء الفاعلة التي استخدمها القرار فعلاً.
+
+    القرار يحمل قائمة الآراء (الفعّالة وغير الفعّالة)؛ الفعّالة وحدها تُحتسب،
+    كما يفعل panel.decide عند بوابة الحد الأدنى."""
+    raw = getattr(decision, "votes", None)
+    if raw is None:
+        return 0
+    if isinstance(raw, (int, float)):
+        return int(raw)
+    try:
+        return len([vote for vote in raw if getattr(vote, "active", True)])
+    except TypeError:
+        return 0
+
+
+def _entry_gate(quality, decisions, cycle):
+    """بوابة جودة اللجنة قبل فتح أي صفقة جديدة (موافقة المالك، 7 ديسمبر 2026، 18:38).
+
+    ثلاثة شروط على الدخول فقط، ولا شيء منها على الخروج أو وقف الخسارة:
+    1) أي خبير من العشرة بلا رأي صالح في الدورة (advisor_silent).
+    2) نسبة خانات الآراء الفاشلة فوق 20% (failed_slots_gt_20).
+    3) رمز بأقل من ثلاث آراء فاعلة (opinions_lt_3).
+
+    الشرطان الأول والثاني يُقرآن من data_quality المحسوب من الدورة نفسها، لا من
+    تقدير النموذج. الثالث يُقرأ من عدد الآراء الذي استخدمه القرار فعلاً."""
+    q = quality or {}
+    codes = []
+    silent = list(q.get("advisors_silent") or [])
+    failed_pct = float(q.get("failed_pct") or 0.0)
+    if quality is not None:
+        if silent:
+            codes.append("advisor_silent")
+        if failed_pct > GATE_MAX_FAILED_PCT:
+            codes.append("failed_slots_gt_20")
+    blocked = []
+    for decision in decisions or []:
+        if getattr(decision, "action", None) not in ("BUY", "SELL"):
+            continue
+        votes = _active_votes(decision)
+        if codes:
+            blocked.append({"symbol": decision.symbol, "code": codes[0], "codes": list(codes), "votes": votes})
+        elif votes < GATE_MIN_OPINIONS:
+            blocked.append({"symbol": decision.symbol, "code": "opinions_lt_3",
+                            "codes": ["opinions_lt_3"], "votes": votes})
+    return {
+        "applied": True,
+        "quality_available": quality is not None,
+        "codes": codes,
+        "silent_advisors": silent,
+        "failed_pct": failed_pct,
+        "min_opinions": GATE_MIN_OPINIONS,
+        "max_failed_pct": GATE_MAX_FAILED_PCT,
+        "blocked": blocked,
+        "blocked_count": len(blocked),
+        "note": ("" if quality is not None else
+                 "لا طبقة نموذج في هذه الدورة: الشرطان الأول والثاني غير قابلين للقياس، والثالث مطبّق"),
+    }
+
+
+def _gate_reason(item, gate):
+    """نص سبب المنع، بكود الشرط صريحاً في أول السطر."""
+    code = item.get("code")
+    if code == "advisor_silent":
+        detail = "خبير بلا رأي صالح: " + ", ".join(gate.get("silent_advisors") or [])
+    elif code == "failed_slots_gt_20":
+        detail = "%.1f%% من خانات الآراء فشلت والحد %.0f%%" % (
+            float(gate.get("failed_pct") or 0.0), GATE_MAX_FAILED_PCT)
+    else:
+        detail = "عدد الآراء الفاعلة %d أقل من %d" % (item.get("votes") or 0, GATE_MIN_OPINIONS)
+    return "ممنوع فتح صفقة جديدة — بوابة جودة اللجنة [%s]: %s." % (code, detail)
 
 
 def _model_status(client):
@@ -387,6 +466,19 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     guard.latch(state, today)
     guard_blocked = apply_guard(state, decisions, today)
 
+    # 4.7) بوابة جودة اللجنة (موافقة المالك، 7 ديسمبر 2026، 18:38): لا فتح صفقة جديدة
+    # في دورة فيها خبير غايب، أو نسبة خانات فاشلة فوق 20%، أو رمز بأقل من ثلاث آراء
+    # فاعلة. الخروج والوقف تمّا في الخطوة 1 ولا يمرّان من هنا.
+    entry_gate = _entry_gate(model_status.get("quality"), decisions, cycle)
+    gate_items = {item["symbol"]: item for item in entry_gate["blocked"]}
+    for decision in decisions:
+        item = gate_items.get(decision.symbol)
+        if item is None:
+            continue
+        decision.reason = _gate_reason(item, entry_gate)
+        decision.action = "HOLD"
+        decision.notional = 0.0
+
     # 5) التنفيذ الورقي (مركز واحد لكل رمز)
     held = {position["symbol"] for position in state["positions"]}
     executed = []
@@ -436,6 +528,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
         "data_quality": model_status.get("quality"),
+        "entry_gate": entry_gate,
     }
     state.setdefault(days_key, []).append(day_record)
     if cycle == "full":
@@ -458,6 +551,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "equity_by_currency": by_currency,
         "equity_total": by_currency.get("EGP", 0.0) + by_currency.get("USD", 0.0),
         "model_status": model_status,
+        "entry_gate": entry_gate,
         "windows": windows,
         "deferred": deferred,
     }

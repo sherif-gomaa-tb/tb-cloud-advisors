@@ -272,7 +272,7 @@ def build_markdown(result):
                             len(quality.get("advisors_silent") or []), quality.get("advisors", 0),
                             quality.get("min_opinions", 0), quality.get("median_opinions", 0)))
             if quality.get("reduced_panel"):
-                lines.append("- لجنة ناقصة في هذه الدورة (%s). الدورة لم توقف الدخول؛ إيقافه عند نقص الآراء قاعدة للمالك لم تُقرَّر بعد."
+                lines.append("- لجنة ناقصة في هذه الدورة (%s). بوابة جودة اللجنة تمنع فتح أي صفقة جديدة (قاعدة المالك، 7 ديسمبر 2026)."
                              % ("، ".join(quality.get("advisors_silent") or []) or "أقل من كامل العدد"))
         controller_status = status.get("controller") or {}
         if controller_status.get("used"):
@@ -288,6 +288,21 @@ def build_markdown(result):
     else:
         lines.append("- النموذج غير مهيأ في هذا التشغيل (%s)." % (status.get("note") or "لا مفتاح ولا اسم نموذج"))
         lines.append("- كل الآراء والقرارات في هذا التقرير من قواعد حتمية، وليست من نموذج لغوي.")
+    lines.append("")
+
+    gate = result.get("entry_gate") or {}
+    if gate.get("applied"):
+        if gate.get("blocked_count"):
+            lines.append("- بوابة جودة اللجنة منعت %d صفقة جديدة. الشروط: %s؛ خبير غايب: %s؛ خانات فاشلة %.1f%% (الحد %.0f%%)."
+                         % (gate.get("blocked_count"),
+                            "، ".join(gate.get("codes") or []) or "opinions_lt_3",
+                            "، ".join(gate.get("silent_advisors") or []) or "لا شيء",
+                            float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))
+            for item in (gate.get("blocked") or [])[:8]:
+                lines.append("- منع %s [%s]: آراء فاعلة %d." % (item.get("symbol"), item.get("code"), item.get("votes") or 0))
+        else:
+            lines.append("- بوابة جودة اللجنة: مرّت — لا خبير غايب، وخانات فاشلة %.1f%% (الحد %.0f%%)."
+                         % (float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))
     lines.append("")
 
     inactive = []
