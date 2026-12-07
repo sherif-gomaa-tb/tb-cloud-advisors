@@ -41,3 +41,11 @@ Follow-up from the same review (Main, 16:45): every mark now records the date of
 
 ## 2026-12-07: the panel's quality is recorded with the cycle
 In the 12:30Z cycle 23 of 50 model HTTP calls failed (all provider HTTP 503 from the Gemini endpoint), 179 of 804 advisor-symbol opinion slots failed, and one advisor (macro) produced no valid opinion at all. The cycle then opened five positions on two-opinion panels and nothing in the state or the report said the panel was short. That is now recorded: `engine._model_quality` writes a `data_quality` block into the day record (slots, failures split into provider and no-data, silent advisors, votes per symbol, `reduced_panel` flag), the block travels into `status/latest.json`, and the cycle report prints it. No rule, threshold, size, stop or strategy changed: a reduced panel still trades, because stopping entries on missing opinions is the owner's decision and has not been made.
+
+## 2026-12-07 18:20 — إعادة ضبط علامة ORAS.CA لمرة واحدة (بأمر المالك)
+
+- العلامة السابقة 71.050003 (بلا تاريخ، لا تتسق مع أي قراءة).
+- المصدر TradingView scanner EGX:ORAS: 750.0 EGP، تغيّر 3.8033549244311606%، out_of_session، delayed_streaming_900.
+- العلامة الجديدة 750.0 بتاريخ 2026-12-07. ORAS ليس مركزاً مفتوحاً، فلا كتاب تحرّك.
+- البوابة (سقف 10% للحركة) لم تتغير؛ بعد الضبط تصبح 750 هي العلامة السابقة، فأي قفزة جديدة تُرفض كما في أي رمز.
+- السبب: البوابة كانت سترفض السعر الصحيح في كل تمريرة، فيبقى الرمز بلا علامة صالحة لو دخل المركز يوماً.
