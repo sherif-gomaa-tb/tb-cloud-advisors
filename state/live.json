@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 100244.45
+      "equity": 100186.51
     },
     "global": {
       "cash": 5399.4,
       "equity": 5988.75
     },
     "crypto": {
-      "cash": 3455.032279386038,
-      "equity": 3798.52
+      "cash": 3443.552559679665,
+      "equity": 3796.2597528531187
     }
   },
   "positions": [
@@ -147,36 +147,6 @@
       "risk_amount": 10.773217030433937,
       "score": -0.23727272727272722,
       "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 319 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.7
-      }
-    },
-    {
-      "id": 37,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "FARTCOINUSDT",
-      "qty": 2428.1466525443975,
-      "entry": 0.057980995,
-      "stop": 0.0626194746,
-      "target": 0.048704035799999996,
-      "opened": "2026-12-06",
-      "cost": 140.9271452793639,
-      "notional": 140.78635892044346,
-      "risk_amount": 11.262908713635477,
-      "score": -0.23727272727272722,
-      "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 245 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
       "strategy": [
         "panel"
       ],
@@ -1545,6 +1515,36 @@
       },
       "score": -0.23727272727272722,
       "intraday": true
+    },
+    {
+      "id": 37,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "FARTCOINUSDT",
+      "qty": 2428.1466525443975,
+      "entry": 0.057980995,
+      "exit": 0.0626507843373,
+      "pnl": -11.479719706372945,
+      "r": -1.0192499999999987,
+      "opened": "2026-12-06",
+      "closed": "2026-12-07",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.7
+      },
+      "score": -0.23727272727272722,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1640,6 +1640,10 @@
       "BNBUSDT": {
         "count": 1,
         "last": "2026-12-07"
+      },
+      "FARTCOINUSDT": {
+        "count": 1,
+        "last": "2026-12-07"
       }
     }
   },
@@ -1685,7 +1689,7 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 30,
+      "votes": 31,
       "correct": 0
     },
     "trend": {
@@ -1693,7 +1697,7 @@
       "correct": 6
     },
     "volatility": {
-      "votes": 6,
+      "votes": 7,
       "correct": 5
     },
     "strat_rotation": {
@@ -3117,9 +3121,18 @@
       "candidate_score": -0.0969,
       "current_score": -0.0515,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-07",
+      "closed": 33,
+      "adopted": false,
+      "heldout": 10,
+      "candidate_score": -0.085,
+      "current_score": -0.0515,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 32,
+  "_last_closed_count": 33,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3365,6 +3378,16 @@
       "symbol": "BNBUSDT",
       "side": "short",
       "r": -1.0286152622302442,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "volatility"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "FARTCOINUSDT",
+      "side": "short",
+      "r": -1.0192499999999987,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "volatility"
@@ -5878,7 +5901,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 48414.95
+    "last_price": 48546.3
   },
   "intraday_closed": [
     {
@@ -6150,6 +6173,15 @@
       "reason": "وقف الخسارة",
       "pnl": -11.08,
       "r": -1.03
+    },
+    {
+      "id": 37,
+      "date": "2026-12-07",
+      "ts": "2026-12-07T09:08:01.665348+00:00",
+      "symbol": "FARTCOINUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -11.48,
+      "r": -1.02
     }
   ],
   "window_review": {
@@ -18950,29 +18982,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-07T08:47:27+00:00",
+    "as_of": "2026-12-07T09:08:01+00:00",
     "prices": {
-      "HRHO.CA": 27.47,
-      "OCDI.CA": 25.31,
+      "HRHO.CA": 27.31,
+      "OCDI.CA": 25.4,
       "^NDX": 26895.386719,
-      "NEARUSDT": 2.8805,
-      "DOTUSDT": 0.5253,
-      "ALGOUSDT": 0.11753,
+      "NEARUSDT": 2.8679,
+      "DOTUSDT": 0.5252,
+      "ALGOUSDT": 0.1181,
       "BNBUSDT": 463.54,
-      "CRVUSDT": 0.1292,
+      "CRVUSDT": 0.1309,
       "FARTCOINUSDT": 0.0625,
-      "FILUSDT": 0.4225,
-      "LIGHTERUSDT": 2.068,
-      "MANTLEUSDT": 0.2817,
-      "MORPHOUSDT": 1.2031,
-      "TRUMPUSDT": 0.7505,
-      "WLFIUSDT": 0.00732,
-      "ZROUSDT": 0.7102,
-      "AAVEUSDT": 86.1,
-      "ADAUSDT": 0.13185,
-      "AVAXUSDT": 5.819,
-      "BCHUSDT": 185.1,
-      "BTCUSDT": 48414.95
+      "FILUSDT": 0.4239,
+      "LIGHTERUSDT": 2.061,
+      "MANTLEUSDT": 0.2804,
+      "MORPHOUSDT": 1.2021,
+      "TRUMPUSDT": 0.7458,
+      "WLFIUSDT": 0.00735,
+      "ZROUSDT": 0.7115,
+      "AAVEUSDT": 86.42,
+      "ADAUSDT": 0.13169,
+      "AVAXUSDT": 5.828,
+      "BCHUSDT": 184.5,
+      "BTCUSDT": 48546.3
     }
   }
 }
