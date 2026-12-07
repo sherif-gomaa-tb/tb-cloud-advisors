@@ -81,6 +81,11 @@ def _http_transport(url, headers, payload, timeout):
         raise ModelError("المزود رفض الطلب (HTTP %s)" % exc.code) from exc
     except urllib.error.URLError as exc:
         raise ModelError("تعذر الوصول إلى المزود: %s" % exc) from exc
+    except TimeoutError as exc:
+        # v0.8.7: مهلة الشبكة تُعامل كخطأ مزود عادي بدل إسقاط الدورة كلها.
+        raise ModelError("انتهت مهلة الرد من المزود (%s ثانية)" % timeout) from exc
+    except OSError as exc:
+        raise ModelError("انقطاع في الاتصال بالمزود: %s" % exc) from exc
     except ValueError as exc:
         raise ModelError("استجابة غير صالحة من المزود") from exc
 
@@ -175,6 +180,9 @@ class ModelClient:
                     continue
                 self.rate_limited = True
                 raise
+            except TimeoutError as exc:
+                # v0.8.7: أي مهلة من النقل تُحوَّل إلى ModelError حتى يكمل المحرك بالقواعد فقط.
+                raise ModelError("انتهت مهلة الرد من المزود (%s ثانية)" % self.config.timeout) from exc
         try:
             content = response["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:

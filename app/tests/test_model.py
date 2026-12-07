@@ -3,12 +3,36 @@
 import json
 import sys
 import unittest
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from tb import broker, config, controller, engine, model, model_advisors, report  # noqa: E402
+
+
+class TransportFailureTests(unittest.TestCase):
+    """v0.8.7: مهلة الشبكة تُصبح ModelError، فلا تسقط الدورة كلها."""
+
+    def _with_urlopen(self, exc):
+        original = urllib.request.urlopen
+        urllib.request.urlopen = lambda *a, **k: (_ for _ in ()).throw(exc)
+        try:
+            model._http_transport("https://example.invalid/v1", {}, {}, 45)
+        finally:
+            urllib.request.urlopen = original
+
+    def test_transport_timeout_raises_model_error(self):
+        with self.assertRaises(model.ModelError):
+            self._with_urlopen(TimeoutError("The read operation timed out"))
+
+    def test_client_turns_transport_timeout_into_model_error(self):
+        client, transport = make_client([TimeoutError("The read operation timed out")])
+        with self.assertRaises(model.ModelError):
+            client.complete_json("system", "user")
+        self.assertEqual(len(transport.calls), 1)
+        self.assertTrue(client.failures)
 
 
 class FakeTransport:
