@@ -104,6 +104,54 @@ def change_since(points, symbol, now, hours):
     return round(last / base - 1.0, 4)
 
 
+def _mark_price(symbol, prices):
+    """سعر العلامة لرمز: من أسعار الفحص إن وُجد، وإلا آخر إغلاق من المصدر العام.
+    None يعني: لا سعر موثوق الآن، ولا نخمّن."""
+    if symbol in prices:
+        return prices[symbol]
+    try:
+        history = data.fetch_history(symbol, 5)
+        price = float(history[-1]["close"])
+        return price if price > 0 else None
+    except (data.DataError, KeyError, IndexError, TypeError, ValueError):
+        return None
+
+
+def _write_marks(state, prices, now):
+    """يعيد حساب رصيد كل كتاب من أسعار السوق الحالية ويحفظه في الحالة.
+
+    v0.8.6: قبل هذا كانت الأسعار لا تُحفظ بين الدورات، فيبقى رصيد الكتاب في
+    state/live.json ثابتاً ساعات بينما السوق يتحرك، وأي رقم يُعرض بين دورتين
+    يكون قديماً. هنا نحفظ العلامة فقط: لا قاعدة دخول ولا خروج ولا وقف ولا حجم.
+    لا يُحدَّث كتاب إذا غاب سعر أي مركز مفتوح فيه، حتى لا يُخمَّن رصيد."""
+    updated = False
+    marks = state.get("marks") if isinstance(state.get("marks"), dict) else {}
+    marked = dict(marks.get("prices") or {})
+    for market in config.MARKETS:
+        positions = [p for p in state.get("positions", []) if p.get("market") == market]
+        if not positions:
+            continue
+        snap = {"symbols": {}}
+        ok = True
+        for position in positions:
+            price = _mark_price(position["symbol"], prices)
+            if not price or price <= 0:
+                ok = False
+                break
+            snap["symbols"][position["symbol"]] = {"price": price}
+            marked[position["symbol"]] = round(price, 6)
+        if not ok:
+            continue
+        equity = round(broker.market_equity(state, market, snap), 2)
+        book = state["markets"].setdefault(market, {})
+        if book.get("equity") != equity:
+            book["equity"] = equity
+            updated = True
+    if marked:
+        state["marks"] = {"as_of": now.isoformat(timespec="seconds"), "prices": marked}
+    return updated
+
+
 def manage_open_crypto(prices, today=None, now=None, wait=40.0):
     """يطبّق وقف الخسارة والهدف الحاليين فقط على مراكز العملات الرقمية المفتوحة في الدفتر الورقي الحي.
 
@@ -146,9 +194,11 @@ def manage_open_crypto(prices, today=None, now=None, wait=40.0):
                 record = broker.close_position(state, position, trigger, today, reason)
                 record["intraday"] = True
                 closed.append(record)
+        # العلامات تُكتب في كل فحص، لا في الدورات فقط (v0.8.6)
+        marks_changed = _write_marks(state, prices, now)
         dirty = state.pop("_intraday_dirty", False)
         if not closed and not grid_events:
-            if dirty:
+            if dirty or marks_changed:
                 state_mod.save(state, "live")
             return []
         if grid_events and not closed:
