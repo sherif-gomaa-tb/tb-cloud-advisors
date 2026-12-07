@@ -1,12 +1,12 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "midday",
- "slot": null,
+ "cycle": "intraday",
+ "slot": "14:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-07T15:32:08.342936Z",
- "event": "workflow_dispatch",
+ "run_at_utc": "2026-12-07T15:47:13.166722Z",
+ "event": "schedule",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-07",
@@ -15,14 +15,30 @@
   "executed": 0,
   "closed": 0,
   "equity": {
-   "EGP": 99841.24,
-   "USD": 9803.48
+   "EGP": 100192.86546494724,
+   "USD": 9806.117410838364
   },
   "model_configured": true,
-  "model_calls": 58,
-  "model_errors": 0,
+  "model_calls": 59,
+  "model_errors": 45,
   "model_rate_limited": false,
-  "model_quality": null,
+  "model_quality": {
+   "slots": 804,
+   "ok": 348,
+   "failed": 456,
+   "failed_pct": 56.7,
+   "failed_provider": 456,
+   "failed_no_data": 0,
+   "advisors": 10,
+   "advisors_silent": [
+    "crypto_majors",
+    "macro"
+   ],
+   "symbols_voted": 42,
+   "min_opinions": 1,
+   "median_opinions": 1,
+   "reduced_panel": true
+  },
   "closed_total": 33,
   "win_rate": 0.242,
   "active_lessons": 0,
