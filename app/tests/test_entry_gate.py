@@ -13,15 +13,20 @@ from tb import engine  # noqa: E402
 
 
 class Vote:
-    def __init__(self, active=True):
+    def __init__(self, advisor="crypto_majors", active=True):
+        self.advisor = advisor
         self.active = active
 
 
 class Decision:
-    def __init__(self, symbol, action, votes=3, reason="", inactive=0):
+    """votes = آراء الخبراء العشرة، rule = آراء القواعد (لا تُحتسب في الشرط الثالث)."""
+
+    def __init__(self, symbol, action, votes=3, reason="", inactive=0, rule=0):
         self.symbol = symbol
         self.action = action
-        self.votes = [Vote(True) for _ in range(votes)] + [Vote(False) for _ in range(inactive)]
+        self.votes = ([Vote("crypto_majors", True) for _ in range(votes)]
+                      + [Vote("rules_trend", True) for _ in range(rule)]
+                      + [Vote("altcoins", False) for _ in range(inactive)])
         self.notional = 100.0
         self.reason = reason
         self.net_score = 0.6
@@ -62,6 +67,16 @@ class TestEntryGate(unittest.TestCase):
         gate = engine._entry_gate(quality(), [Decision("BTCUSDT", "BUY", votes=2, inactive=5)], "intraday")
         self.assertEqual(gate["blocked"][0]["code"], "opinions_lt_3")
         self.assertEqual(gate["blocked"][0]["votes"], 2)
+
+    def test_rule_opinions_do_not_count_towards_the_three(self):
+        gate = engine._entry_gate(quality(), [Decision("BTCUSDT", "BUY", votes=1, rule=2)], "intraday")
+        self.assertEqual(gate["blocked"][0]["code"], "opinions_lt_3")
+        self.assertEqual(gate["blocked"][0]["votes"], 1)
+        self.assertEqual(gate["blocked"][0]["votes_all"], 3)
+
+    def test_three_model_opinions_pass_even_with_rule_opinions_around(self):
+        gate = engine._entry_gate(quality(), [Decision("BTCUSDT", "BUY", votes=3, rule=4)], "intraday")
+        self.assertEqual(gate["blocked_count"], 0)
 
     def test_holds_are_never_touched(self):
         gate = engine._entry_gate(quality(silent=["macro"]),

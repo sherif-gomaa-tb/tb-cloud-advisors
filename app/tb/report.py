@@ -299,7 +299,9 @@ def build_markdown(result):
                             "، ".join(gate.get("silent_advisors") or []) or "لا شيء",
                             float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))
             for item in (gate.get("blocked") or [])[:8]:
-                lines.append("- منع %s [%s]: آراء فاعلة %d." % (item.get("symbol"), item.get("code"), item.get("votes") or 0))
+                lines.append("- منع %s [%s]: آراء الخبراء %d من إجمالي %d."
+                             % (item.get("symbol"), item.get("code"), item.get("votes") or 0,
+                                item.get("votes_all") or 0))
         else:
             lines.append("- بوابة جودة اللجنة: مرّت — لا خبير غايب، وخانات فاشلة %.1f%% (الحد %.0f%%)."
                          % (float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))

@@ -109,6 +109,7 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         "min_opinions": counts[0] if counts else 0,
         "median_opinions": counts[len(counts) // 2] if counts else 0,
         "opinions_by_symbol": by_symbol,
+        "opinions_by_symbol_model": by_symbol,
         "reduced_panel": bool(silent) or failed_pct >= 20.0,
     }
 
@@ -117,20 +118,25 @@ GATE_MIN_OPINIONS = 3
 GATE_MAX_FAILED_PCT = 20.0
 
 
-def _active_votes(decision):
-    """عدد الآراء الفاعلة التي استخدمها القرار فعلاً.
+MODEL_ADVISOR_IDS = frozenset(model_advisors.REMITS)
 
-    القرار يحمل قائمة الآراء (الفعّالة وغير الفعّالة)؛ الفعّالة وحدها تُحتسب،
-    كما يفعل panel.decide عند بوابة الحد الأدنى."""
+
+def _active_votes(decision):
+    """عدد الآراء الفاعلة في القرار: الكل، ومن الخبراء العشرة فقط.
+
+    قرار المالك (7 ديسمبر 2026، 18:45): الشرط الثالث يعدّ آراء الخبراء العشرة
+    وحدها. أي رأي جاي من قاعدة أو كود لا يُحتسب في هذا الشرط."""
     raw = getattr(decision, "votes", None)
-    if raw is None:
-        return 0
+    if not raw:
+        return {"all": 0, "model": 0}
     if isinstance(raw, (int, float)):
-        return int(raw)
+        return {"all": int(raw), "model": 0}
     try:
-        return len([vote for vote in raw if getattr(vote, "active", True)])
+        active = [vote for vote in raw if getattr(vote, "active", True)]
     except TypeError:
-        return 0
+        return {"all": 0, "model": 0}
+    model = [vote for vote in active if getattr(vote, "advisor", "") in MODEL_ADVISOR_IDS]
+    return {"all": len(active), "model": len(model)}
 
 
 def _entry_gate(quality, decisions, cycle):
@@ -156,12 +162,14 @@ def _entry_gate(quality, decisions, cycle):
     for decision in decisions or []:
         if getattr(decision, "action", None) not in ("BUY", "SELL"):
             continue
-        votes = _active_votes(decision)
+        counts = _active_votes(decision)
+        votes = counts["model"]
         if codes:
-            blocked.append({"symbol": decision.symbol, "code": codes[0], "codes": list(codes), "votes": votes})
+            blocked.append({"symbol": decision.symbol, "code": codes[0], "codes": list(codes),
+                            "votes": votes, "votes_all": counts["all"]})
         elif votes < GATE_MIN_OPINIONS:
             blocked.append({"symbol": decision.symbol, "code": "opinions_lt_3",
-                            "codes": ["opinions_lt_3"], "votes": votes})
+                            "codes": ["opinions_lt_3"], "votes": votes, "votes_all": counts["all"]})
     return {
         "applied": True,
         "quality_available": quality is not None,
@@ -169,6 +177,7 @@ def _entry_gate(quality, decisions, cycle):
         "silent_advisors": silent,
         "failed_pct": failed_pct,
         "min_opinions": GATE_MIN_OPINIONS,
+        "counts": "model_advisors_only",
         "max_failed_pct": GATE_MAX_FAILED_PCT,
         "blocked": blocked,
         "blocked_count": len(blocked),
@@ -186,7 +195,8 @@ def _gate_reason(item, gate):
         detail = "%.1f%% من خانات الآراء فشلت والحد %.0f%%" % (
             float(gate.get("failed_pct") or 0.0), GATE_MAX_FAILED_PCT)
     else:
-        detail = "عدد الآراء الفاعلة %d أقل من %d" % (item.get("votes") or 0, GATE_MIN_OPINIONS)
+        detail = "آراء الخبراء %d أقل من %d (إجمالي الآراء الفاعلة %d)" % (
+            item.get("votes") or 0, GATE_MIN_OPINIONS, item.get("votes_all") or 0)
     return "ممنوع فتح صفقة جديدة — بوابة جودة اللجنة [%s]: %s." % (code, detail)
 
 
