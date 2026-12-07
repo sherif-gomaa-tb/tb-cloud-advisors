@@ -16,8 +16,8 @@
       "equity": 5988.7535802169505
     },
     "crypto": {
-      "cash": 3478.0400000699033,
-      "equity": 3846.6305241063437
+      "cash": 3466.1137748468614,
+      "equity": 3834.1103837111446
     }
   },
   "positions": [
@@ -87,36 +87,6 @@
       "risk_amount": 11.667441037149276,
       "score": -0.4679999999999999,
       "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 295 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 28,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "LTCUSDT",
-      "qty": 5.201566240717009,
-      "entry": 32.419782000000005,
-      "stop": 34.662845050090276,
-      "target": 27.933655899819463,
-      "opened": "2026-12-05",
-      "cost": 168.80227722618758,
-      "notional": 168.63364358260498,
-      "risk_amount": 11.667441037149278,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 293 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
       "strategy": [
         "panel"
       ],
@@ -1545,6 +1515,36 @@
       },
       "score": 0.6369230769230771,
       "intraday": true
+    },
+    {
+      "id": 28,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "LTCUSDT",
+      "qty": 5.201566240717009,
+      "entry": 32.419782000000005,
+      "exit": 34.68017647261532,
+      "pnl": -11.926225223041767,
+      "r": -1.0221800294570607,
+      "opened": "2026-12-05",
+      "closed": "2026-12-07",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1632,6 +1632,10 @@
       "STRKUSDT": {
         "count": 1,
         "last": "2026-12-06"
+      },
+      "LTCUSDT": {
+        "count": 1,
+        "last": "2026-12-07"
       }
     }
   },
@@ -1677,11 +1681,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 28,
+      "votes": 29,
       "correct": 0
     },
     "trend": {
-      "votes": 24,
+      "votes": 25,
       "correct": 6
     },
     "volatility": {
@@ -3091,9 +3095,18 @@
       "candidate_score": -0.1166,
       "current_score": -0.0572,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-07",
+      "closed": 31,
+      "adopted": false,
+      "heldout": 10,
+      "candidate_score": -0.1113,
+      "current_score": -0.0515,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 30,
+  "_last_closed_count": 31,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3321,6 +3334,16 @@
       "advisors_aligned_with_loss": [
         "strat_breakout",
         "strat_rotation",
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "LTCUSDT",
+      "side": "short",
+      "r": -1.0221800294570607,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
         "trend"
       ]
     }
@@ -5827,12 +5850,12 @@
     }
   ],
   "grid": {
-    "anchor": 43052.54,
-    "date": "2026-12-06",
+    "anchor": 46531.86,
+    "date": "2026-12-07",
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46251.05
+    "last_price": 46531.86
   },
   "intraday_closed": [
     {
@@ -6086,6 +6109,15 @@
       "reason": "وقف الخسارة",
       "pnl": -10.09,
       "r": -1.03
+    },
+    {
+      "id": 28,
+      "date": "2026-12-07",
+      "ts": "2026-12-07T00:15:07.734729+00:00",
+      "symbol": "LTCUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -11.93,
+      "r": -1.02
     }
   ],
   "window_review": {
