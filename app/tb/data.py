@@ -221,6 +221,80 @@ def tradingview_quote(symbol, timeout=20):
     return {"price": price, "change_pct": change, "session": session, "update_mode": mode, "date": day}
 
 
+TV_GLOBAL_SCAN = "https://scanner.tradingview.com/global/scan"
+FUNDAMENTAL_COLUMNS = ["close", "change", "volume", "average_volume_10d_calc", "market_cap_basic",
+                       "price_earnings_ttm", "earnings_per_share_basic_ttm", "total_revenue",
+                       "return_on_equity", "debt_to_equity", "sector"]
+
+
+def tradingview_fundamentals(symbols, timeout=20):
+    """أرقام الأساسيات لأسهم البورصة المصرية من ماسح TradingView (7 ديسمبر 2026).
+
+    نفس المصدر الذي أصلح سعر المصري، وفيه مكرر الربح وربحية السهم والإيرادات والعائد
+    على حقوق الملكية والمديونية والقطاع. العمود الغائب يبقى None، ولا يُخترع رقم.
+    يرجع {symbol: {...}} للرموز التي عاد لها صف فقط."""
+    wanted = [symbol for symbol in symbols if str(symbol).upper().endswith(".CA")]
+    if not wanted:
+        return {}
+    tickers = ["EGX:" + symbol.split(".")[0].upper() for symbol in wanted]
+    payload = _http_post_json(
+        TV_EGX_SCAN,
+        {"symbols": {"tickers": tickers, "query": {"types": []}}, "columns": FUNDAMENTAL_COLUMNS},
+        timeout=timeout,
+    )
+    names = ("close", "change_pct", "volume", "avg_volume_10d", "market_cap", "pe", "eps",
+             "revenue", "roe", "debt_to_equity", "sector")
+    out = {}
+    for row in payload.get("data") or []:
+        ticker = str(row.get("s") or "")
+        code = ticker.split(":")[-1].upper()
+        symbol = next((s for s in wanted if s.split(".")[0].upper() == code), None)
+        if symbol is None:
+            continue
+        values = row.get("d") or []
+        entry = {}
+        for index, name in enumerate(names):
+            value = values[index] if index < len(values) else None
+            if name == "sector":
+                entry[name] = value or None
+            elif isinstance(value, (int, float)):
+                entry[name] = float(value)
+            else:
+                entry[name] = None
+        out[symbol] = entry
+    return out
+
+
+def tradingview_macro(timeout=20):
+    """الدولار وعائد السندات من ماسح TradingView العام (للخبير الماكرو في السوق العالمي).
+
+    يرجع {"dxy": {...}, "us10y": {...}}؛ القيمة الغائبة تبقى None."""
+    payload = _http_post_json(
+        TV_GLOBAL_SCAN,
+        {"symbols": {"tickers": ["TVC:DXY", "TVC:US10Y"], "query": {"types": []}},
+         "columns": ["close", "change"]},
+        timeout=timeout,
+    )
+    out = {"dxy": None, "us10y": None}
+    for row in payload.get("data") or []:
+        ticker = str(row.get("s") or "").upper()
+        values = row.get("d") or []
+        try:
+            level = float(values[0])
+        except (IndexError, TypeError, ValueError):
+            continue
+        change = None
+        if len(values) > 1 and isinstance(values[1], (int, float)):
+            change = float(values[1])
+        # الماسح يرسل التغير بالنسبة المئوية (0.25 = 0.25%)، والتخزين ككسر.
+        fraction = None if change is None else round(change / 100.0, 6)
+        if ticker == "TVC:DXY":
+            out["dxy"] = {"level": level, "change_pct": fraction}
+        elif ticker == "TVC:US10Y":
+            out["us10y"] = {"level": level, "change_pct": fraction}
+    return out
+
+
 def tradingview_last(symbol, timeout=20):
     """آخر سعر فقط، للتوافق مع المستدعين القدامى."""
     quote = tradingview_quote(symbol, timeout=timeout)

@@ -9,7 +9,7 @@ try:  # Python 3.9+
 except Exception:  # noqa: BLE001
     ZoneInfo = None
 
-from . import advisors, broker, config, controller, guard, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
+from . import advisors, broker, config, controller, data, guard, knowledge, learning, learning_view, lessons, candidates, market_facts, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
 
 
 def _days_between(start, end):
@@ -74,6 +74,26 @@ def mark_stale(snapshot, today):
     return stale
 
 
+def _market_facts(snapshot, state, client=None):
+    """أرقام خبراء المصري والعالمي: الأساسيات من ماسح TradingView المصري، والماكرو
+    من ماسحه العام. أي فشل في الجلب يترك الرقم غائباً («غير متاح») ولا يخترع رقماً،
+    ولا يوقف الدورة.
+
+    لا جلب من الشبكة إلا حين يكون هناك نموذج فعلي سيسأل: الدورة بلا نموذج لا تحتاج
+    الأرقام، والاختبارات لا تلمس الشبكة."""
+    fundamentals, macro = {}, {}
+    if getattr(client, "available", False):
+        try:
+            fundamentals = data.tradingview_fundamentals(market_facts.EGX_SYMBOLS)
+        except Exception:
+            fundamentals = {}
+        try:
+            macro = data.tradingview_macro()
+        except Exception:
+            macro = {}
+    return market_facts.build(snapshot, state, fundamentals, macro)
+
+
 def _model_quality(statuses, model_opinions, advisor_ids):
     """v0.9.0: جودة آراء الدورة — كم خانة رأي فشلت، ومن لم يشارك، وأقل عدد آراء على رمز.
 
@@ -116,6 +136,11 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         "median_opinions": counts[len(counts) // 2] if counts else 0,
         "opinions_by_symbol": by_symbol,
         "opinions_by_symbol_model": by_symbol,
+        # خبير أجاب في كل رموزه بدرجة صفر: لا يضيف شيئاً، ويُقاس على 3 دورات.
+        "advisors_all_neutral": [advisor_id for advisor_id in (advisor_ids or [])
+                                 if (model_opinions or {}).get(advisor_id)
+                                 and not any(abs(getattr(o, "stance", 0.0)) > 0.0
+                                             for o in model_opinions[advisor_id])],
         "reduced_panel": bool(silent) or failed_pct >= 20.0,
     }
 
@@ -431,6 +456,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     if client is not None and client.available:
         advisor_ids = client.config.advisors or config.MODEL["default_advisors"]
         advisor_ids = [advisor_id for advisor_id in advisor_ids if advisor_id in model_advisors.REMITS]
+        # 7 ديسمبر 2026: ثلاثة خبراء للمصري والعالمي تُضاف فوق خبراء الرقمية، فلا
+        # يتغيّر مسار الرقمية ولا قائمة خبرائها.
+        for market_advisor in config.MODEL.get("market_advisors") or []:
+            if market_advisor in model_advisors.REMITS and market_advisor not in advisor_ids:
+                advisor_ids.append(market_advisor)
         # 7 ديسمبر 2026: الآراء على كون أسبوعي من 20 رمزاً بأعلى سيولة (زائد أي رمز
         # فيه مركز مفتوح)، لا على الكون الكامل. اختيار الرموز لا يغيّر أي قاعدة.
         universe_pick = universe.pick(state, today=today)
@@ -438,7 +468,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         model_status["universe"] = {key: universe_pick.get(key) for key in (
             "week", "picked_at", "symbols", "top_symbols", "liquidity",
             "excluded_recent", "source", "kept_for_open_positions")}
-        model_opinions, statuses = model_advisors.model_opinions(client, snapshot, state, advisor_ids)
+        facts = _market_facts(snapshot, state, client)
+        model_status["market_facts"] = facts.get("coverage")
+        model_opinions, statuses = model_advisors.model_opinions(client, snapshot, state, advisor_ids, facts)
         for advisor_id, items in model_opinions.items():
             opinions[advisor_id] = items
         model_status["advisors"] = statuses
@@ -577,6 +609,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
         "data_quality": model_status.get("quality"),
+        "market_facts": model_status.get("market_facts"),
         "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,
     }

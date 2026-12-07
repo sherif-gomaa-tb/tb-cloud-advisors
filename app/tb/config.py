@@ -249,6 +249,9 @@ MODEL = {
     "transient_backoff_seconds": 3.0,
     "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",
                          "trend", "meanrev", "volatility", "risk_expert", "skeptic"],
+    # 7 ديسمبر 2026 (شريف، 74558575): ثلاثة خبراء للسوق المصري والعالمي — فني،
+    # أساسي/ماكرو، مخاطر. تُضاف فوق خبراء الرقمية، فلا يتغيّر مسار الرقمية.
+    "market_advisors": ["egx_global_technical", "egx_global_fundamental", "egx_global_risk"],
 }
 
 # ---------------------------------------------------------------------------
@@ -279,7 +282,15 @@ ADVISORS = [
     ("reviewer", "المراجع (كود)"),
 ]
 
+# أسماء خبراء المصري والعالمي الثلاثة (7 ديسمبر 2026، شريف 74558575). لا تُضاف إلى
+# ADVISORS حتى لا يتغيّر عدّ الضوابط ولا ترتيب الخبراء العشرة.
+MARKET_ADVISOR_NAMES_AR = {
+    "egx_global_technical": "خبير فني المصري والعالمي",
+    "egx_global_fundamental": "خبير أساسي المصري وماكرو العالمي",
+    "egx_global_risk": "خبير مخاطر المصري والعالمي",
+}
 ADVISOR_NAMES_AR = dict(ADVISORS)
+ADVISOR_NAMES_AR.update(MARKET_ADVISOR_NAMES_AR)
 
 # المستشارون أصحاب رأي في اتجاه السوق (الباقي ضوابط ومراجعة)
 DIRECTIONAL = {"crypto_majors", "altcoins", "technical", "fundamental", "macro", "trend", "meanrev", "volatility",

@@ -103,7 +103,9 @@ class TestAdvisorSymbolsFollowTheUniverse(unittest.TestCase):
     def test_twenty_symbols_are_split_across_the_ten_advisors(self):
         chosen = ["BTCUSDT", "ETHUSDT"] + list(universe.UNIVERSE[2:20])
         mapping = model_advisors.set_universe(chosen)
-        self.assertEqual(len(mapping), 10)
+        crypto_ids = [k for k in mapping if not k.startswith("egx_global_")]
+        self.assertEqual(len(crypto_ids), 10)
+        self.assertEqual(len(mapping), 13)   # 10 رقمية + 3 للمصري والعالمي
         self.assertEqual(mapping["crypto_majors"], ["BTCUSDT", "ETHUSDT"])
         self.assertEqual(set(mapping["altcoins"]), set(chosen) - {"BTCUSDT", "ETHUSDT"})
         for advisor in ("technical", "trend", "meanrev", "volatility", "risk_expert", "skeptic"):

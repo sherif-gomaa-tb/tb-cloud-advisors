@@ -7,7 +7,7 @@
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
-from . import advisors, config, knowledge, model
+from . import advisors, config, knowledge, market_facts, model
 
 SYSTEM_PROMPT = """أنت مستشار تداول داخل مجلس استشاري. مهمتك إعطاء رأي مبني على الأرقام المعطاة فقط.
 
@@ -70,13 +70,17 @@ def window_note(today=None):
 # كل خبير يغطي رموزه فقط. v0.8.0: عشرة خبراء عملات رقمية بدل المستشارين السبعة القدامى.
 # v0.8.2: كل خبير يغطي كل العملات الرقمية داخل مهمته (100 زوج)، والمكالمة تُقسَّم دفعات.
 ALL_CRYPTO = list(config.MARKETS["crypto"]["symbols"])
+# خبراء السوق المصري والعالمي (7 ديسمبر 2026، شريف 74558575): رموزهم ثابتة من
+# إعدادات السوق، ولا يتأثرون بكون الرقمية الأسبوعي.
+MARKET_ADVISORS = tuple(config.MODEL.get("market_advisors") or ())
+EGX_GLOBAL_SYMBOLS = list(config.MARKETS["egx"]["symbols"]) + list(config.MARKETS["global"]["symbols"])
 
 
 def _build_symbol_map(crypto):
     """خريطة رموز كل خبير من قائمة الرموز المعطاة."""
     majors = [symbol for symbol in crypto if symbol in ("BTCUSDT", "ETHUSDT")]
     alts = [symbol for symbol in crypto if symbol not in ("BTCUSDT", "ETHUSDT")]
-    return {
+    mapping = {
         "crypto_majors": list(majors),
         "altcoins": list(alts),
         "technical": list(crypto),
@@ -88,6 +92,9 @@ def _build_symbol_map(crypto):
         "risk_expert": list(crypto),
         "skeptic": list(crypto),
     }
+    for advisor_id in MARKET_ADVISORS:
+        mapping[advisor_id] = list(EGX_GLOBAL_SYMBOLS)
+    return mapping
 
 
 CRYPTO = list(ALL_CRYPTO)
@@ -124,6 +131,9 @@ REMITS = {
     "volatility": "التذبذب وحجم الصفقة: قيّم هل التذبذب الحالي عالٍ أو منخفض مقارنة بالمعتاد وما يعنيه لجودة الدخول.",
     "risk_expert": "مدير مخاطر: لا تعطِ اتجاهاً. أعطِ درجة حذر من 0 إلى 1 لكل رمز (0 لا حذر، 1 حذر أقصى) بحسب التقلب والتمدد والمستويات.",
     "skeptic": "المشكك: لا تعطِ اتجاهاً. ابحث عن أسباب خطأ الإجماع والمطاردة، واقرأ دروسنا وأخطاءنا، وأعطِ درجة حذر من 0 إلى 1 لكل رمز.",
+    "egx_global_technical": "التحليل الفني للسوق المصري والعالمي: الاتجاه والمتوسطات والقوة النسبية والتذبذب وحجم التداول، من الأرقام المعطاة فقط.",
+    "egx_global_fundamental": "الأساسيات للأسهم المصرية (مكرر الربح، ربحية السهم، الإيرادات، العائد على حقوق الملكية، المديونية، القطاع) والماكرو للسوق العالمي (اتجاه المؤشر، الدولار، عائد السند). لو رقم غير متاح تقول محايد بصفر ولا تخترع.",
+    "egx_global_risk": "مخاطر السوقين: التقلب والسيولة وتركيز المركز في الكتاب. كلامك استشاري: الحدود والأحجام في الكود ولا تتجاوزها.",
 }
 
 
@@ -138,6 +148,9 @@ PERSONAS = {
     "volatility": "أنت خبير مخضرم في التذبذب وحجم الصفقة. تقيس تقلب كل رمز وهل هو متمدد أو هادئ، وتعرف أن الدخول في تذبذب مفرط يضرب الوقف قبل أن تصح الفكرة.",
     "risk_expert": "أنت مدير مخاطر مخضرم نجا من أكثر من انهيار. رأس المال أولاً. لا تتوقع اتجاهاً. تعطي درجة حذر لكل رمز، وكلامك استشاري: حدود النظام وقف الخسارة والأحجام تبقى بالكود ولا تتجاوزها ولا تخففها.",
     "skeptic": "أنت المشكك المخضرم في المجلس: وظيفتك أن تجد لماذا قد يكون الإجماع خاطئاً. تقرأ دروسنا وأخطاءنا الأخيرة وتنبّه إلى المطاردة والثقة الزائدة. لا تعطي اتجاهاً، تعطي درجة حذر فقط، وكلامك استشاري.",
+    "egx_global_technical": "أنت محلل فني مخضرم في البورصة المصرية والأسواق العالمية. تقرأ الاتجاه والمتوسطات والزخم والتذبذب وحجم التداول، وتعلم أن السهم المصري قليل السيولة يخدع أكثر مما يخدع السهم الأمريكي.",
+    "egx_global_fundamental": "أنت محلل أساسي وماكرو مخضرم: تقرأ مكرر الربح وربحية السهم والإيرادات والعائد على حقوق الملكية والمديونية للأسهم المصرية، وتقرأ اتجاه المؤشر والدولار وعائد السند للسوق العالمي. لا تخترع رقماً غير موجود أمامك.",
+    "egx_global_risk": "أنت مدير مخاطر مخضرم في سوقين مختلفين: المصري قليل السيولة واسع الحركة، والعالمي سريع الارتباط بالماكرو. تقيس التقلب والسيولة وتركيز المركز، وكلامك استشاري فقط.",
 }
 
 
@@ -294,7 +307,7 @@ def _batch_error_item(advisor_id, symbol, message):
     return advisors.Opinion(advisor_id, symbol, 0.0, 0.0, message)
 
 
-def model_expert_batch(client, advisor_id, snapshot, state=None):
+def model_expert_batch(client, advisor_id, snapshot, state=None, facts=None):
     """آراء خبير واحد على كل رموزه، مقسّمة دفعات بحجم config.MODEL['batch_symbols'].
     يرجع (آراء، حذر لكل رمز، حالات). كل دفعة لها محاولة ثانية واحدة فقط إن فشل ردها."""
     symbols = ADVISOR_SYMBOLS.get(advisor_id) or []
@@ -304,18 +317,23 @@ def model_expert_batch(client, advisor_id, snapshot, state=None):
     opinions, caution, statuses = [], {}, []
     for start in range(0, len(symbols), size):
         chunk_opinions, chunk_caution, chunk_statuses = _batch_chunk(
-            client, advisor_id, snapshot, state, symbols[start:start + size])
+            client, advisor_id, snapshot, state, symbols[start:start + size], facts)
         opinions.extend(chunk_opinions)
         caution.update(chunk_caution)
         statuses.extend(chunk_statuses)
     return opinions, caution, statuses
 
 
-def _batch_chunk(client, advisor_id, snapshot, state, symbols):
+def _batch_chunk(client, advisor_id, snapshot, state, symbols, facts=None):
     """مكالمة واحدة تغطي دفعة رموز. تُرجع (آراء، حذر، حالات)."""
     blocks, usable = [], []
     for symbol in symbols:
-        text = _market_snapshot_text(snapshot, symbol)
+        # خبراء المصري والعالمي يقرأون أرقام market_facts (سعر، مؤشرات، أساسيات،
+        # ماكرو، تركيز المركز)، لا نص لقطة الرقمية.
+        if advisor_id in MARKET_ADVISORS:
+            text = market_facts.render(facts, symbol, advisor_id)
+        else:
+            text = _market_snapshot_text(snapshot, symbol)
         if text is None:
             continue
         blocks.append(text)
@@ -402,7 +420,7 @@ def _batch_chunk(client, advisor_id, snapshot, state, symbols):
     return opinions, {}, statuses
 
 
-def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dict[str, List[advisors.Opinion]], List[dict]]:
+def model_opinions(client, snapshot, state, advisor_ids: List[str], facts=None) -> Tuple[Dict[str, List[advisors.Opinion]], List[dict]]:
     """آراء كل المستشارين المفعّلين بالنموذج، مع سجل الحالة."""
     opinions: Dict[str, List[advisors.Opinion]] = {}
     statuses: List[dict] = []
@@ -422,7 +440,7 @@ def model_opinions(client, snapshot, state, advisor_ids: List[str]) -> Tuple[Dic
     for advisor_id in advisor_ids:
         if advisor_id not in REMITS or not ADVISOR_SYMBOLS.get(advisor_id):
             continue
-        items, caut, sts = model_expert_batch(client, advisor_id, snapshot, state)
+        items, caut, sts = model_expert_batch(client, advisor_id, snapshot, state, facts)
         statuses.extend(sts)
         if advisor_id in CAUTION_ADVISORS:
             for symbol, row in caut.items():
