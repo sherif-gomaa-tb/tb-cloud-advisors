@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 99976.003998001
+      "equity": 99976.0
     },
     "global": {
       "cash": 5399.4,
-      "equity": 5988.7535802169505
+      "equity": 5988.75
     },
     "crypto": {
       "cash": 3466.1137748468614,
-      "equity": 3834.1103837111446
+      "equity": 3817.62
     }
   },
   "positions": [
@@ -5855,7 +5855,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46531.86
+    "last_price": 48155.69
   },
   "intraday_closed": [
     {
@@ -18916,5 +18916,31 @@
       "symbol": "ETCUSDT",
       "reason": "exposure_cap"
     }
-  ]
+  ],
+  "marks": {
+    "as_of": "2026-12-07T07:12:53+00:00",
+    "prices": {
+      "HRHO.CA": 26.700001,
+      "OCDI.CA": 25.809999,
+      "^NDX": 26895.390625,
+      "NEARUSDT": 2.8734,
+      "DOTUSDT": 0.5232,
+      "ALGOUSDT": 0.12529,
+      "BNBUSDT": 464.91,
+      "CRVUSDT": 0.1278,
+      "FARTCOINUSDT": 0.06119,
+      "FILUSDT": 0.4203,
+      "LIGHTERUSDT": 2.034,
+      "MANTLEUSDT": 0.2838,
+      "MORPHOUSDT": 1.2202,
+      "TRUMPUSDT": 0.7431,
+      "WLFIUSDT": 0.00727,
+      "ZROUSDT": 0.7123,
+      "AAVEUSDT": 85.44,
+      "ADAUSDT": 0.13041,
+      "AVAXUSDT": 5.79,
+      "BCHUSDT": 186.48,
+      "BTCUSDT": 48155.69
+    }
+  }
 }
