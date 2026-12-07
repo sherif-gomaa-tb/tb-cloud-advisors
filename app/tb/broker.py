@@ -3,7 +3,7 @@
 لا يوجد أي اتصال بوسيط حقيقي أو منصة تداول. كل شيء هنا محاكاة داخل ملف الحالة.
 """
 
-from datetime import date
+from datetime import date, datetime, timezone
 
 from . import config
 
@@ -188,11 +188,33 @@ def manage_positions(state, snapshot, today):
 
 
 def mark_markets(state, snapshot):
+    before = {market: state["markets"][market].get("equity") for market in config.MARKETS}
     for market in config.MARKETS:
         state["markets"][market]["equity"] = market_equity(state, market, snapshot)
     total = total_equity(state, snapshot)
     state["last_equity"] = {"total": total}
+    # v0.8.7: الدورة تعيد تسعير الكتب ولا تلمس marks، فيتحرك رقم على الصفحة ويقف
+    # وقته. كل إعادة تسعير تغيّر رصيداً تختم وقت العلامات، فيتحرك الاثنان معاً.
+    if any(state["markets"][m].get("equity") != before.get(m) for m in config.MARKETS):
+        _stamp_marks(state, snapshot)
     return total
+
+
+def _stamp_marks(state, snapshot):
+    """يحفظ أسعار التسعير ووقتها. لا قاعدة ولا حجم ولا وقف هنا، ختم وقت فقط."""
+    marks = state.get("marks") if isinstance(state.get("marks"), dict) else {}
+    marked = dict(marks.get("prices") or {})
+    for symbol, entry in (snapshot.get("symbols") or {}).items():
+        try:
+            price = float((entry or {}).get("price"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if price > 0:
+            marked[symbol] = round(price, 6)
+    if not marked:
+        return
+    state["marks"] = {"as_of": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                      "prices": marked}
 
 
 def _days_between(start, end):

@@ -125,3 +125,21 @@ class TestWatchMarks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCycleMarks(unittest.TestCase):
+    """v0.8.7: الدورة تختم وقت العلامات عند كل إعادة تسعير، فلا يتحرك رقم ويقف وقته."""
+
+    def test_mark_markets_stamps_marks_when_equity_moves(self):
+        from tb import broker
+        st = _state()
+        snap = {"symbols": {"BTCUSDT": {"price": 47000.0}, "HRHO.CA": {"price": 26.60}}}
+        before = st["markets"]["crypto"]["equity"]
+        broker.mark_markets(st, snap)
+        self.assertNotEqual(st["markets"]["crypto"]["equity"], before)
+        self.assertIn("marks", st)
+        self.assertTrue(st["marks"]["as_of"])
+        self.assertEqual(st["marks"]["prices"]["BTCUSDT"], 47000.0)
+        stamp = st["marks"]["as_of"]
+        broker.mark_markets(st, snap)
+        self.assertEqual(st["marks"]["as_of"], stamp)
