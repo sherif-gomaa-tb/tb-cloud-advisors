@@ -2,11 +2,11 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "17:07",
+ "slot": "19:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-07T18:10:30.162289Z",
- "event": "schedule",
+ "run_at_utc": "2026-12-07T19:08:37.943010Z",
+ "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-07",
@@ -16,29 +16,25 @@
   "closed": 0,
   "equity": {
    "EGP": 100192.86546494724,
-   "USD": 9801.27110666189
+   "USD": 9806.06515153993
   },
   "model_configured": true,
-  "model_calls": 34,
-  "model_errors": 5,
+  "model_calls": 32,
+  "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 332,
-   "ok": 291,
-   "failed": 41,
-   "failed_pct": 12.3,
+   "ok": 305,
+   "failed": 27,
+   "failed_pct": 8.1,
    "failed_provider": 0,
    "failed_no_data": 0,
    "error_samples": [
-    "JSON غير صالح من النموذج",
-    "غاب الرمز من الرد",
-    "القائمة opinions مفقودة"
+    "غاب الرمز من الرد"
    ],
    "advisors": 13,
-   "advisors_silent": [
-    "egx_global_risk"
-   ],
-   "symbols_voted": 22,
+   "advisors_silent": [],
+   "symbols_voted": 25,
    "min_opinions": 1,
    "median_opinions": 1,
    "opinions_by_symbol": {
@@ -59,11 +55,14 @@
     "AVAXUSDT": 1,
     "CRVUSDT": 1,
     "CVXUSDT": 1,
-    "DOTUSDT": 1,
-    "BTCUSDT": 2,
-    "ETHUSDT": 2,
+    "FILUSDT": 1,
+    "GRASSUSDT": 1,
+    "ETHUSDT": 1,
     "SOLUSDT": 2,
-    "XRPUSDT": 2
+    "XRPUSDT": 2,
+    "STRKUSDT": 2,
+    "ALGOUSDT": 2,
+    "DOTUSDT": 2
    },
    "opinions_by_symbol_model": {
     "HYPEUSDT": 1,
@@ -83,24 +82,26 @@
     "AVAXUSDT": 1,
     "CRVUSDT": 1,
     "CVXUSDT": 1,
-    "DOTUSDT": 1,
-    "BTCUSDT": 2,
-    "ETHUSDT": 2,
+    "FILUSDT": 1,
+    "GRASSUSDT": 1,
+    "ETHUSDT": 1,
     "SOLUSDT": 2,
-    "XRPUSDT": 2
+    "XRPUSDT": 2,
+    "STRKUSDT": 2,
+    "ALGOUSDT": 2,
+    "DOTUSDT": 2
    },
    "advisors_all_neutral": [
     "crypto_majors",
-    "altcoins",
+    "technical",
     "fundamental",
-    "trend",
-    "meanrev",
+    "macro",
     "volatility",
     "egx_global_technical",
     "egx_global_fundamental",
     "egx_global_risk"
    ],
-   "reduced_panel": true
+   "reduced_panel": false
   },
   "closed_total": 33,
   "win_rate": 0.242,
