@@ -125,24 +125,33 @@ def yahoo_daily(symbol, days=60):
     return out[-days:]
 
 
-def yahoo_last(symbol, timeout=20):
-    """آخر سعر متداول داخل الجلسة من Yahoo (فاصل 5 دقائق).
+def yahoo_last_bar(symbol, timeout=20):
+    """آخر شمعة 5 دقائق من Yahoo: (السعر، تاريخ الشمعة). None إن لم يوجد سعر.
 
-    v0.8.6: العلامة بين الدورات تحتاج سعراً لحظياً، لا إغلاقاً يومياً. ترجع None
-    إذا لم يوجد سعر داخل الجلسة، حتى لا يُخمَّن أي سعر."""
+    v0.8.9: العلامة تحتاج تاريخ السعر معه، لا سعره فقط، حتى لا يبدو إغلاق يوم
+    سابق سعراً حالياً. على حساب النتائج (Main): أي كتاب يُسعَّر من إغلاق يومي
+    يسجّل تاريخ الإغلاق الذي استخدمه."""
     mapped = YAHOO_MAP.get(symbol, symbol)
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=5m"
            % urllib.parse.quote(mapped))
     payload = _http_json(url, timeout=timeout)
     try:
         result = payload["chart"]["result"][0]
+        stamps = result.get("timestamp") or []
         closes = result["indicators"]["quote"][0]["close"]
     except (KeyError, IndexError, TypeError) as exc:
         raise DataError("Yahoo لم يرجع سعراً لحظياً صالحاً لهذا الرمز") from exc
-    for close in reversed(closes or []):
+    for stamp, close in zip(reversed(stamps), reversed(closes or [])):
         if close:
-            return float(close)
+            day = datetime.fromtimestamp(stamp, tz=timezone.utc).date().isoformat()
+            return {"price": float(close), "date": day}
     return None
+
+
+def yahoo_last(symbol, timeout=20):
+    """آخر سعر متداول داخل الجلسة من Yahoo. None إن لم يوجد سعر، ولا يُخمَّن شيء."""
+    bar = yahoo_last_bar(symbol, timeout=timeout)
+    return bar["price"] if bar else None
 
 
 TV_EGX_SCAN = "https://scanner.tradingview.com/egypt/scan"
@@ -303,6 +312,7 @@ def fetch_snapshot(days=60):
                 "prev_close": history[-2]["close"] if len(history) > 1 else history[-1]["close"],
                 "source": "public",
                 "price_src": price_src,
+                "price_date": history[-1]["date"] if price_src != "tradingview" else None,
             }
     if not snapshot["symbols"]:
         raise DataError("تعذر جلب أي بيانات سوق من المصادر العامة")

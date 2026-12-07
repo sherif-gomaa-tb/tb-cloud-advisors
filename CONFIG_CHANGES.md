@@ -36,3 +36,5 @@ Fixed:
 3. Marks are sanitized before `mark_markets` reprices anything, so a rejected price can never move an equity and then be refused by the stamp.
 
 No entry, exit, stop, size or strategy rule changed. No position was closed or trimmed.
+
+Follow-up from the same review (Main, 16:45): every mark now records the date of the price it used. `fetch_snapshot` writes `price_date` on daily-close entries, `watch._mark_price` returns the bar date with the price, and `state["marks"]["dates"]` carries it per symbol. A daily-close mark older than today is printed to the run log as `mark_daily_close <market> <symbol> <date>`, so a previous session's close can no longer look like a current price.

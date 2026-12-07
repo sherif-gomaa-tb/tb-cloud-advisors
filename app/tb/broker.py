@@ -319,6 +319,7 @@ def _stamp_marks(state, snapshot):
     """يحفظ أسعار التسعير ووقتها. لا قاعدة ولا حجم ولا وقف هنا، ختم وقت فقط."""
     marks = state.get("marks") if isinstance(state.get("marks"), dict) else {}
     marked = dict(marks.get("prices") or {})
+    dates = dict(marks.get("dates") or {})
     for symbol, entry in (snapshot.get("symbols") or {}).items():
         try:
             price = float((entry or {}).get("price"))
@@ -326,10 +327,12 @@ def _stamp_marks(state, snapshot):
             continue
         if price > 0:
             marked[symbol] = round(price, 6)
+            # v0.8.9: تاريخ السعر يُحفظ معه، فإغلاق يوم سابق لا يبدو سعراً حالياً.
+            dates[symbol] = (entry or {}).get("price_date")
     if not marked:
         return
     state["marks"] = {"as_of": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                      "prices": marked}
+                      "prices": marked, "dates": dates}
 
 
 def _days_between(start, end):

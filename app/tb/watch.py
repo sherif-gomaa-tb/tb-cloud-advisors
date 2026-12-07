@@ -105,13 +105,15 @@ def change_since(points, symbol, now, hours):
 
 
 def _mark_price(symbol, prices):
-    """(سعر العلامة، مصدره) لرمز: من أسعار الفحص إن وُجد، وإلا آخر سعر داخل الجلسة، وإلا آخر إغلاق يومي.
-    (None, None) يعني: لا سعر موثوق الآن، ولا نخمّن."""
+    """(سعر العلامة، مصدره، تاريخه) لرمز: من أسعار الفحص إن وُجد، وإلا آخر سعر
+    داخل الجلسة، وإلا آخر إغلاق يومي. التاريخ None يعني سعراً لحظياً بلا إغلاق.
+    (None, None, None) يعني: لا سعر موثوق الآن، ولا نخمّن."""
     if symbol in prices:
-        return prices[symbol], "live_ticker"
+        return prices[symbol], "live_ticker", None
     if symbol not in data.COINBASE_MAP:
         live = None
         src = None
+        day = None
         # v0.8.6: أسهم البورصة المصرية من ماسح TradingView، لأن Yahoo توقف عن تحديثها.
         if symbol.upper().endswith(".CA"):
             try:
@@ -122,19 +124,24 @@ def _mark_price(symbol, prices):
                 src = "tradingview"
         if not live or live <= 0:
             try:
-                live = data.yahoo_last(symbol)
-                src = "yahoo_last"
+                bar = data.yahoo_last_bar(symbol)
+                live = bar["price"] if bar else None
+                day = bar["date"] if bar else None
+                src = "yahoo_last" if live else None
             except data.DataError:
                 live = None
                 src = None
+                day = None
         if live and live > 0:
-            return live, src
+            return live, src, day
     try:
         history = data.fetch_history(symbol, 5)
         price = float(history[-1]["close"])
-        return (price, "daily_close") if price > 0 else (None, None)
+        if price > 0:
+            return price, "daily_close", history[-1].get("date")
+        return None, None, None
     except (data.DataError, KeyError, IndexError, TypeError, ValueError):
-        return None, None
+        return None, None, None
 
 
 def _retry_mark(state, market, symbol, price, src, problem, now=None):
@@ -168,6 +175,8 @@ def _write_marks(state, prices, now):
     updated = False
     marks = state.get("marks") if isinstance(state.get("marks"), dict) else {}
     marked = dict(marks.get("prices") or {})
+    dates = dict(marks.get("dates") or {})
+    today_iso = now.date().isoformat()
     for market in config.MARKETS:
         positions = [p for p in state.get("positions", []) if p.get("market") == market]
         if not positions:
@@ -176,7 +185,7 @@ def _write_marks(state, prices, now):
         ok = True
         for position in positions:
             symbol = position["symbol"]
-            price, src = _mark_price(symbol, prices)
+            price, src, day = _mark_price(symbol, prices)
             if price and price > 0:
                 problem = broker.mark_problem(state, market, symbol, price)
                 if problem:
@@ -186,6 +195,10 @@ def _write_marks(state, prices, now):
                 break
             snap["symbols"][symbol] = {"price": price}
             marked[symbol] = round(price, 6)
+            # v0.8.9: تاريخ السعر يُحفظ معه، فإغلاق يوم سابق لا يبدو سعراً حالياً.
+            dates[symbol] = day
+            if day and day < today_iso:
+                print("mark_daily_close %s %s من %s" % (market, symbol, day))
         if not ok:
             continue
         equity = round(broker.market_equity(state, market, snap), 2)
@@ -194,7 +207,7 @@ def _write_marks(state, prices, now):
             book["equity"] = equity
             updated = True
     if marked:
-        state["marks"] = {"as_of": now.isoformat(timespec="seconds"), "prices": marked}
+        state["marks"] = {"as_of": now.isoformat(timespec="seconds"), "prices": marked, "dates": dates}
     return updated
 
 
