@@ -545,6 +545,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "cycle": cycle,
         "slot": slot,
         "slot_source": slot_source,
+        # 7 Dec 2026: وقت الدورة يُحفظ معها، فالصفحة تعرض وقت آخر دورة فعلي
+        # بدل نص ثابت (كان مكتوباً بالحرف "6 ديسمبر 2026، 7:49 م").
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": snapshot.get("source", "unknown"),
         "equity_by_currency": {code: round(value, 2) for code, value in by_currency.items()},
         "closed": closed_today,
