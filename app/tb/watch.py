@@ -110,12 +110,20 @@ def _mark_price(symbol, prices):
     if symbol in prices:
         return prices[symbol]
     if symbol not in data.COINBASE_MAP:
-        try:
-            live = data.yahoo_last(symbol)
-            if live and live > 0:
-                return live
-        except data.DataError:
-            pass
+        live = None
+        # v0.8.6: أسهم البورصة المصرية من ماسح TradingView، لأن Yahoo توقف عن تحديثها.
+        if symbol.upper().endswith(".CA"):
+            try:
+                live = data.tradingview_last(symbol)
+            except data.DataError:
+                live = None
+        if not live or live <= 0:
+            try:
+                live = data.yahoo_last(symbol)
+            except data.DataError:
+                live = None
+        if live and live > 0:
+            return live
     try:
         history = data.fetch_history(symbol, 5)
         price = float(history[-1]["close"])

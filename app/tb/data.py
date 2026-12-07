@@ -145,6 +145,52 @@ def yahoo_last(symbol, timeout=20):
     return None
 
 
+TV_EGX_SCAN = "https://scanner.tradingview.com/egypt/scan"
+
+
+def _http_post_json(url, body, timeout=20):
+    payload = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; trading-businessman/0.1; personal research tool)",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        raise DataError("المصدر رفض الطلب (HTTP %s)" % exc.code) from exc
+    except urllib.error.URLError as exc:
+        raise DataError("تعذر الاتصال بالمصدر: %s" % exc) from exc
+    except ValueError as exc:
+        raise DataError("استجابة غير صالحة من المصدر") from exc
+    except Exception as exc:  # noqa: BLE001
+        raise DataError("خطأ في القراءة من المصدر: %s" % exc) from exc
+
+
+def tradingview_last(symbol, timeout=20):
+    """آخر سعر سهم مصري من ماسح TradingView العام، متأخر نحو 15 دقيقة.
+
+    v0.8.6: توقف Yahoo عن تحديث أسهم البورصة المصرية (آخر شمعة 3 ديسمبر، لا
+    يومية ولا داخل الجلسة)، فبقيت علامات الكتاب المصري على إغلاق قديم. هذا
+    المصدر يعطي سعر الجلسة الحالية. يرجع None إذا لم يوجد سعر، ولا يُخمَّن شيء."""
+    code = symbol.split(".")[0].upper()
+    payload = _http_post_json(
+        TV_EGX_SCAN,
+        {"symbols": {"tickers": ["EGX:" + code], "query": {"types": []}}, "columns": ["close"]},
+        timeout=timeout,
+    )
+    try:
+        price = float(payload["data"][0]["d"][0])
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
+    return price if price > 0 else None
+
+
 def fetch_history(symbol, days=60):
     try:
         return manual_csv(symbol, days)

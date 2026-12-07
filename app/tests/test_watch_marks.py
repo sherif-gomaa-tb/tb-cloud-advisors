@@ -37,13 +37,16 @@ class TestWatchMarks(unittest.TestCase):
         self.old_dir = config.STATE_DIR
         self.old_fetch = data.fetch_history
         self.old_last = data.yahoo_last
+        self.old_tv = data.tradingview_last
         config.STATE_DIR = Path(self.tmp.name)
         self.now = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
+        data.tradingview_last = lambda symbol, timeout=20: None
 
     def tearDown(self):
         config.STATE_DIR = self.old_dir
         data.fetch_history = self.old_fetch
         data.yahoo_last = self.old_last
+        data.tradingview_last = self.old_tv
         self.tmp.cleanup()
 
     def _load(self):
@@ -96,6 +99,29 @@ class TestWatchMarks(unittest.TestCase):
         live = self._load()
         self.assertEqual([p["symbol"] for p in live["positions"]], ["HRHO.CA"])
 
+
+    def test_egx_live_quote_beats_the_stale_yahoo_close(self):
+        state_mod.save(_state(), "live")
+        data.tradingview_last = lambda symbol, timeout=20: 26.4
+        data.yahoo_last = lambda symbol, timeout=20: 26.7
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-03", "close": 26.7}]
+        watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
+        live = self._load()
+        self.assertAlmostEqual(live["markets"]["egx"]["equity"], 83984.0 + 449.2 * 26.4, places=2)
+        self.assertAlmostEqual(live["marks"]["prices"]["HRHO.CA"], 26.4, places=6)
+
+    def test_egx_falls_back_to_yahoo_when_the_egx_scanner_fails(self):
+        state_mod.save(_state(), "live")
+
+        def down(symbol, timeout=20):
+            raise data.DataError("offline")
+
+        data.tradingview_last = down
+        data.yahoo_last = lambda symbol, timeout=20: 27.9
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-03", "close": 27.5}]
+        watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
+        live = self._load()
+        self.assertAlmostEqual(live["marks"]["prices"]["HRHO.CA"], 27.9, places=6)
 
 if __name__ == "__main__":
     unittest.main()
