@@ -88,3 +88,22 @@ class TestSlotSource(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWatchEgxDate(unittest.TestCase):
+    """علامة .CA صار لها تاريخ من الماسح (7 ديسمبر 2026)."""
+
+    def test_tradingview_date_is_kept_with_the_mark(self):
+        from unittest import mock
+        with mock.patch.object(watch.data, "tradingview_quote",
+                               return_value={"price": 750.0, "date": "2026-12-07"}):
+            price, src, day = watch._mark_price("ORAS.CA", {})
+        self.assertEqual((price, src, day), (750.0, "tradingview", "2026-12-07"))
+
+    def test_quote_without_a_date_leaves_the_day_empty(self):
+        from unittest import mock
+        with mock.patch.object(watch.data, "tradingview_quote",
+                               return_value={"price": 750.0, "date": None}):
+            price, src, day = watch._mark_price("ORAS.CA", {})
+        self.assertEqual((price, src), (750.0, "tradingview"))
+        self.assertIsNone(day)

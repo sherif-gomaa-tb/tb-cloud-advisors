@@ -42,16 +42,16 @@ class TestWatchMarks(unittest.TestCase):
         self.old_dir = config.STATE_DIR
         self.old_fetch = data.fetch_history
         self.old_last = data.yahoo_last_bar
-        self.old_tv = data.tradingview_last
+        self.old_tv = data.tradingview_quote
         config.STATE_DIR = Path(self.tmp.name)
         self.now = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
-        data.tradingview_last = lambda symbol, timeout=20: None
+        data.tradingview_quote = lambda symbol, timeout=20: None
 
     def tearDown(self):
         config.STATE_DIR = self.old_dir
         data.fetch_history = self.old_fetch
         data.yahoo_last_bar = self.old_last
-        data.tradingview_last = self.old_tv
+        data.tradingview_quote = self.old_tv
         self.tmp.cleanup()
 
     def _load(self):
@@ -107,7 +107,7 @@ class TestWatchMarks(unittest.TestCase):
 
     def test_egx_live_quote_beats_the_stale_yahoo_close(self):
         state_mod.save(_state(), "live")
-        data.tradingview_last = lambda symbol, timeout=20: 26.4
+        data.tradingview_quote = lambda symbol, timeout=20: {"price": 26.4, "date": "2026-12-07"}
         data.yahoo_last_bar = lambda symbol, timeout=20: _bar(26.7)
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-03", "close": 26.7}]
         watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
@@ -121,7 +121,7 @@ class TestWatchMarks(unittest.TestCase):
         def down(symbol, timeout=20):
             raise data.DataError("offline")
 
-        data.tradingview_last = down
+        data.tradingview_quote = down
         data.yahoo_last_bar = lambda symbol, timeout=20: _bar(27.9)
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-03", "close": 27.5}]
         watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
@@ -170,7 +170,7 @@ class TestMarkGuard(unittest.TestCase):
 
     def test_watch_rejects_a_jump_and_keeps_the_previous_mark(self):
         st = self._marked()
-        data.tradingview_last = lambda symbol, timeout=20: 40.0
+        data.tradingview_quote = lambda symbol, timeout=20: {"price": 40.0, "date": "2026-12-07"}
         data.yahoo_last_bar = lambda symbol, timeout=20: _bar(40.0)
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 40.0}]
         watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
@@ -181,7 +181,7 @@ class TestMarkGuard(unittest.TestCase):
 
     def test_watch_uses_the_other_source_when_the_jump_is_a_bad_quote(self):
         st = self._marked()
-        data.tradingview_last = lambda symbol, timeout=20: 40.0
+        data.tradingview_quote = lambda symbol, timeout=20: {"price": 40.0, "date": "2026-12-07"}
         data.yahoo_last_bar = lambda symbol, timeout=20: _bar(27.4)
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.4}]
         watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
@@ -190,7 +190,7 @@ class TestMarkGuard(unittest.TestCase):
 
     def test_a_normal_move_is_accepted_without_a_reject(self):
         st = self._marked()
-        data.tradingview_last = lambda symbol, timeout=20: 27.9
+        data.tradingview_quote = lambda symbol, timeout=20: {"price": 27.9, "date": "2026-12-07"}
         data.yahoo_last_bar = lambda symbol, timeout=20: _bar(None)
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.9}]
         watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
@@ -210,7 +210,7 @@ class TestMarkGuard(unittest.TestCase):
     def test_a_daily_close_mark_records_the_close_date(self):
         st = _state()
         st["marks"] = {"as_of": "2026-12-07T07:00:00+00:00", "prices": {}}
-        data.tradingview_last = lambda symbol, timeout=20: None
+        data.tradingview_quote = lambda symbol, timeout=20: None
         data.yahoo_last_bar = lambda symbol, timeout=20: None
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-04", "close": 26.7}]
         watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)

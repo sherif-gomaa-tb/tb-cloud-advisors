@@ -116,11 +116,15 @@ def _mark_price(symbol, prices):
         day = None
         # v0.8.6: أسهم البورصة المصرية من ماسح TradingView، لأن Yahoo توقف عن تحديثها.
         if symbol.upper().endswith(".CA"):
+            # 7 Dec 2026: الماسح يرسل update_time، فصار تاريخ الجلسة معروفاً
+            # ويُحفظ مع العلامة. قبل كده كان .CA يُحفظ بلا تاريخ أبداً.
             try:
-                live = data.tradingview_last(symbol)
+                quote = data.tradingview_quote(symbol)
             except data.DataError:
-                live = None
-            if live and live > 0:
+                quote = None
+            if quote and quote.get("price") and quote["price"] > 0:
+                live = quote["price"]
+                day = quote.get("date")
                 src = "tradingview"
         if not live or live <= 0:
             try:
@@ -149,20 +153,29 @@ def _retry_mark(state, market, symbol, price, src, problem, now=None):
     لا تُكتب علامة مرفوضة في الحالة أبداً، ولا يتحرك رصيد عليها."""
     alt = None
     alt_src = None
+    alt_day = None
     if symbol.upper().endswith(".CA"):
         try:
             if src != "tradingview":
-                alt, alt_src = data.tradingview_last(symbol), "tradingview"
+                # المصدر البديل يحمل تاريخه أيضاً، فلا تُكتب علامة بلا تاريخ.
+                alt_quote = None
+                try:
+                    alt_quote = data.tradingview_quote(symbol)
+                except data.DataError:
+                    alt_quote = None
+                alt = (alt_quote or {}).get("price")
+                alt_src = "tradingview"
+                alt_day = (alt_quote or {}).get("date")
             else:
                 alt, alt_src = data.yahoo_last(symbol), "yahoo_last"
         except data.DataError:
             alt, alt_src = None, None
     if alt and alt > 0 and not broker.mark_problem(state, market, symbol, alt):
         broker.log_mark_reject(state, market, symbol, price, problem, source=src, action="used_alternative", now=now)
-        return alt, alt_src
+        return alt, alt_src, alt_day
     prev = broker.previous_mark(state, symbol)
     broker.log_mark_reject(state, market, symbol, price, problem, source=src, action="kept_previous", now=now)
-    return prev, "previous_mark"
+    return prev, "previous_mark", None
 
 
 def _write_marks(state, prices, now):
@@ -189,7 +202,7 @@ def _write_marks(state, prices, now):
             if price and price > 0:
                 problem = broker.mark_problem(state, market, symbol, price)
                 if problem:
-                    price, src = _retry_mark(state, market, symbol, price, src, problem, now)
+                    price, src, day = _retry_mark(state, market, symbol, price, src, problem, now)
             if not price or price <= 0:
                 ok = False
                 break
