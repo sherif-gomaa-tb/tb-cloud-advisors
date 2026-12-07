@@ -3,20 +3,15 @@ import json, os, subprocess, sys, datetime
 cycle = os.environ.get("INPUT_CYCLE") or ""
 sched = os.environ.get("SCHED") or ""
 slot = None
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "app"))
+from tb.schedule_map import cycle_and_slot  # noqa: E402
+
 if os.environ.get("EVENT") == "schedule":
     # 7 ديسمبر 2026: عشر دورات في اليوم. 17:07Z هي الدورة الكاملة المسائية،
     # 11:11Z دورة المنتصف، وأي خانة أخرى تصبح دورة نهار بخانتها الزمنية.
-    fields = sched.split()
-    if sched.startswith("17 "):
-        cycle = "daily"
-    elif sched.startswith("11 "):
-        cycle = "midday"
-    else:
-        cycle = "intraday"
-        if len(fields) >= 2 and fields[0].isdigit() and fields[1].isdigit():
-            slot = "%02d:%02d" % (int(fields[1]), int(fields[0]))
-        else:
-            slot = "intraday"
+    # 7 ديسمبر 20:26 (موافقة المالك عبر Main): القراءة من أول حقلين بالترتيب
+    # الصح — قبل كده "7 17 * * *" ما كانش بيبدأ بـ"17 " فاليومية بقت نهار.
+    cycle, slot = cycle_and_slot(sched)
 # 7 ديسمبر 2026 (قرار المالك، عبر Main): المونيتور يطلق الخانات العشر في مواعيدها،
 # فتصل الخانة مع الإطلاق اليدوي. الجدولة تبقى خطاً ثانياً، والدورة نفسها idempotent
 # لكل (تاريخ، خانة)، فإطلاق مكرر لنفس الخانة يُتخطّى ولا ينفّذ دورتين.

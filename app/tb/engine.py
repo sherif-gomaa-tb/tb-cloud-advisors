@@ -374,6 +374,34 @@ def apply_guard(state, decisions, today=""):
     return blocked
 
 
+DAILY_SLOT = "17:07"
+MIDDAY_SLOT = "11:11"
+
+
+def _slot_already_ran(state, today, cycle, slot):
+    """هل اشتغلت خانة (اليوم، السلوت) دي قبل كده في أي من السجلات؟
+
+    7 ديسمبر 2026 (موافقة صاحب الحساب عبر Main): كرون جيتهاب اتأخر 58 دقيقة
+    فشغّل نفس سلوت 17:07 تاني — دورتنا كتبت الدورة اليومية في days، وهو كتب
+    دورة نهار في intraday_days، فمفتاح التكرار اللي بيبص على سجل واحد ما لقطهاش.
+    الخانة تُحسب مرة واحدة في اليوم مهما كان السجل اللي كتب فيها."""
+    want = slot or {"full": DAILY_SLOT, "midday": MIDDAY_SLOT}.get(cycle, "")
+    if not want:
+        return False
+    for key in ("days", "midday_days", "intraday_days"):
+        for day in state.get(key) or []:
+            if not isinstance(day, dict) or day.get("date") != today:
+                continue
+            if (day.get("slot") or "") == want:
+                return True
+            # سجلات قديمة بلا خانة: الكاملة هي 17:07 والمنتصف هو 11:11
+            if not day.get("slot") and want in (DAILY_SLOT, MIDDAY_SLOT):
+                expected = "full" if want == DAILY_SLOT else "midday"
+                if day.get("cycle") == expected:
+                    return True
+    return False
+
+
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
             cycle="full", usd_egp=None, now=None, slot=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
@@ -385,14 +413,10 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         state = state_mod.load(mode) or broker.new_state(today)
     days_key = {"full": "days", "midday": "midday_days"}.get(cycle, "intraday_days")
 
-    # 0) منع التنفيذ المكرر. الكاملة والمنتصف مرة واحدة لكل يوم، ودورات النهار
-    #    (intraday) مرة واحدة لكل خانة زمنية slot في اليوم، فلا دورتان على نفس الخانة.
+    # 0) منع التنفيذ المكرر. الخانة الزمنية تُحسب مرة واحدة في اليوم مهما كان
+    #    السجل اللي كتب فيها (اليومي أو منتصف اليوم أو دورة النهار).
     if not force:
-        same_day = [day for day in state.get(days_key, []) if day.get("date") == today]
-        if cycle == "intraday":
-            duplicate = any((day.get("slot") or "") == (slot or "") for day in same_day)
-        else:
-            duplicate = bool(same_day)
+        duplicate = _slot_already_ran(state, today, cycle, slot)
         if duplicate:
             return {
                 "skipped": True,
