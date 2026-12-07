@@ -13,11 +13,11 @@
     },
     "global": {
       "cash": 5399.4,
-      "equity": 5988.75
+      "equity": 5980.37
     },
     "crypto": {
       "cash": 2488.975556687252,
-      "equity": 3828.92
+      "equity": 3830.84
     }
   },
   "positions": [
@@ -6059,7 +6059,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 46424.98
+    "last_price": 46380.73
   },
   "intraday_closed": [
     {
@@ -20727,29 +20727,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-07T14:28:06+00:00",
+    "as_of": "2026-12-07T14:47:57+00:00",
     "prices": {
       "HRHO.CA": 27.3,
       "OCDI.CA": 25.47,
-      "^NDX": 26895.386719,
-      "NEARUSDT": 2.7431,
-      "DOTUSDT": 0.5114,
-      "ALGOUSDT": 0.11214,
+      "^NDX": 26512.710938,
+      "NEARUSDT": 2.7251,
+      "DOTUSDT": 0.5119,
+      "ALGOUSDT": 0.11116,
       "BNBUSDT": 449.64,
-      "CRVUSDT": 0.1272,
+      "CRVUSDT": 0.1286,
       "FARTCOINUSDT": 0.06137,
-      "FILUSDT": 0.4053,
-      "LIGHTERUSDT": 1.889,
-      "MANTLEUSDT": 0.2765,
-      "MORPHOUSDT": 1.2073,
-      "TRUMPUSDT": 0.734,
-      "WLFIUSDT": 0.00753,
-      "ZROUSDT": 0.6792,
-      "AAVEUSDT": 83.69,
-      "ADAUSDT": 0.12904,
-      "AVAXUSDT": 5.595,
-      "BCHUSDT": 184.39,
-      "BTCUSDT": 46424.98,
+      "FILUSDT": 0.406,
+      "LIGHTERUSDT": 1.876,
+      "MANTLEUSDT": 0.2715,
+      "MORPHOUSDT": 1.1998,
+      "TRUMPUSDT": 0.7335,
+      "WLFIUSDT": 0.00738,
+      "ZROUSDT": 0.6813,
+      "AAVEUSDT": 83.58,
+      "ADAUSDT": 0.12901,
+      "AVAXUSDT": 5.597,
+      "BCHUSDT": 184.12,
+      "BTCUSDT": 46380.73,
       "COMI.CA": 125.5,
       "ETEL.CA": 129.5,
       "SWDY.CA": 116.889999,
@@ -20799,13 +20799,13 @@
       "GRTUSDT": 0.014757,
       "SUPERUSDT": 0.09976,
       "APTUSDT": 0.3508,
-      "TIAUSDT": 0.2481,
+      "TIAUSDT": 0.2488,
       "VETUSDT": 0.004042,
       "PYTHUSDT": 0.04101,
-      "CVXUSDT": 0.827,
+      "CVXUSDT": 0.831,
       "XCNUSDT": 0.00261,
       "SEIUSDT": 0.03062,
-      "GRASSUSDT": 0.2679,
+      "GRASSUSDT": 0.267,
       "JITOSOLUSDT": 80.15,
       "CROUSDT": 0.03444,
       "SKYUSDT": 0.04578,
@@ -20817,7 +20817,7 @@
       "RLCUSDT": 0.2703,
       "ETHFIUSDT": 0.369,
       "ZKUSDT": 0.006,
-      "PENDLEUSDT": 0.9518,
+      "PENDLEUSDT": 0.9496,
       "BILLUSDT": 0.00366,
       "TOSHIUSDT": 6.5e-05,
       "NMRUSDT": 6.27,
@@ -20825,7 +20825,7 @@
       "VTHOUSDT": 0.000332,
       "REUSDT": 0.1643,
       "SENTUSDT": 0.02137,
-      "KITEUSDT": 0.09305,
+      "KITEUSDT": 0.09385,
       "METUSDT": 0.1669,
       "JTOUSDT": 0.1564,
       "DBRUSDT": 0.01335,
@@ -20845,6 +20845,32 @@
       "LCXUSDT": 0.0274,
       "SUSDT": 0.02584,
       "SKRUSDT": 0.008295
+    },
+    "dates": {
+      "HRHO.CA": null,
+      "OCDI.CA": null,
+      "^NDX": "2026-12-07",
+      "NEARUSDT": null,
+      "DOTUSDT": null,
+      "ALGOUSDT": null,
+      "CRVUSDT": null,
+      "FILUSDT": null,
+      "LIGHTERUSDT": null,
+      "MANTLEUSDT": null,
+      "MORPHOUSDT": null,
+      "TRUMPUSDT": null,
+      "WLFIUSDT": null,
+      "ZROUSDT": null,
+      "AAVEUSDT": null,
+      "ADAUSDT": null,
+      "AVAXUSDT": null,
+      "BCHUSDT": null,
+      "BTCUSDT": null,
+      "CVXUSDT": null,
+      "GRASSUSDT": null,
+      "KITEUSDT": null,
+      "PENDLEUSDT": null,
+      "TIAUSDT": null
     }
   },
   "intraday_days": [
