@@ -236,11 +236,15 @@ MODEL = {
     # 10 خبراء × 4 دفعات = 40 استدعاءً في الدورة كحد أقصى، والسقف 60.
     # v0.8.3: المزود المجاني يسمح بعدد محدود من الطلبات في الدقيقة، فنتقدم بخطوة ثابتة
     # ونعيد المحاولة عند 429 بدل إسقاط باقي الدورة.
-    "max_calls_per_run": 60,
+    # 7 ديسمبر 2026: 60 كان يمتلئ في دورة واحدة (59 استدعاءً)، فأي إعادة محاولة كانت
+    # تصطدم بسقف الميزانية وتفشل بقية الدورة. 100 مع إعادات 5xx يترك مساحة للمحاولات.
+    "max_calls_per_run": 100,
     "batch_symbols": 25,
     "min_call_interval_seconds": 5.0,
-    "rate_limit_retries": 2,
+    "rate_limit_retries": 3,
     "rate_limit_backoff_seconds": 30.0,
+    # 5xx من المزود عابر: انتظار قصير ثم إعادة، بدل إسقاط دفعة الرموز كلها.
+    "transient_backoff_seconds": 3.0,
     "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",
                          "trend", "meanrev", "volatility", "risk_expert", "skeptic"],
 }
