@@ -36,12 +36,14 @@ class TestWatchMarks(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.old_dir = config.STATE_DIR
         self.old_fetch = data.fetch_history
+        self.old_last = data.yahoo_last
         config.STATE_DIR = Path(self.tmp.name)
         self.now = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
 
     def tearDown(self):
         config.STATE_DIR = self.old_dir
         data.fetch_history = self.old_fetch
+        data.yahoo_last = self.old_last
         self.tmp.cleanup()
 
     def _load(self):
@@ -49,6 +51,7 @@ class TestWatchMarks(unittest.TestCase):
 
     def test_marks_written_on_a_quiet_tick(self):
         state_mod.save(_state(), "live")
+        data.yahoo_last = lambda symbol, timeout=20: None
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.5}]
         closed = watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
         self.assertEqual(closed, [])
@@ -61,9 +64,13 @@ class TestWatchMarks(unittest.TestCase):
     def test_missing_mark_never_guesses(self):
         state_mod.save(_state(), "live")
 
+        def no_live(symbol, timeout=20):
+            raise data.DataError("offline")
+
         def boom(symbol, days=60):
             raise data.DataError("offline")
 
+        data.yahoo_last = no_live
         data.fetch_history = boom
         watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
         live = self._load()
@@ -71,8 +78,18 @@ class TestWatchMarks(unittest.TestCase):
         self.assertAlmostEqual(live["markets"]["crypto"]["equity"], 3466.11 + 0.05 * 48000.0, places=2)
         self.assertEqual(live["markets"]["egx"]["equity"], 99976.0)
 
+    def test_intraday_price_beats_the_daily_close(self):
+        state_mod.save(_state(), "live")
+        data.yahoo_last = lambda symbol, timeout=20: 27.9
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.5}]
+        watch.manage_open_crypto({"BTCUSDT": 48000.0}, now=self.now)
+        live = self._load()
+        self.assertAlmostEqual(live["markets"]["egx"]["equity"], 83984.0 + 449.2 * 27.9, places=2)
+        self.assertAlmostEqual(live["marks"]["prices"]["HRHO.CA"], 27.9, places=6)
+
     def test_marks_do_not_change_stop_behaviour(self):
         state_mod.save(_state(), "live")
+        data.yahoo_last = lambda symbol, timeout=20: None
         data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.5}]
         closed = watch.manage_open_crypto({"BTCUSDT": 39000.0}, now=self.now)
         self.assertEqual([c["symbol"] for c in closed], ["BTCUSDT"])

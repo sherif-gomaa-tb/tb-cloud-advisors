@@ -105,10 +105,17 @@ def change_since(points, symbol, now, hours):
 
 
 def _mark_price(symbol, prices):
-    """سعر العلامة لرمز: من أسعار الفحص إن وُجد، وإلا آخر إغلاق من المصدر العام.
+    """سعر العلامة لرمز: من أسعار الفحص إن وُجد، وإلا آخر سعر داخل الجلسة، وإلا آخر إغلاق يومي.
     None يعني: لا سعر موثوق الآن، ولا نخمّن."""
     if symbol in prices:
         return prices[symbol]
+    if symbol not in data.COINBASE_MAP:
+        try:
+            live = data.yahoo_last(symbol)
+            if live and live > 0:
+                return live
+        except data.DataError:
+            pass
     try:
         history = data.fetch_history(symbol, 5)
         price = float(history[-1]["close"])

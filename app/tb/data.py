@@ -125,6 +125,26 @@ def yahoo_daily(symbol, days=60):
     return out[-days:]
 
 
+def yahoo_last(symbol, timeout=20):
+    """آخر سعر متداول داخل الجلسة من Yahoo (فاصل 5 دقائق).
+
+    v0.8.6: العلامة بين الدورات تحتاج سعراً لحظياً، لا إغلاقاً يومياً. ترجع None
+    إذا لم يوجد سعر داخل الجلسة، حتى لا يُخمَّن أي سعر."""
+    mapped = YAHOO_MAP.get(symbol, symbol)
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=5m"
+           % urllib.parse.quote(mapped))
+    payload = _http_json(url, timeout=timeout)
+    try:
+        result = payload["chart"]["result"][0]
+        closes = result["indicators"]["quote"][0]["close"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise DataError("Yahoo لم يرجع سعراً لحظياً صالحاً لهذا الرمز") from exc
+    for close in reversed(closes or []):
+        if close:
+            return float(close)
+    return None
+
+
 def fetch_history(symbol, days=60):
     try:
         return manual_csv(symbol, days)
