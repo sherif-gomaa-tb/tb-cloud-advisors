@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 100090.01
+      "equity": 100253.43
     },
     "global": {
       "cash": 5399.4,
       "equity": 5988.75
     },
     "crypto": {
-      "cash": 3466.1137748468614,
-      "equity": 3814.07
+      "cash": 3455.032279386038,
+      "equity": 3798.7848288828754
     }
   },
   "positions": [
@@ -130,36 +130,6 @@
         "trend": 1.0,
         "meanrev": 0.0,
         "volatility": 0.0
-      }
-    },
-    {
-      "id": 35,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "BNBUSDT",
-      "qty": 0.45592366784885724,
-      "entry": 442.89844000000005,
-      "stop": 466.5278713942161,
-      "target": 395.6395772115679,
-      "opened": "2026-12-06",
-      "cost": 202.12980913058638,
-      "notional": 201.92788124933705,
-      "risk_amount": 10.773217030433937,
-      "score": -0.23727272727272722,
-      "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 5.3% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 367 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.7
       }
     },
     {
@@ -1545,6 +1515,36 @@
       },
       "score": -0.4679999999999999,
       "intraday": true
+    },
+    {
+      "id": 35,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BNBUSDT",
+      "qty": 0.45592366784885724,
+      "entry": 442.89844000000005,
+      "exit": 466.7611353299132,
+      "pnl": -11.081495460823138,
+      "r": -1.0286152622302442,
+      "opened": "2026-12-06",
+      "closed": "2026-12-07",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.7
+      },
+      "score": -0.23727272727272722,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1636,6 +1636,10 @@
       "LTCUSDT": {
         "count": 1,
         "last": "2026-12-07"
+      },
+      "BNBUSDT": {
+        "count": 1,
+        "last": "2026-12-07"
       }
     }
   },
@@ -1681,7 +1685,7 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 29,
+      "votes": 30,
       "correct": 0
     },
     "trend": {
@@ -1689,7 +1693,7 @@
       "correct": 6
     },
     "volatility": {
-      "votes": 5,
+      "votes": 6,
       "correct": 5
     },
     "strat_rotation": {
@@ -3104,9 +3108,18 @@
       "candidate_score": -0.1113,
       "current_score": -0.0515,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-07",
+      "closed": 32,
+      "adopted": false,
+      "heldout": 10,
+      "candidate_score": -0.0969,
+      "current_score": -0.0515,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 31,
+  "_last_closed_count": 32,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -3345,6 +3358,16 @@
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "trend"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "BNBUSDT",
+      "side": "short",
+      "r": -1.0286152622302442,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "volatility"
       ]
     }
   ],
@@ -5855,7 +5878,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 48123.79
+    "last_price": 48422.88
   },
   "intraday_closed": [
     {
@@ -6118,6 +6141,15 @@
       "reason": "وقف الخسارة",
       "pnl": -11.93,
       "r": -1.02
+    },
+    {
+      "id": 35,
+      "date": "2026-12-07",
+      "ts": "2026-12-07T08:46:36.369044+00:00",
+      "symbol": "BNBUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -11.08,
+      "r": -1.03
     }
   ],
   "window_review": {
@@ -18918,29 +18950,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-07T08:25:19+00:00",
+    "as_of": "2026-12-07T08:46:36+00:00",
     "prices": {
-      "HRHO.CA": 27.14,
-      "OCDI.CA": 25.27,
+      "HRHO.CA": 27.49,
+      "OCDI.CA": 25.31,
       "^NDX": 26895.386719,
-      "NEARUSDT": 2.8885,
-      "DOTUSDT": 0.5219,
-      "ALGOUSDT": 0.12,
+      "NEARUSDT": 2.8803,
+      "DOTUSDT": 0.525,
+      "ALGOUSDT": 0.11693,
       "BNBUSDT": 463.54,
-      "CRVUSDT": 0.129,
-      "FARTCOINUSDT": 0.06177,
-      "FILUSDT": 0.4203,
-      "LIGHTERUSDT": 2.048,
-      "MANTLEUSDT": 0.2813,
-      "MORPHOUSDT": 1.2071,
-      "TRUMPUSDT": 0.7468,
-      "WLFIUSDT": 0.00717,
-      "ZROUSDT": 0.7056,
-      "AAVEUSDT": 86.02,
-      "ADAUSDT": 0.13085,
-      "AVAXUSDT": 5.794,
-      "BCHUSDT": 184.01,
-      "BTCUSDT": 48123.79
+      "CRVUSDT": 0.1292,
+      "FARTCOINUSDT": 0.06228,
+      "FILUSDT": 0.4225,
+      "LIGHTERUSDT": 2.065,
+      "MANTLEUSDT": 0.2817,
+      "MORPHOUSDT": 1.206,
+      "TRUMPUSDT": 0.7505,
+      "WLFIUSDT": 0.00732,
+      "ZROUSDT": 0.7094,
+      "AAVEUSDT": 86.06,
+      "ADAUSDT": 0.13171,
+      "AVAXUSDT": 5.818,
+      "BCHUSDT": 185.01,
+      "BTCUSDT": 48422.88
     }
   }
 }
