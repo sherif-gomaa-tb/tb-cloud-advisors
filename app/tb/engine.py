@@ -147,6 +147,12 @@ def _model_quality(statuses, model_opinions, advisor_ids):
 
 GATE_MIN_OPINIONS = 3
 GATE_MAX_FAILED_PCT = 20.0
+# بوابة اللجنة بقت بعتبة (موافقة صاحب الحساب عبر Main، 7 ديسمبر 2026، 23:30):
+# خبير واحد أو اثنان غايبان ما يمنعوش الدخول؛ المنع الكلي من ثلاثة خبراء صامتين
+# أو أكثر (أقل من 7 من 10 صالحين = فشل لجنة 30% أو أكثر).
+GATE_MAX_SILENT_ADVISORS = 3
+PANEL_SIZE = 10
+PANEL_DEGRADED_STREAK = 3
 
 
 MODEL_ADVISOR_IDS = frozenset(model_advisors.REMITS)
@@ -183,29 +189,28 @@ def _active_votes(decision):
     return {"all": len(active), "model": len(model)}
 
 
-def _entry_gate(quality, decisions, cycle):
-    """بوابة جودة اللجنة قبل فتح أي صفقة جديدة (موافقة المالك، 7 ديسمبر 2026، 18:38).
+def _entry_gate(quality, decisions, cycle, streak=0):
+    """بوابة جودة اللجنة قبل فتح أي صفقة جديدة (عتبة معتمدة، 7 ديسمبر 2026، 23:30).
 
-    ثلاثة شروط على الدخول فقط، ولا شيء منها على الخروج أو وقف الخسارة:
-    1) أي خبير من العشرة بلا رأي صالح في الدورة (advisor_silent).
-    2) نسبة خانات الآراء الفاشلة فوق 20% (failed_slots_gt_20).
-    3) رمز بأقل من ثلاث آراء فاعلة (opinions_lt_3).
+    على الدخول فقط، ولا شيء منها على الخروج أو وقف الخسارة:
+    1) منع كلي لو ثلاثة خبراء أو أكثر بلا رأي صالح في الدورة (أقل من 7 من 10).
+       خبير أو اثنان غايبان لا يمنعان الدخول — القرار وقتها لقاعدة الآراء لكل رمز.
+    2) رمز بأقل من ثلاث آراء فاعلة (opinions_lt_3) — زي ما هي، لكل رمز على حدة.
 
-    الشرطان الأول والثاني يُقرآن من data_quality المحسوب من الدورة نفسها، لا من
-    تقدير النموذج. الثالث يُقرأ من عدد الآراء الذي استخدمه القرار فعلاً.
+    نسبة الخانات الفاشلة لسه تُقاس وتُسجَّل كل دورة (quality_flags) عشان التدهور
+    يبان، لكنها ما بقتش تمنع لوحدها: العتبة المعتمدة هي عدد الخبراء الصامتين.
 
-    تعريف "مستشار صامت" (تأكيد Main، 7 ديسمبر 2026، 18:46): مستشار بلا رأي صالح
-    في الدورة كلها — لا "صفر آراء على هذا الرمز". القراءة الثانية تقفل كل دخول في
-    كل دورة، لأن الخبير يُسأل لكل رمز ومن حقه أن يمتنع حين لا تكفي بياناته."""
+    تعريف "مستشار صامت": مستشار بلا رأي صالح في الدورة كلها — لا "صفر آراء على
+    هذا الرمز". من حقه يمتنع حين لا تكفي بياناته."""
     q = quality or {}
-    codes = []
     silent = list(q.get("advisors_silent") or [])
+    silent_count = len(silent)
     failed_pct = float(q.get("failed_pct") or 0.0)
-    if quality is not None:
-        if silent:
-            codes.append("advisor_silent")
-        if failed_pct > GATE_MAX_FAILED_PCT:
-            codes.append("failed_slots_gt_20")
+    panel_blocked = quality is not None and silent_count >= GATE_MAX_SILENT_ADVISORS
+    quality_flags = []
+    if quality is not None and failed_pct > GATE_MAX_FAILED_PCT:
+        quality_flags.append("failed_slots_gt_20")
+    codes = ["advisor_silent"] if panel_blocked else []
     blocked = []
     for decision in decisions or []:
         if getattr(decision, "action", None) not in ("BUY", "SELL"):
@@ -223,22 +228,54 @@ def _entry_gate(quality, decisions, cycle):
         "quality_available": quality is not None,
         "codes": codes,
         "silent_advisors": silent,
+        "silent_count": silent_count,
+        "panel_size": PANEL_SIZE,
+        "max_silent_advisors": GATE_MAX_SILENT_ADVISORS,
+        "panel_blocked": panel_blocked,
+        "degraded_streak": streak,
+        "degraded_streak_threshold": PANEL_DEGRADED_STREAK,
         "failed_pct": failed_pct,
+        "quality_flags": quality_flags,
         "min_opinions": GATE_MIN_OPINIONS,
         "counts": "model_advisors_only",
         "max_failed_pct": GATE_MAX_FAILED_PCT,
         "blocked": blocked,
         "blocked_count": len(blocked),
         "note": ("" if quality is not None else
-                 "لا طبقة نموذج في هذه الدورة: الشرطان الأول والثاني غير قابلين للقياس، والثالث مطبّق"),
+                 "لا طبقة نموذج في هذه الدورة: شرط الخبراء الصامتين غير قابل للقياس، وقاعدة الآراء مطبّقة"),
     }
+
+
+def _panel_silent_streak(state, current_silent, threshold):
+    """عدد الدورات المتتالية (بما فيها الحالية) اللي فيها خبراء صامتون عند الحد أو فوقه.
+
+    البوابة ما تصحّش تتعطّل بصمت: لو اللجنة منقوصة ثلاث دورات ورا بعض، التقرير يرفعها."""
+    if current_silent < threshold:
+        return 0
+    streak = 1
+    records = []
+    for key in ("days", "midday_days", "intraday_days"):
+        for rec in state.get(key) or []:
+            if isinstance(rec, dict) and rec.get("at"):
+                records.append(rec)
+    records.sort(key=lambda rec: rec.get("at") or "", reverse=True)
+    for rec in records:
+        silent = ((rec.get("entry_gate") or {}).get("silent_advisors")) or []
+        if len(silent) >= threshold:
+            streak += 1
+        else:
+            break
+    return streak
 
 
 def _gate_reason(item, gate):
     """نص سبب المنع، بكود الشرط صريحاً في أول السطر."""
     code = item.get("code")
     if code == "advisor_silent":
-        detail = "خبير بلا رأي صالح: " + ", ".join(gate.get("silent_advisors") or [])
+        detail = "خبراء بلا رأي صالح %d من %d (الحد %d): %s" % (
+            int(gate.get("silent_count") or 0), int(gate.get("panel_size") or 10),
+            int(gate.get("max_silent_advisors") or 3),
+            ", ".join(gate.get("silent_advisors") or []) or "—")
     elif code == "failed_slots_gt_20":
         detail = "%.1f%% من خانات الآراء فشلت والحد %.0f%%" % (
             float(gate.get("failed_pct") or 0.0), GATE_MAX_FAILED_PCT)
@@ -564,10 +601,14 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     guard.latch(state, today)
     guard_blocked = apply_guard(state, decisions, today)
 
-    # 4.7) بوابة جودة اللجنة (موافقة المالك، 7 ديسمبر 2026، 18:38): لا فتح صفقة جديدة
-    # في دورة فيها خبير غايب، أو نسبة خانات فاشلة فوق 20%، أو رمز بأقل من ثلاث آراء
-    # فاعلة. الخروج والوقف تمّا في الخطوة 1 ولا يمرّان من هنا.
-    entry_gate = _entry_gate(model_status.get("quality"), decisions, cycle)
+    # 4.7) بوابة جودة اللجنة (عتبة معتمدة، 7 ديسمبر 2026، 23:30): منع كلي للدخول
+    # لو ثلاثة خبراء أو أكثر بلا رأي صالح (أقل من 7 من 10)، أو رمز بأقل من ثلاث آراء
+    # فاعلة. خبير أو اثنان غايبان ما بيمنعوش الدخول. الخروج والوقف تمّا في الخطوة 1.
+    gate_quality = model_status.get("quality")
+    gate_silent = len((gate_quality or {}).get("advisors_silent") or [])
+    entry_gate = _entry_gate(
+        gate_quality, decisions, cycle,
+        streak=_panel_silent_streak(state, gate_silent, GATE_MAX_SILENT_ADVISORS))
     gate_items = {item["symbol"]: item for item in entry_gate["blocked"]}
     for decision in decisions:
         item = gate_items.get(decision.symbol)

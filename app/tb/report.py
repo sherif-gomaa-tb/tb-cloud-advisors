@@ -292,19 +292,28 @@ def build_markdown(result):
 
     gate = result.get("entry_gate") or {}
     if gate.get("applied"):
+        silent_count = int(gate.get("silent_count") or 0)
+        panel_size = int(gate.get("panel_size") or 10)
+        max_silent = int(gate.get("max_silent_advisors") or 3)
+        failed_pct = float(gate.get("failed_pct") or 0.0)
+        max_failed = float(gate.get("max_failed_pct") or 20.0)
+        panel_state = "منعت كل دخول جديد" if gate.get("panel_blocked") else "مرّت"
+        lines.append("- بوابة جودة اللجنة: %s — خبير غايب %d من %d (الحد %d)، وخانات فاشلة %.1f%% (الحد %.0f%%)%s."
+                     % (panel_state, silent_count, panel_size, max_silent, failed_pct, max_failed,
+                        ("؛ الخبراء الغائبون: " + "، ".join(gate.get("silent_advisors") or []))
+                        if silent_count else ""))
         if gate.get("blocked_count"):
-            lines.append("- بوابة جودة اللجنة منعت %d صفقة جديدة. الشروط: %s؛ خبير غايب: %s؛ خانات فاشلة %.1f%% (الحد %.0f%%)."
-                         % (gate.get("blocked_count"),
-                            "، ".join(gate.get("codes") or []) or "opinions_lt_3",
-                            "، ".join(gate.get("silent_advisors") or []) or "لا شيء",
-                            float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))
             for item in (gate.get("blocked") or [])[:8]:
                 lines.append("- منع %s [%s]: آراء الخبراء %d من إجمالي %d."
                              % (item.get("symbol"), item.get("code"), item.get("votes") or 0,
                                 item.get("votes_all") or 0))
-        else:
-            lines.append("- بوابة جودة اللجنة: مرّت — لا خبير غايب، وخانات فاشلة %.1f%% (الحد %.0f%%)."
-                         % (float(gate.get("failed_pct") or 0.0), float(gate.get("max_failed_pct") or 20.0)))
+        if "failed_slots_gt_20" in (gate.get("quality_flags") or []):
+            lines.append("- تنبيه جودة: نسبة الخانات الفاشلة %.1f%% فوق الحد %.0f%% (ما بتمنعش لوحدها)."
+                         % (failed_pct, max_failed))
+        streak = int(gate.get("degraded_streak") or 0)
+        streak_limit = int(gate.get("degraded_streak_threshold") or 3)
+        if streak >= streak_limit:
+            lines.append("- تنبيه: اللجنة منقوصة %d دورات متتالية (الحد %d خبراء غائبين) — البوابة تمنع كل دخول جديد، ومحتاجة مراجعة." % (streak, max_silent))
     lines.append("")
 
     inactive = []
