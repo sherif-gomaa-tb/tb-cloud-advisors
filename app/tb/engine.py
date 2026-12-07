@@ -9,7 +9,7 @@ try:  # Python 3.9+
 except Exception:  # noqa: BLE001
     ZoneInfo = None
 
-from . import advisors, broker, config, controller, guard, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, state as state_mod
+from . import advisors, broker, config, controller, guard, knowledge, learning, learning_view, lessons, candidates, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
 
 
 def _days_between(start, end):
@@ -431,6 +431,13 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     if client is not None and client.available:
         advisor_ids = client.config.advisors or config.MODEL["default_advisors"]
         advisor_ids = [advisor_id for advisor_id in advisor_ids if advisor_id in model_advisors.REMITS]
+        # 7 ديسمبر 2026: الآراء على كون أسبوعي من 20 رمزاً بأعلى سيولة (زائد أي رمز
+        # فيه مركز مفتوح)، لا على الكون الكامل. اختيار الرموز لا يغيّر أي قاعدة.
+        universe_pick = universe.pick(state, today=today)
+        model_advisors.set_universe(universe_pick.get("symbols"))
+        model_status["universe"] = {key: universe_pick.get(key) for key in (
+            "week", "picked_at", "symbols", "top_symbols", "liquidity",
+            "excluded_recent", "source", "kept_for_open_positions")}
         model_opinions, statuses = model_advisors.model_opinions(client, snapshot, state, advisor_ids)
         for advisor_id, items in model_opinions.items():
             opinions[advisor_id] = items
@@ -438,6 +445,8 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         model_status["quality"] = _model_quality(statuses, model_opinions, advisor_ids)
         if isinstance(state.get("caution"), dict):
             state["caution"]["date"] = today   # تاريخ الدورة نفسها، فلا يطبَّق حذر قديم
+    else:
+        model_advisors.set_universe(None)      # بلا نموذج: لا كون محدود يبقى من دورة سابقة
 
     # 3.5) تقييم يومي لكل مستشار (قياس فقط، لا يغيّر القرار)
     scoring.update(state, snapshot, today)
@@ -568,6 +577,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
         "data_quality": model_status.get("quality"),
+        "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,
     }
     state.setdefault(days_key, []).append(day_record)

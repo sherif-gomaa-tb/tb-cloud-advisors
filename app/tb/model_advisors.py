@@ -69,21 +69,45 @@ def window_note(today=None):
 
 # كل خبير يغطي رموزه فقط. v0.8.0: عشرة خبراء عملات رقمية بدل المستشارين السبعة القدامى.
 # v0.8.2: كل خبير يغطي كل العملات الرقمية داخل مهمته (100 زوج)، والمكالمة تُقسَّم دفعات.
-CRYPTO = list(config.MARKETS["crypto"]["symbols"])
+ALL_CRYPTO = list(config.MARKETS["crypto"]["symbols"])
+
+
+def _build_symbol_map(crypto):
+    """خريطة رموز كل خبير من قائمة الرموز المعطاة."""
+    majors = [symbol for symbol in crypto if symbol in ("BTCUSDT", "ETHUSDT")]
+    alts = [symbol for symbol in crypto if symbol not in ("BTCUSDT", "ETHUSDT")]
+    return {
+        "crypto_majors": list(majors),
+        "altcoins": list(alts),
+        "technical": list(crypto),
+        "fundamental": list(crypto),
+        "macro": [symbol for symbol in ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT") if symbol in crypto],
+        "trend": list(crypto),
+        "meanrev": list(crypto),
+        "volatility": list(crypto),
+        "risk_expert": list(crypto),
+        "skeptic": list(crypto),
+    }
+
+
+CRYPTO = list(ALL_CRYPTO)
 MAJORS = [symbol for symbol in CRYPTO if symbol in ("BTCUSDT", "ETHUSDT")]
 ALTS = [symbol for symbol in CRYPTO if symbol not in ("BTCUSDT", "ETHUSDT")]
-ADVISOR_SYMBOLS = {
-    "crypto_majors": list(MAJORS),
-    "altcoins": list(ALTS),
-    "technical": list(CRYPTO),
-    "fundamental": list(CRYPTO),
-    "macro": [symbol for symbol in ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT") if symbol in CRYPTO],
-    "trend": list(CRYPTO),
-    "meanrev": list(CRYPTO),
-    "volatility": list(CRYPTO),
-    "risk_expert": list(CRYPTO),
-    "skeptic": list(CRYPTO),
-}
+ADVISOR_SYMBOLS = _build_symbol_map(CRYPTO)
+
+
+def set_universe(symbols):
+    """كون الآراء لهذه الدورة (شريف، 7 ديسمبر 2026، رسالة 74519176).
+
+    None أو قائمة فارغة أو لا رمز منها في كوننا: يرجع للكون الكامل. التصفية على
+    كون البرنامج فقط، فلا يدخل رمز لا نتعامل به."""
+    global CRYPTO, MAJORS, ALTS, ADVISOR_SYMBOLS
+    chosen = [symbol for symbol in (symbols or []) if symbol in ALL_CRYPTO]
+    CRYPTO = chosen or list(ALL_CRYPTO)
+    MAJORS = [symbol for symbol in CRYPTO if symbol in ("BTCUSDT", "ETHUSDT")]
+    ALTS = [symbol for symbol in CRYPTO if symbol not in ("BTCUSDT", "ETHUSDT")]
+    ADVISOR_SYMBOLS = _build_symbol_map(CRYPTO)
+    return ADVISOR_SYMBOLS
 
 # خبيران ينصحان بالحذر فقط (لا صوت لهما في الدرجة الصافية): يقلّلان حجم الصفقة ولا يزيدانه ولا يمنعانها.
 CAUTION_ADVISORS = ("risk_expert", "skeptic")
