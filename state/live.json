@@ -9,7 +9,7 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 100192.87
+      "equity": 100160.03
     },
     "global": {
       "cash": 5399.4,
@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3443.552559679665,
-      "equity": 3799.99
+      "equity": 3802.53
     }
   },
   "positions": [
@@ -5901,7 +5901,7 @@
     "lots": [],
     "realized_usd": 0.44814265099979234,
     "events": 13,
-    "last_price": 48380.33
+    "last_price": 48180.88
   },
   "intraday_closed": [
     {
@@ -18982,29 +18982,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-07T09:29:13+00:00",
+    "as_of": "2026-12-07T09:50:44+00:00",
     "prices": {
-      "HRHO.CA": 27.3,
-      "OCDI.CA": 25.47,
+      "HRHO.CA": 27.22,
+      "OCDI.CA": 25.49,
       "^NDX": 26895.386719,
-      "NEARUSDT": 2.8548,
-      "DOTUSDT": 0.5223,
-      "ALGOUSDT": 0.11742,
+      "NEARUSDT": 2.8544,
+      "DOTUSDT": 0.5225,
+      "ALGOUSDT": 0.1173,
       "BNBUSDT": 463.54,
-      "CRVUSDT": 0.1309,
+      "CRVUSDT": 0.1312,
       "FARTCOINUSDT": 0.0625,
-      "FILUSDT": 0.4214,
-      "LIGHTERUSDT": 2.042,
-      "MANTLEUSDT": 0.2787,
-      "MORPHOUSDT": 1.1874,
-      "TRUMPUSDT": 0.745,
-      "WLFIUSDT": 0.00752,
-      "ZROUSDT": 0.7058,
-      "AAVEUSDT": 86.07,
-      "ADAUSDT": 0.13165,
-      "AVAXUSDT": 5.825,
-      "BCHUSDT": 185.38,
-      "BTCUSDT": 48380.33
+      "FILUSDT": 0.4196,
+      "LIGHTERUSDT": 2.026,
+      "MANTLEUSDT": 0.2793,
+      "MORPHOUSDT": 1.1813,
+      "TRUMPUSDT": 0.7462,
+      "WLFIUSDT": 0.00745,
+      "ZROUSDT": 0.7025,
+      "AAVEUSDT": 85.88,
+      "ADAUSDT": 0.13215,
+      "AVAXUSDT": 5.797,
+      "BCHUSDT": 185.43,
+      "BTCUSDT": 48180.88
     }
   }
 }
