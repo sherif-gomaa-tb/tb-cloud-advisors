@@ -143,3 +143,71 @@ class TestCycleMarks(unittest.TestCase):
         stamp = st["marks"]["as_of"]
         broker.mark_markets(st, snap)
         self.assertEqual(st["marks"]["as_of"], stamp)
+
+
+class TestMarkGuard(unittest.TestCase):
+    """v0.8.8: علامة تقفز أو تأتي من إغلاق يومي قديم تُرفض ولا تحرّك رصيداً."""
+
+    def setUp(self):
+        self.saved = (data.fetch_history, data.fetch_crypto, data.tradingview_last,
+                      data.tradingview_quote, data.yahoo_last)
+        data.fetch_crypto = lambda symbols, days=60: ({}, [])
+        self.now = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
+
+    def tearDown(self):
+        (data.fetch_history, data.fetch_crypto, data.tradingview_last,
+         data.tradingview_quote, data.yahoo_last) = self.saved
+
+    def _marked(self, price=27.30):
+        st = _state()
+        st["marks"] = {"as_of": "2026-12-07T07:00:00+00:00", "prices": {"HRHO.CA": price}}
+        return st
+
+    def test_watch_rejects_a_jump_and_keeps_the_previous_mark(self):
+        st = self._marked()
+        data.tradingview_last = lambda symbol, timeout=20: 40.0
+        data.yahoo_last = lambda symbol, timeout=20: 40.0
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 40.0}]
+        watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
+        self.assertEqual(st["marks"]["prices"]["HRHO.CA"], 27.30)
+        self.assertAlmostEqual(st["markets"]["egx"]["equity"], 83984.0 + 449.2 * 27.30, places=2)
+        self.assertEqual(st["mark_rejects"][-1]["action"], "kept_previous")
+        self.assertEqual(st["mark_rejects"][-1]["symbol"], "HRHO.CA")
+
+    def test_watch_uses_the_other_source_when_the_jump_is_a_bad_quote(self):
+        st = self._marked()
+        data.tradingview_last = lambda symbol, timeout=20: 40.0
+        data.yahoo_last = lambda symbol, timeout=20: 27.4
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.4}]
+        watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
+        self.assertAlmostEqual(st["marks"]["prices"]["HRHO.CA"], 27.4, places=6)
+        self.assertEqual(st["mark_rejects"][-1]["action"], "used_alternative")
+
+    def test_a_normal_move_is_accepted_without_a_reject(self):
+        st = self._marked()
+        data.tradingview_last = lambda symbol, timeout=20: 27.9
+        data.yahoo_last = lambda symbol, timeout=20: None
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-07", "close": 27.9}]
+        watch._write_marks(st, {"BTCUSDT": 48000.0}, self.now)
+        self.assertAlmostEqual(st["marks"]["prices"]["HRHO.CA"], 27.9, places=6)
+        self.assertNotIn("mark_rejects", st)
+
+    def test_cycle_prices_egx_from_tradingview_not_the_stale_close(self):
+        data.fetch_history = lambda symbol, days=60: [{"date": "2026-12-06", "close": 26.60},
+                                                      {"date": "2026-12-07", "close": 26.60}]
+        data.tradingview_quote = lambda symbol, timeout=20: {
+            "price": 27.30, "change_pct": 2.63, "session": "out_of_session",
+            "update_mode": "delayed_streaming_900"}
+        snap = data.fetch_snapshot(days=5)
+        self.assertEqual(snap["symbols"]["HRHO.CA"]["price"], 27.30)
+        self.assertEqual(snap["symbols"]["HRHO.CA"]["price_src"], "tradingview")
+
+    def test_cycle_keeps_the_previous_mark_when_the_snapshot_price_is_rejected(self):
+        from tb import broker
+        st = self._marked()
+        data.tradingview_quote = lambda symbol, timeout=20: None
+        snap = {"symbols": {"HRHO.CA": {"price": 40.0, "price_src": "yahoo_daily"}}}
+        broker.mark_markets(st, snap)
+        self.assertEqual(st["marks"]["prices"]["HRHO.CA"], 27.30)
+        self.assertAlmostEqual(st["markets"]["egx"]["equity"], 83984.0 + 449.2 * 27.30, places=2)
+        self.assertEqual(st["mark_rejects"][-1]["action"], "kept_previous")

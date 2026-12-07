@@ -187,7 +187,122 @@ def manage_positions(state, snapshot, today):
     return closed_today
 
 
+# v0.8.8: حارس العلامات. علامة واحدة تتحرك أكثر من هذا السقف بين فحصين تُرفض،
+# يُعاد جلبها مرة واحدة من المصدر البديل، وإن بقيت شاذة يُحتفظ بالعلامة السابقة
+# ويُسجَّل الرفض. السبب: 7 ديسمبر ظهر الكتاب المصري 100,192.87 ثم 99,841.24 ثم
+# عاد، لأن الدورة سعّرته من إغلاق يومي قديم والفحص من سعر الجلسة.
+MARK_MOVE_LIMIT = {"egx": 0.10, "global": 0.10}
+MARK_REJECT_LOG_MAX = 100
+
+
+def market_of(symbol):
+    for market, spec in config.MARKETS.items():
+        if symbol in spec.get("symbols", []):
+            return market
+    return None
+
+
+def previous_mark(state, symbol):
+    """العلامة المحفوظة لهذا الرمز، أو None."""
+    marks = state.get("marks") if isinstance(state.get("marks"), dict) else {}
+    prices = marks.get("prices") if isinstance(marks.get("prices"), dict) else {}
+    try:
+        value = float(prices.get(symbol))
+    except (TypeError, ValueError):
+        return None
+    return value if value > 0 else None
+
+
+def mark_problem(state, market, symbol, price):
+    """سبب رفض العلامة، أو None إن كانت مقبولة. لا يغيّر شيئاً."""
+    try:
+        price = float(price)
+    except (TypeError, ValueError):
+        return "سعر غير صالح"
+    if price <= 0:
+        return "سعر غير صالح"
+    limit = MARK_MOVE_LIMIT.get(market)
+    prev = previous_mark(state, symbol)
+    if not limit or not prev:
+        return None
+    move = price / prev - 1.0
+    if abs(move) > limit:
+        return "قفزة %.1f%% عن العلامة السابقة %.4f" % (move * 100.0, prev)
+    return None
+
+
+def log_mark_reject(state, market, symbol, price, reason, source=None, action="kept_previous", now=None):
+    """يسجل رفض علامة في الحالة وفي سجل التشغيل. السجل مقصوص عند 100 سطر."""
+    try:
+        shown = round(float(price), 6)
+    except (TypeError, ValueError):
+        shown = None
+    entry = {
+        "ts": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        "market": market,
+        "symbol": symbol,
+        "price": shown,
+        "prev": previous_mark(state, symbol),
+        "reason": reason,
+        "source": source,
+        "action": action,
+    }
+    log = state.get("mark_rejects")
+    if not isinstance(log, list):
+        log = state["mark_rejects"] = []
+    log.append(entry)
+    del log[:-MARK_REJECT_LOG_MAX]
+    print("mark_reject %s %s %s: %s (%s)" % (market, symbol, shown, reason, action))
+    return entry
+
+
+def sanitize_marks(state, snapshot, now=None):
+    """يرفض أسعار اللقطة الشاذة قبل أن تعيد تسعير أي كتاب.
+
+    علامة مرفوضة تُستبدل بسعر المصدر البديل إن كان سليماً، وإلا بالعلامة السابقة،
+    فلا يتحرك رصيد على سعر رفضناه. يُسجَّل كل رفض."""
+    from . import data  # استيراد مؤجل: data لا يستورد broker
+
+    rejected = []
+    for symbol, entry in list((snapshot.get("symbols") or {}).items()):
+        market = market_of(symbol)
+        if market is None:
+            continue
+        price = entry.get("price")
+        problem = mark_problem(state, market, symbol, price)
+        if not problem:
+            continue
+        source = entry.get("price_src")
+        alt = None
+        if market == "egx" and source != "tradingview":
+            try:
+                quote = data.tradingview_quote(symbol)
+            except data.DataError:
+                quote = None
+            if quote and quote.get("price") and not mark_problem(state, market, symbol, quote["price"]):
+                alt = quote["price"]
+        if alt is not None:
+            entry["price"] = alt
+            entry["price_src"] = "tradingview"
+            log_mark_reject(state, market, symbol, price, problem, source=source, action="used_alternative", now=now)
+            continue
+        prev = previous_mark(state, symbol)
+        log_mark_reject(state, market, symbol, price, problem, source=source, action="kept_previous", now=now)
+        if prev:
+            entry["price"] = prev
+            entry["price_src"] = "previous_mark"
+        else:
+            snapshot["symbols"].pop(symbol, None)
+            snapshot.setdefault("errors", []).append({
+                "symbol": symbol,
+                "error": "علامة مرفوضة بلا علامة سابقة: %s" % problem,
+            })
+        rejected.append(symbol)
+    return rejected
+
+
 def mark_markets(state, snapshot):
+    sanitize_marks(state, snapshot)
     before = {market: state["markets"][market].get("equity") for market in config.MARKETS}
     for market in config.MARKETS:
         state["markets"][market]["equity"] = market_equity(state, market, snapshot)

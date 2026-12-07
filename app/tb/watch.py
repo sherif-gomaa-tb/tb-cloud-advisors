@@ -105,31 +105,57 @@ def change_since(points, symbol, now, hours):
 
 
 def _mark_price(symbol, prices):
-    """سعر العلامة لرمز: من أسعار الفحص إن وُجد، وإلا آخر سعر داخل الجلسة، وإلا آخر إغلاق يومي.
-    None يعني: لا سعر موثوق الآن، ولا نخمّن."""
+    """(سعر العلامة، مصدره) لرمز: من أسعار الفحص إن وُجد، وإلا آخر سعر داخل الجلسة، وإلا آخر إغلاق يومي.
+    (None, None) يعني: لا سعر موثوق الآن، ولا نخمّن."""
     if symbol in prices:
-        return prices[symbol]
+        return prices[symbol], "live_ticker"
     if symbol not in data.COINBASE_MAP:
         live = None
+        src = None
         # v0.8.6: أسهم البورصة المصرية من ماسح TradingView، لأن Yahoo توقف عن تحديثها.
         if symbol.upper().endswith(".CA"):
             try:
                 live = data.tradingview_last(symbol)
             except data.DataError:
                 live = None
+            if live and live > 0:
+                src = "tradingview"
         if not live or live <= 0:
             try:
                 live = data.yahoo_last(symbol)
+                src = "yahoo_last"
             except data.DataError:
                 live = None
+                src = None
         if live and live > 0:
-            return live
+            return live, src
     try:
         history = data.fetch_history(symbol, 5)
         price = float(history[-1]["close"])
-        return price if price > 0 else None
+        return (price, "daily_close") if price > 0 else (None, None)
     except (data.DataError, KeyError, IndexError, TypeError, ValueError):
-        return None
+        return None, None
+
+
+def _retry_mark(state, market, symbol, price, src, problem, now=None):
+    """علامة مرفوضة: يُعاد جلبها مرة واحدة من المصدر البديل، وإلا تُبقى العلامة السابقة.
+    لا تُكتب علامة مرفوضة في الحالة أبداً، ولا يتحرك رصيد عليها."""
+    alt = None
+    alt_src = None
+    if symbol.upper().endswith(".CA"):
+        try:
+            if src != "tradingview":
+                alt, alt_src = data.tradingview_last(symbol), "tradingview"
+            else:
+                alt, alt_src = data.yahoo_last(symbol), "yahoo_last"
+        except data.DataError:
+            alt, alt_src = None, None
+    if alt and alt > 0 and not broker.mark_problem(state, market, symbol, alt):
+        broker.log_mark_reject(state, market, symbol, price, problem, source=src, action="used_alternative", now=now)
+        return alt, alt_src
+    prev = broker.previous_mark(state, symbol)
+    broker.log_mark_reject(state, market, symbol, price, problem, source=src, action="kept_previous", now=now)
+    return prev, "previous_mark"
 
 
 def _write_marks(state, prices, now):
@@ -149,12 +175,17 @@ def _write_marks(state, prices, now):
         snap = {"symbols": {}}
         ok = True
         for position in positions:
-            price = _mark_price(position["symbol"], prices)
+            symbol = position["symbol"]
+            price, src = _mark_price(symbol, prices)
+            if price and price > 0:
+                problem = broker.mark_problem(state, market, symbol, price)
+                if problem:
+                    price, src = _retry_mark(state, market, symbol, price, src, problem, now)
             if not price or price <= 0:
                 ok = False
                 break
-            snap["symbols"][position["symbol"]] = {"price": price}
-            marked[position["symbol"]] = round(price, 6)
+            snap["symbols"][symbol] = {"price": price}
+            marked[symbol] = round(price, 6)
         if not ok:
             continue
         equity = round(broker.market_equity(state, market, snap), 2)

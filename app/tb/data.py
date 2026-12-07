@@ -172,23 +172,41 @@ def _http_post_json(url, body, timeout=20):
         raise DataError("خطأ في القراءة من المصدر: %s" % exc) from exc
 
 
-def tradingview_last(symbol, timeout=20):
-    """آخر سعر سهم مصري من ماسح TradingView العام، متأخر نحو 15 دقيقة.
+def tradingview_quote(symbol, timeout=20):
+    """سعر السهم المصري من ماسح TradingView العام مع نسبة التغير والجلسة.
 
-    v0.8.6: توقف Yahoo عن تحديث أسهم البورصة المصرية (آخر شمعة 3 ديسمبر، لا
-    يومية ولا داخل الجلسة)، فبقيت علامات الكتاب المصري على إغلاق قديم. هذا
-    المصدر يعطي سعر الجلسة الحالية. يرجع None إذا لم يوجد سعر، ولا يُخمَّن شيء."""
+    v0.8.6: توقف Yahoo عن تحديث أسهم البورصة المصرية (آخر شمعة 3 ديسمبر)، فبقيت
+    علامات الكتاب المصري على إغلاق قديم. v0.8.8: نرجع مع السعر نسبة التغير
+    واسم الجلسة، فيعرف المستدعي هل السعر داخل الجلسة أم إغلاق. يرجع None إذا لم
+    يوجد سعر، ولا يُخمَّن شيء."""
     code = symbol.split(".")[0].upper()
     payload = _http_post_json(
         TV_EGX_SCAN,
-        {"symbols": {"tickers": ["EGX:" + code], "query": {"types": []}}, "columns": ["close"]},
+        {"symbols": {"tickers": ["EGX:" + code], "query": {"types": []}},
+         "columns": ["close", "change", "current_session", "update_mode"]},
         timeout=timeout,
     )
     try:
-        price = float(payload["data"][0]["d"][0])
+        row = payload["data"][0]["d"]
+        price = float(row[0])
     except (KeyError, IndexError, TypeError, ValueError):
         return None
-    return price if price > 0 else None
+    if price <= 0:
+        return None
+    change = row[1] if len(row) > 1 else None
+    session = row[2] if len(row) > 2 else None
+    mode = row[3] if len(row) > 3 else None
+    try:
+        change = float(change) if change is not None else None
+    except (TypeError, ValueError):
+        change = None
+    return {"price": price, "change_pct": change, "session": session, "update_mode": mode}
+
+
+def tradingview_last(symbol, timeout=20):
+    """آخر سعر فقط، للتوافق مع المستدعين القدامى."""
+    quote = tradingview_quote(symbol, timeout=timeout)
+    return quote["price"] if quote else None
 
 
 def fetch_history(symbol, days=60):
@@ -265,11 +283,26 @@ def fetch_snapshot(days=60):
                 except DataError as exc:
                     snapshot["errors"].append({"symbol": symbol, "error": str(exc)})
                     continue
+            price = history[-1]["close"]
+            price_src = "yahoo_daily"
+            # v0.8.8: أسهم البورصة المصرية تُسعَّر من ماسح TradingView، لا من آخر
+            # إغلاق يومي في Yahoo. قبل هذا كانت الدورة تعيد تسعير الكتاب المصري
+            # على إغلاق الجلسة السابقة، والفحص التالي يعيده لسعر الجلسة، فيتحرك
+            # الرصيد 351 جنيهاً ذهاباً وإياباً بلا حركة سوق.
+            if symbol.upper().endswith(".CA"):
+                try:
+                    quote = tradingview_quote(symbol)
+                except DataError:
+                    quote = None
+                if quote and quote.get("price"):
+                    price = quote["price"]
+                    price_src = "tradingview"
             snapshot["symbols"][symbol] = {
                 "history": history,
-                "price": history[-1]["close"],
+                "price": price,
                 "prev_close": history[-2]["close"] if len(history) > 1 else history[-1]["close"],
                 "source": "public",
+                "price_src": price_src,
             }
     if not snapshot["symbols"]:
         raise DataError("تعذر جلب أي بيانات سوق من المصادر العامة")
