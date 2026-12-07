@@ -2,9 +2,22 @@
 import json, os, subprocess, sys, datetime
 cycle = os.environ.get("INPUT_CYCLE") or ""
 sched = os.environ.get("SCHED") or ""
+slot = None
 if os.environ.get("EVENT") == "schedule":
-    cycle = "midday" if sched.startswith("11 ") else "daily"
-if cycle not in ("daily", "midday"):
+    # 7 ديسمبر 2026: عشر دورات في اليوم. 17:07Z هي الدورة الكاملة المسائية،
+    # 11:11Z دورة المنتصف، وأي خانة أخرى تصبح دورة نهار بخانتها الزمنية.
+    fields = sched.split()
+    if sched.startswith("17 "):
+        cycle = "daily"
+    elif sched.startswith("11 "):
+        cycle = "midday"
+    else:
+        cycle = "intraday"
+        if len(fields) >= 2 and fields[0].isdigit() and fields[1].isdigit():
+            slot = "%02d:%02d" % (int(fields[1]), int(fields[0]))
+        else:
+            slot = "intraday"
+if cycle not in ("daily", "midday", "intraday"):
     cycle = "daily"
 if not os.environ.get("TB_MODEL_API_KEY"):
     for k in ("TB_MODEL_API_KEY", "TB_MODEL_BASE_URL", "TB_MODEL_NAME"):
@@ -20,7 +33,12 @@ if dry:
     os.environ["TB_REPORT_DIR"] = tmp + "/reports"
 os.environ["TB_GUI"] = "1"
 os.environ["PYTHONUTF8"] = "1"
-p = subprocess.run([sys.executable, "-X", "utf8", "run.py", cycle] + (["--force"] if cycle == "daily" and (dry or os.environ.get("FORCE") == "true") else []), cwd="app", capture_output=True, text=True, encoding="utf-8")
+args = [sys.executable, "-X", "utf8", "run.py", cycle]
+if cycle == "intraday":
+    args += ["--slot", slot or "intraday"]
+if cycle == "daily" and (dry or os.environ.get("FORCE") == "true"):
+    args += ["--force"]
+p = subprocess.run(args, cwd="app", capture_output=True, text=True, encoding="utf-8")
 out = p.stdout + p.stderr
 print(out[-3000:])
 summ = None
@@ -31,6 +49,7 @@ status = {
     "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
     "paper_only": True,
     "cycle": cycle,
+    "slot": slot,
     "dry_run_state_not_saved": dry,
     "exit_code": p.returncode,
     "run_at_utc": datetime.datetime.utcnow().isoformat() + "Z",

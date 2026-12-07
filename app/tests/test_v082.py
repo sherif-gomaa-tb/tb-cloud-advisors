@@ -72,7 +72,7 @@ class TestRulesUnchanged(unittest.TestCase):
         self.assertEqual(config.MARKET_LIMITS["egx"]["max_exposure_pct"], 0.40)
         self.assertEqual(config.DISCIPLINE["max_new_positions_per_day"], 15)
         self.assertEqual(config.DECISION["min_net_score"], 0.20)
-        self.assertEqual(config.DECISION["min_agreement"], 0.40)
+        self.assertEqual(config.DECISION["min_agreement"], 0.51)  # 7 Dec: a 50/50 split is not a signal
         self.assertEqual(config.DECISION["min_votes"], 2)
         self.assertEqual(config.MARKETS["crypto"]["capital"], 4000.0)
 

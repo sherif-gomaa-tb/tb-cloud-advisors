@@ -35,7 +35,10 @@ def update_from_trade(state, trade):
         aligned = 1 if stance_sign == side_sign else -1
         bucket = stats.setdefault(advisor, {"votes": 0, "correct": 0})
         bucket["votes"] += 1
-        if aligned > 0 and trade.get("pnl", 0.0) > 0:
+        # 7 ديسمبر 2026: التصحيح يُقاس على اتجاه السعر المحقق، لا على ربح الصفقة.
+        # المستشار الذي خالف اتجاه الصفقة وكان محقاً (السعر تحرك عكس الصفقة) يُحسب صحيحاً.
+        pnl = trade.get("pnl", 0.0)
+        if (aligned > 0 and pnl > 0) or (aligned < 0 and pnl < 0):
             bucket["correct"] += 1
         current = weights.get(advisor, 1.0)
         updated = current * math.exp(eta * aligned * reward)

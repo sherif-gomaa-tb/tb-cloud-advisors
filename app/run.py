@@ -74,7 +74,7 @@ def _extra_summary(state, today, decisions):
 def _summary_from_existing(result):
     """يعيد بناء ملخص اليوم من السجل المحفوظ، عند تخطي دورة مكررة."""
     state = result.get("state") or {}
-    days_key = "midday_days" if result.get("cycle") == "midday" else "days"
+    days_key = {"midday": "midday_days", "intraday": "intraday_days"}.get(result.get("cycle"), "days")
     day = next((d for d in reversed(state.get(days_key, [])) if d.get("date") == result.get("date")), None)
     if not day:
         return None
@@ -166,7 +166,13 @@ def _client():
 
 
 def _report_path(result):
-    stamp = result["date"] if result.get("cycle") != "midday" else "%s-midday" % result["date"]
+    cycle = result.get("cycle")
+    if cycle == "midday":
+        stamp = "%s-midday" % result["date"]
+    elif cycle == "intraday":
+        stamp = "%s-%s" % (result["date"], (result.get("slot") or "intraday").replace(":", ""))
+    else:
+        stamp = result["date"]
     return config.REPORT_DIR / result.get("mode", "live") / ("%s.md" % stamp)
 
 
@@ -185,6 +191,26 @@ def cmd_midday(args):
     with state_mod.lock("live"):
         result = engine.run_day(snapshot, today=args.date or date.today().isoformat(),
                                 mode="live", force=args.force, client=client, cycle="midday")
+    _print_summary(result)
+    return 0
+
+
+def cmd_intraday(args):
+    """دورة نهار: العملات الرقمية والبورصة المصرية، خانة زمنية واحدة لكل تشغيل.
+
+    نفس الإشارات ونفس قواعد المخاطر ونفس سقف التعرض؛ الفرق الوحيد هو موعد التشغيل.
+    بوابة ساعات السوق تمنع أي قرار على سوق خارج نافذته، كما في دورة المنتصف."""
+    client = _client()
+    try:
+        snapshot = data.fetch_snapshot()
+        print("تم جلب بيانات السوق لدورة النهار %s." % args.slot)
+    except data.DataError as exc:
+        print("تعذر جلب البيانات الحية: %s" % exc)
+        return 2
+    with state_mod.lock("live"):
+        result = engine.run_day(snapshot, today=args.date or date.today().isoformat(),
+                                mode="live", force=args.force, client=client,
+                                cycle="intraday", slot=args.slot)
     _print_summary(result)
     return 0
 
@@ -362,6 +388,12 @@ def main(argv=None):
     midday.add_argument("--date", help="تاريخ الدورة بصيغة YYYY-MM-DD")
     midday.add_argument("--force", action="store_true")
     midday.set_defaults(func=cmd_midday)
+
+    intraday = sub.add_parser("intraday", help="دورة نهار: العملات الرقمية والبورصة المصرية")
+    intraday.add_argument("--date", help="تاريخ الدورة بصيغة YYYY-MM-DD")
+    intraday.add_argument("--slot", required=True, help="خانة الدورة الزمنية بالتوقيت العالمي، مثل 07:00")
+    intraday.add_argument("--force", action="store_true")
+    intraday.set_defaults(func=cmd_intraday)
 
     chat_cmd = sub.add_parser("chat", help="سؤال واحد لمستشار المحادثة")
     chat_cmd.add_argument("--question", required=True, help="نص السؤال بالعربية")

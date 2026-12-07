@@ -201,7 +201,7 @@ def apply_guard(state, decisions, today=""):
 
 
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
-            cycle="full", usd_egp=None, now=None):
+            cycle="full", usd_egp=None, now=None, slot=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.
 
     الدورتان تتعايشان: لكل منهما سجل أيام مستقل، ونسخة ما قبل اليوم (لإعادة التشغيل)
@@ -209,19 +209,28 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     today = today or date.today().isoformat()
     if state is None:
         state = state_mod.load(mode) or broker.new_state(today)
-    days_key = "days" if cycle == "full" else "midday_days"
+    days_key = {"full": "days", "midday": "midday_days"}.get(cycle, "intraday_days")
 
-    # 0) منع التنفيذ المكرر لنفس اليوم (لكل نوع دورة سجله)
-    if not force and any(day.get("date") == today for day in state.get(days_key, [])):
-        return {
-            "skipped": True,
-            "date": today,
-            "state": state,
-            "snapshot": snapshot,
-            "mode": mode,
-            "cycle": cycle,
-            "reason": "تم تشغيل هذه الدورة اليوم بالفعل. استخدم --force لإعادة التشغيل.",
-        }
+    # 0) منع التنفيذ المكرر. الكاملة والمنتصف مرة واحدة لكل يوم، ودورات النهار
+    #    (intraday) مرة واحدة لكل خانة زمنية slot في اليوم، فلا دورتان على نفس الخانة.
+    if not force:
+        same_day = [day for day in state.get(days_key, []) if day.get("date") == today]
+        if cycle == "intraday":
+            duplicate = any((day.get("slot") or "") == (slot or "") for day in same_day)
+        else:
+            duplicate = bool(same_day)
+        if duplicate:
+            return {
+                "skipped": True,
+                "date": today,
+                "state": state,
+                "snapshot": snapshot,
+                "mode": mode,
+                "cycle": cycle,
+                "slot": slot,
+                "reason": "تم تشغيل هذه الدورة بالفعل (%s). استخدم --force لإعادة التشغيل." % (
+                    slot or "اليوم"),
+            }
 
     # 0.2) إعادة التشغيل الصريحة للدورة الكاملة: العودة إلى حالة ما قبل اليوم
     if force and cycle == "full":
@@ -319,7 +328,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     for name in config.MARKETS:
         if name not in cycle_markets:
             market_open[name] = False
-            windows[name] = "خارج دورة %s" % ("منتصف اليوم" if cycle == "midday" else "المساء")
+            windows[name] = "خارج دورة %s" % config.CYCLE_LABELS.get(cycle, "المساء")
             continue
         allowed, label = market_window(name, now_local)
         market_open[name] = allowed
@@ -368,6 +377,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "date": today,
         "mode": mode,
         "cycle": cycle,
+        "slot": slot,
         "source": snapshot.get("source", "unknown"),
         "equity_by_currency": {code: round(value, 2) for code, value in by_currency.items()},
         "closed": closed_today,
@@ -399,6 +409,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "date": today,
         "mode": mode,
         "cycle": cycle,
+        "slot": slot,
         "snapshot": snapshot,
         "state": state,
         "opinions": opinions,

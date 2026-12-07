@@ -310,7 +310,7 @@ class TestV072Limits(unittest.TestCase):
         self.assertEqual(config.RISK["max_exposure_pct"], 1.0)
         self.assertEqual(config.RISK["max_position_pct"], 0.12)
         self.assertEqual(config.DECISION["min_net_score"], 0.20)
-        self.assertEqual(config.DECISION["min_agreement"], 0.40)
+        self.assertEqual(config.DECISION["min_agreement"], 0.51)  # 7 Dec: a 50/50 split is not a signal
         self.assertEqual(config.DISCIPLINE["max_consecutive_losses"], 2)
         self.assertEqual(config.DISCIPLINE["halt_drawdown_pct"], 0.08)
         total = sum(len(m["symbols"]) for m in config.MARKETS.values())
