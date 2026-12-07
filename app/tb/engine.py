@@ -74,6 +74,43 @@ def mark_stale(snapshot, today):
     return stale
 
 
+def _model_quality(statuses, model_opinions, advisor_ids):
+    """v0.9.0: جودة آراء الدورة — كم خانة رأي فشلت، ومن لم يشارك، وأقل عدد آراء على رمز.
+
+    لا يغيّر أي قرار ولا يوقف دخولاً. يُسجَّل فقط، حتى لا تبدو دورة عملت بلجنة ناقصة
+    مثل دورة كاملة: في دورة 12:30Z يوم 7 ديسمبر فشل 23 استدعاءً من 50، ولم يكن في
+    السجل ما يقول ذلك بجانب الصفقات الخمس التي فُتحت."""
+    rows = [row for row in (statuses or []) if row.get("advisor")]
+    ok = [row for row in rows if row.get("ok")]
+    failed = [row for row in rows if not row.get("ok")]
+    provider = [row for row in failed if "HTTP" in str(row.get("error") or "") or "المزود" in str(row.get("error") or "")]
+    no_data = [row for row in failed if "بيانات غير كافية" in str(row.get("error") or "")]
+    silent = [advisor_id for advisor_id in (advisor_ids or [])
+              if not any(row.get("ok") and row.get("advisor") == advisor_id for row in rows)]
+    per_symbol = {}
+    for items in (model_opinions or {}).values():
+        for opinion in items:
+            if getattr(opinion, "stance", 0.0):
+                per_symbol[opinion.symbol] = per_symbol.get(opinion.symbol, 0) + 1
+    counts = sorted(per_symbol.values())
+    slots = len(rows)
+    failed_pct = round(100.0 * len(failed) / slots, 1) if slots else 0.0
+    return {
+        "slots": slots,
+        "ok": len(ok),
+        "failed": len(failed),
+        "failed_pct": failed_pct,
+        "failed_provider": len(provider),
+        "failed_no_data": len(no_data),
+        "advisors": len(advisor_ids or []),
+        "advisors_silent": silent,
+        "symbols_voted": len(counts),
+        "min_opinions": counts[0] if counts else 0,
+        "median_opinions": counts[len(counts) // 2] if counts else 0,
+        "reduced_panel": bool(silent) or failed_pct >= 20.0,
+    }
+
+
 def _model_status(client):
     if client is None:
         return {"configured": False, "advisors": [], "calls": 0, "errors": [], "controller": None,
@@ -286,6 +323,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         for advisor_id, items in model_opinions.items():
             opinions[advisor_id] = items
         model_status["advisors"] = statuses
+        model_status["quality"] = _model_quality(statuses, model_opinions, advisor_ids)
         if isinstance(state.get("caution"), dict):
             state["caution"]["date"] = today   # تاريخ الدورة نفسها، فلا يطبَّق حذر قديم
 
@@ -397,6 +435,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "cycle_markets": list(cycle_markets),
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
+        "data_quality": model_status.get("quality"),
     }
     state.setdefault(days_key, []).append(day_record)
     if cycle == "full":

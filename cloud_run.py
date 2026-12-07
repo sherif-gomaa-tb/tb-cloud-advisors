@@ -55,7 +55,7 @@ status = {
     "run_at_utc": datetime.datetime.utcnow().isoformat() + "Z",
     "event": os.environ.get("EVENT"),
     "ai_key_present": bool(os.environ.get("TB_MODEL_API_KEY")),
-    "summary": {k: summ.get(k) for k in ("date", "mode", "actions", "executed", "closed", "equity", "model_configured", "model_calls", "model_errors", "model_rate_limited", "closed_total", "win_rate", "active_lessons", "version")} if summ else None,
+    "summary": {k: summ.get(k) for k in ("date", "mode", "actions", "executed", "closed", "equity", "model_configured", "model_calls", "model_errors", "model_rate_limited", "model_quality", "closed_total", "win_rate", "active_lessons", "version")} if summ else None,
 }
 os.makedirs("status", exist_ok=True)
 json.dump(status, open("status/latest.json", "w"), ensure_ascii=False, indent=1)

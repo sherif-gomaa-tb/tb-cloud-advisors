@@ -264,6 +264,16 @@ def build_markdown(result):
         failed = [row for row in status.get("advisors", []) if not row.get("ok")]
         lines.append("- آراء ناجحة من النموذج: %d، ومحاولات فاشلة: %d." % (len(ok), len(failed)))
         lines.append("- عدد استدعاءات النموذج: %d." % status.get("calls", 0))
+        quality = status.get("quality") or {}
+        if quality:
+            lines.append("- جودة اللجنة: %d من %d خانة رأي فشلت (%.1f%%)، منها %d من المزود و%d بلا بيانات كافية؛ %d من %d خبيراً بلا رأي صالح؛ أقل عدد آراء على رمز %d (الوسيط %d)."
+                         % (quality.get("failed", 0), quality.get("slots", 0), quality.get("failed_pct", 0.0),
+                            quality.get("failed_provider", 0), quality.get("failed_no_data", 0),
+                            len(quality.get("advisors_silent") or []), quality.get("advisors", 0),
+                            quality.get("min_opinions", 0), quality.get("median_opinions", 0)))
+            if quality.get("reduced_panel"):
+                lines.append("- لجنة ناقصة في هذه الدورة (%s). الدورة لم توقف الدخول؛ إيقافه عند نقص الآراء قاعدة للمالك لم تُقرَّر بعد."
+                             % ("، ".join(quality.get("advisors_silent") or []) or "أقل من كامل العدد"))
         controller_status = status.get("controller") or {}
         if controller_status.get("used"):
             lines.append("- القرار النهائي من مدير النموذج بعد اجتياز التحقق.")
