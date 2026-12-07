@@ -31,6 +31,13 @@ class RateLimitError(ModelError):
     """المزود طلب التمهل (HTTP 429). يوقف باقي استدعاءات هذا التشغيل ويعود البرنامج للقواعد."""
 
 
+class TransientError(ModelError):
+    """المزود غير متاح مؤقتاً (5xx). يُعاد الطلب بعد انتظار بدل إسقاط الدفعة كلها.
+
+    7 ديسمبر 2026: 45 استدعاءً من 59 رجع HTTP 503 من مزود النموذج، وكل 503 كان
+    يُعامل كخطأ نهائي، فتسقط دفعة الـ25 رمزاً كاملة من غير محاولة ثانية."""
+
+
 @dataclass
 class ModelConfig:
     api_key: Optional[str] = None
@@ -78,6 +85,8 @@ def _http_transport(url, headers, payload, timeout):
     except urllib.error.HTTPError as exc:
         if exc.code == 429:
             raise RateLimitError("المزود طلب التمهل (HTTP 429): حد الاستخدام المجاني أو معدل الطلبات") from exc
+        if 500 <= exc.code < 600:
+            raise TransientError("المزود غير متاح مؤقتاً (HTTP %s)" % exc.code) from exc
         raise ModelError("المزود رفض الطلب (HTTP %s)" % exc.code) from exc
     except urllib.error.URLError as exc:
         raise ModelError("تعذر الوصول إلى المزود: %s" % exc) from exc
@@ -173,12 +182,16 @@ class ModelClient:
             try:
                 response = self._transport(url, headers, payload, self.config.timeout)
                 break
-            except RateLimitError:
+            except (RateLimitError, TransientError) as exc:
                 if attempt + 1 < attempts:
-                    if backoff > 0:
-                        self._sleep(backoff * (attempt + 1))
+                    wait = backoff
+                    if isinstance(exc, TransientError):
+                        wait = float(config.MODEL.get("transient_backoff_seconds") or backoff)
+                    if wait > 0:
+                        self._sleep(wait * (attempt + 1))
                     continue
-                self.rate_limited = True
+                if isinstance(exc, RateLimitError):
+                    self.rate_limited = True
                 raise
             except TimeoutError as exc:
                 # v0.8.7: أي مهلة من النقل تُحوَّل إلى ModelError حتى يكمل المحرك بالقواعد فقط.

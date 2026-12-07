@@ -92,6 +92,11 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         for opinion in items:
             if getattr(opinion, "stance", 0.0):
                 per_symbol[opinion.symbol] = per_symbol.get(opinion.symbol, 0) + 1
+    samples = []
+    for row in failed:
+        text = str(row.get("error") or "").strip()
+        if text and text not in samples:
+            samples.append(text)
     counts = sorted(per_symbol.values())
     by_symbol = dict(sorted(per_symbol.items(), key=lambda kv: kv[1]))
     slots = len(rows)
@@ -103,6 +108,7 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         "failed_pct": failed_pct,
         "failed_provider": len(provider),
         "failed_no_data": len(no_data),
+        "error_samples": samples[:5],
         "advisors": len(advisor_ids or []),
         "advisors_silent": silent,
         "symbols_voted": len(counts),

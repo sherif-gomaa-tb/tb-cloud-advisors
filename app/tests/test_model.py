@@ -280,6 +280,46 @@ class TestRateLimit(unittest.TestCase):
         self.assertTrue(result["decisions"])      # التشغيل اكتمل بالقواعد
         self.assertTrue(result["model_status"]["errors"])
 
+    def test_503_is_retried_and_does_not_stop_the_run(self):
+        """7 ديسمبر 2026: المزود رجّع 503 في 45 استدعاءً من 59، وكل واحد أسقط دفعة رموز كاملة.
+
+        الآن 503 عابر: يُعاد الطلب بعد انتظار، والتشغيل يكمل."""
+        saved = config.MODEL.get("transient_backoff_seconds")
+        config.MODEL["transient_backoff_seconds"] = 0
+        try:
+            payload = {"choices": [{"message": {"content": json.dumps({"advisor": "technical", "opinions": []})}}]}
+            calls = []
+
+            def transport(url, headers, body, timeout):
+                calls.append(1)
+                if len(calls) == 1:
+                    raise model.TransientError("المزود غير متاح مؤقتاً (HTTP 503)")
+                return payload
+
+            client = model.ModelClient(model.ModelConfig(api_key="k", model="m"), transport=transport)
+            self.assertEqual(client.complete_json("s", "u"), {"advisor": "technical", "opinions": []})
+            self.assertEqual(len(calls), 2)
+            self.assertFalse(client.rate_limited)
+            self.assertEqual(client.failures, [])
+        finally:
+            config.MODEL["transient_backoff_seconds"] = saved
+
+    def test_http_503_maps_to_transient_error(self):
+        import io
+        import urllib.error
+        import urllib.request
+        original = urllib.request.urlopen
+
+        def boom(*args, **kwargs):
+            raise urllib.error.HTTPError("https://x.invalid", 503, "Unavailable", {}, io.BytesIO(b""))
+
+        urllib.request.urlopen = boom
+        try:
+            with self.assertRaises(model.TransientError):
+                model._http_transport("https://x.invalid", {}, {}, 1)
+        finally:
+            urllib.request.urlopen = original
+
     def test_http_429_maps_to_rate_limit_error(self):
         import io
         import urllib.error
