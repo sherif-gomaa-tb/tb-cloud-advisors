@@ -16,8 +16,8 @@
       "equity": 5979.09
     },
     "crypto": {
-      "cash": 2601.4357565074456,
-      "equity": 3838.02
+      "cash": 2624.732348644076,
+      "equity": 3844.383547370847
     }
   },
   "positions": [
@@ -184,36 +184,6 @@
         "egx": 1.0,
         "strat_meanrev": -0.5,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 40,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "LIGHTERUSDT",
-      "qty": 67.02279774655352,
-      "entry": 2.1919035,
-      "stop": 2.3672557800000003,
-      "target": 1.84119894,
-      "opened": "2026-12-06",
-      "cost": 147.05441246542324,
-      "notional": 146.90750496046277,
-      "risk_amount": 11.752600396837023,
-      "score": -0.23727272727272722,
-      "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 245 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.7
       }
     },
     {
@@ -1695,6 +1665,36 @@
       },
       "score": 0.48913043478260876,
       "intraday": true
+    },
+    {
+      "id": 40,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "LIGHTERUSDT",
+      "qty": 67.02279774655352,
+      "entry": 2.1919035,
+      "exit": 1.8421195394699998,
+      "pnl": 23.2965921366302,
+      "r": 1.982250000000001,
+      "opened": "2026-12-06",
+      "closed": "2026-12-08",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.7
+      },
+      "score": -0.23727272727272722,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1839,7 +1839,7 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 32,
+      "votes": 33,
       "correct": 1
     },
     "trend": {
@@ -1847,8 +1847,8 @@
       "correct": 6
     },
     "volatility": {
-      "votes": 7,
-      "correct": 5
+      "votes": 8,
+      "correct": 6
     },
     "strat_rotation": {
       "votes": 4,
@@ -3716,9 +3716,18 @@
       "candidate_score": -0.0783,
       "current_score": -0.0468,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-08",
+      "closed": 35,
+      "adopted": false,
+      "heldout": 11,
+      "candidate_score": -0.0364,
+      "current_score": -0.0468,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 34,
+  "_last_closed_count": 35,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -6460,11 +6469,16 @@
         "level": -0.01,
         "price": 46938.0582,
         "qty": 0.000213046734004007
+      },
+      {
+        "level": -0.01,
+        "price": 46938.0582,
+        "qty": 0.000213046734004007
       }
     ],
     "realized_usd": 0.44814265099979234,
-    "events": 14,
-    "last_price": 46964.53
+    "events": 15,
+    "last_price": 46864.72
   },
   "intraday_closed": [
     {
@@ -6754,6 +6768,15 @@
       "reason": "وقف الخسارة",
       "pnl": -10.09,
       "r": -1.03
+    },
+    {
+      "id": 40,
+      "date": "2026-12-08",
+      "ts": "2026-12-08T01:31:41.474592+00:00",
+      "symbol": "LIGHTERUSDT",
+      "reason": "الهدف",
+      "pnl": 23.3,
+      "r": 1.98
     }
   ],
   "window_review": {
@@ -29155,29 +29178,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-08T01:20:25+00:00",
+    "as_of": "2026-12-08T01:31:41+00:00",
     "prices": {
       "HRHO.CA": 27.3,
       "OCDI.CA": 25.47,
       "^NDX": 26454.183594,
-      "NEARUSDT": 2.9022,
-      "DOTUSDT": 0.5286,
+      "NEARUSDT": 2.8919,
+      "DOTUSDT": 0.5275,
       "ALGOUSDT": 0.11013,
       "BNBUSDT": 451.34,
-      "CRVUSDT": 0.1281,
+      "CRVUSDT": 0.1276,
       "FARTCOINUSDT": 0.06176,
-      "FILUSDT": 0.4021,
+      "FILUSDT": 0.401,
       "LIGHTERUSDT": 1.851,
-      "MANTLEUSDT": 0.2606,
-      "MORPHOUSDT": 1.2949,
-      "TRUMPUSDT": 0.7485,
-      "WLFIUSDT": 0.00736,
-      "ZROUSDT": 0.6562,
-      "AAVEUSDT": 85.3,
-      "ADAUSDT": 0.12843,
-      "AVAXUSDT": 5.579,
-      "BCHUSDT": 185.2,
-      "BTCUSDT": 46964.53,
+      "MANTLEUSDT": 0.26,
+      "MORPHOUSDT": 1.2916,
+      "TRUMPUSDT": 0.7486,
+      "WLFIUSDT": 0.00733,
+      "ZROUSDT": 0.6502,
+      "AAVEUSDT": 85.26,
+      "ADAUSDT": 0.12807,
+      "AVAXUSDT": 5.575,
+      "BCHUSDT": 183.82,
+      "BTCUSDT": 46864.72,
       "COMI.CA": 126.89,
       "ETEL.CA": 132.7,
       "SWDY.CA": 116.86,
@@ -29227,13 +29250,13 @@
       "GRTUSDT": 0.014896,
       "SUPERUSDT": 0.10026,
       "APTUSDT": 0.358,
-      "TIAUSDT": 0.2494,
+      "TIAUSDT": 0.2491,
       "VETUSDT": 0.004054,
       "PYTHUSDT": 0.04107,
       "CVXUSDT": 0.85,
       "XCNUSDT": 0.002627,
       "SEIUSDT": 0.03104,
-      "GRASSUSDT": 0.2708,
+      "GRASSUSDT": 0.272,
       "JITOSOLUSDT": 78.34,
       "CROUSDT": 0.03471,
       "SKYUSDT": 0.04511,
@@ -29245,7 +29268,7 @@
       "RLCUSDT": 0.2749,
       "ETHFIUSDT": 0.366,
       "ZKUSDT": 0.006337,
-      "PENDLEUSDT": 0.9297,
+      "PENDLEUSDT": 0.9315,
       "BILLUSDT": 0.00372,
       "TOSHIUSDT": 6.4e-05,
       "NMRUSDT": 6.25,
@@ -29253,7 +29276,7 @@
       "VTHOUSDT": 0.000333,
       "REUSDT": 0.1685,
       "SENTUSDT": 0.02173,
-      "KITEUSDT": 0.09535,
+      "KITEUSDT": 0.09585,
       "METUSDT": 0.1615,
       "JTOUSDT": 0.1588,
       "DBRUSDT": 0.0131,
