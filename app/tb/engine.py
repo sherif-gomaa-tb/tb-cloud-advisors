@@ -681,6 +681,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         # v0.8.2: مع 100 عملة يُحفظ في الحالة كل قرار شراء/بيع، وأعلى 10 قرارات انتظار درجةً فقط،
         # مع عدّادات كاملة. الجدول الكامل يبقى في تقرير الدورة نفسه، فالحالة لا تتضخم كل 15 دقيقة.
         "decisions": [_decision_row(d) for d in _kept_decisions(decisions)],
+        # 8 Dec 2026 (Main, approved): كل قرار يُسجَّل بسبب مختصر، لا أعلى 10 فقط،
+        # حتى يكون توزيع أسباب الرفض كاملاً على كل الرموز. تسجيل فقط، لا يغيّر أي قرار.
+        "decision_log": [_decision_row(d) for d in decisions],
         "decision_counts": _decision_counts(decisions),
         "missing": [item["symbol"] for item in snapshot.get("errors", [])],
         "blocked_by_lesson": blocked_by_lesson,
