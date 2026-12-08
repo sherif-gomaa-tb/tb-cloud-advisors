@@ -161,6 +161,13 @@ def _print_summary(result):
         "deferred": len(result.get("deferred") or []),
     })
     _LAST_SUMMARY.update(_extra_summary(result["state"], result["date"], decisions))
+    # تشخيص مؤقت: كم رمز عنده رأيان فاعلان أو أكثر، وكم قرار شراء/بيع.
+    _two = 0
+    for _d in decisions:
+        _act = [v for v in (getattr(_d, "votes", None) or []) if getattr(v, "active", False)]
+        if len(_act) >= 2:
+            _two += 1
+    _LAST_SUMMARY["panel2"] = {"actions": len(actions), "symbols_2plus": _two}
 
 
 def _client():
