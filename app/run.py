@@ -448,6 +448,9 @@ def main(argv=None):
                     "advisors_silent", "silent_reason", "failed_by_advisor", "failed_by_error",
                     "min_opinions", "median_opinions", "advisors_all_neutral", "reduced_panel")
             print("TB_QUALITY " + json.dumps({k: quality[k] for k in keys if k in quality}, ensure_ascii=False))
+        from tb import model_advisors as _ma
+        if getattr(_ma, "_RAW", None):
+            print("TB_RAW " + json.dumps(_ma._RAW, ensure_ascii=False))
     return code
 
 

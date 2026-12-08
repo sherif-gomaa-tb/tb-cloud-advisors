@@ -28,6 +28,35 @@ WINDOW_END = (2026, 12, 30)
 
 _REVIEW = {"text": ""}
 _COACH = {"notes": {}}
+# تشخيص مؤقت (8 ديسمبر 2026): عينة من الرد الخام لكل خبير، لمعرفة هل النموذج
+# يمتنع صراحة أم يرسل درجة صفر. لا يدخل أي قرار.
+_RAW = {}
+
+
+def _record_raw(advisor_id, items):
+    if advisor_id in _RAW:
+        return
+    rows = []
+    for item in items[:2]:
+        if not isinstance(item, dict):
+            continue
+        row = {}
+        for key in ("symbol", "stance", "confidence", "abstain"):
+            if key in item:
+                row[key] = item.get(key)
+        row["reason"] = str(item.get("reason") or "")[:60]
+        rows.append(row)
+    abstain = sum(1 for i in items if isinstance(i, dict) and i.get("abstain"))
+    zero = 0
+    for i in items:
+        if not isinstance(i, dict) or i.get("abstain"):
+            continue
+        try:
+            if float(i.get("stance") or 0) == 0.0:
+                zero += 1
+        except (TypeError, ValueError):
+            pass
+    _RAW[advisor_id] = {"n": len(items), "abstain": abstain, "zero": zero, "sample": rows}
 
 
 def _system_prompt():
@@ -370,6 +399,7 @@ def _ask_chunk(client, advisor_id, state, usable, blocks, reminder=""):
 
 def _parse_items(advisor_id, usable, items, attempt):
     """يتحقق من كل عنصر في الرد رمزاً رمزاً. يرجع (آراء، حالات، حذر)."""
+    _record_raw(advisor_id, items)
     got, got_status, caut = {}, [], {}
     for item in items:
         if not isinstance(item, dict):
