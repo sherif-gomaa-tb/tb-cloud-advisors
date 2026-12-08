@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 100192.87
+      "equity": 100192.86546494724
     },
     "global": {
       "cash": 5399.4,
-      "equity": 5979.09
+      "equity": 5979.085408846173
     },
     "crypto": {
       "cash": 2612.7221067279806,
-      "equity": 3843.88
+      "equity": 3847.8657306618798
     }
   },
   "positions": [
@@ -3529,7 +3529,7 @@
   ],
   "next_id": 58,
   "last_equity": {
-    "total": 110001.70575702985
+    "total": 110019.81660445529
   },
   "candidate_log": [
     {
@@ -4025,12 +4025,12 @@
   "lessons": [],
   "daily_scores": {
     "global": {
-      "n": 2,
+      "n": 6,
       "hits": 0
     },
     "crypto_majors": {
-      "n": 6,
-      "hits": 5
+      "n": 8,
+      "hits": 7
     },
     "altcoins": {
       "n": 3,
@@ -4041,32 +4041,32 @@
       "hits": 14
     },
     "macro": {
-      "n": 9,
-      "hits": 5
+      "n": 13,
+      "hits": 7
     },
     "strat_meanrev": {
-      "n": 207,
-      "hits": 153
+      "n": 289,
+      "hits": 208
     },
     "strat_rotation": {
-      "n": 5,
-      "hits": 1
-    },
-    "fundamental": {
-      "n": 1,
-      "hits": 1
-    },
-    "meanrev": {
       "n": 6,
       "hits": 2
     },
+    "fundamental": {
+      "n": 25,
+      "hits": 9
+    },
+    "meanrev": {
+      "n": 10,
+      "hits": 6
+    },
     "volatility": {
-      "n": 52,
-      "hits": 25
+      "n": 55,
+      "hits": 26
     },
     "strat_breakout": {
-      "n": 7,
-      "hits": 2
+      "n": 8,
+      "hits": 3
     },
     "trend": {
       "n": 28,
@@ -4079,1005 +4079,690 @@
   },
   "score_pending": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "COMI.CA",
       "stance": -0.21615262571564475,
       "price": 126.89
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "HRHO.CA",
       "stance": 1.0,
       "price": 27.3
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "ETEL.CA",
       "stance": -0.2397859933603388,
       "price": 132.7
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "SWDY.CA",
       "stance": 0.10587070653861508,
       "price": 116.86
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "TMGH.CA",
       "stance": 1.0,
       "price": 89.89
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "ABUK.CA",
       "stance": -1.0,
       "price": 70.83
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "MFPC.CA",
       "stance": -0.13378749227160291,
       "price": 38.2
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "SKPC.CA",
       "stance": -0.30786160553006536,
       "price": 14.7
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "JUFO.CA",
       "stance": -0.8978572088348191,
       "price": 22.01
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "egx",
       "symbol": "OCDI.CA",
       "stance": 0.46289653806088893,
       "price": 25.47
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "global",
       "symbol": "^SPX",
-      "stance": -0.31524469210832184,
-      "price": 7211.31005859375
+      "stance": -0.29237651504256557,
+      "price": 7222.5400390625
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "global",
       "symbol": "^NDX",
-      "stance": -0.33230565612190954,
-      "price": 26416.60546875
+      "stance": -0.31144275015592693,
+      "price": 26454.1796875
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "global",
       "symbol": "SPY",
-      "stance": -0.2964916936869444,
-      "price": 719.9801025390625
+      "stance": -0.2728038483219902,
+      "price": 721.1400146484375
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "global",
       "symbol": "QQQ",
-      "stance": -0.3101918396713599,
-      "price": 643.2000122070312
+      "stance": -0.28826764541505623,
+      "price": 644.1599731445312
     },
     {
-      "date": "2026-12-07",
-      "advisor": "crypto_majors",
-      "symbol": "BTCUSDT",
-      "stance": -0.8,
-      "price": 47631.45
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "crypto_majors",
-      "symbol": "ETHUSDT",
-      "stance": -0.7,
-      "price": 1457.05
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "BTCUSDT",
-      "stance": -0.8,
-      "price": 47631.45
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "ETHUSDT",
-      "stance": -0.8,
-      "price": 1457.05
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "SOLUSDT",
-      "stance": -0.7,
-      "price": 59.55
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "XRPUSDT",
-      "stance": -0.7,
-      "price": 0.788
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "STRKUSDT",
-      "stance": 0.6,
-      "price": 0.0523
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "HYPEUSDT",
-      "stance": -0.5,
-      "price": 57.52
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "DOGEUSDT",
-      "stance": -0.7,
-      "price": 0.04922
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "NEARUSDT",
-      "stance": -0.6,
-      "price": 2.8706
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "BNBUSDT",
-      "stance": -0.8,
-      "price": 451.34
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "LTCUSDT",
-      "stance": -0.8,
-      "price": 34.618
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "UNIUSDT",
-      "stance": -0.8,
-      "price": 3.9393
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "ALGOUSDT",
-      "stance": 0.7,
-      "price": 0.11278
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "SUIUSDT",
-      "stance": -0.7,
-      "price": 0.5885
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "WLFIUSDT",
-      "stance": -0.9,
-      "price": 0.00731
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "BCHUSDT",
-      "stance": -0.6,
-      "price": 187.9
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "HBARUSDT",
-      "stance": -0.5,
-      "price": 0.05011
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "ADAUSDT",
-      "stance": -0.7,
-      "price": 0.12994
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "XLMUSDT",
-      "stance": -0.5,
-      "price": 0.12242
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "WLDUSDT",
-      "stance": -0.8,
-      "price": 0.2047
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "AAVEUSDT",
-      "stance": -0.8,
-      "price": 85.08
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "AVAXUSDT",
-      "stance": -0.8,
-      "price": 5.637
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "CRVUSDT",
-      "stance": -0.9,
-      "price": 0.129
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "CVXUSDT",
-      "stance": -0.9,
-      "price": 0.842
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "fundamental",
-      "symbol": "DOTUSDT",
-      "stance": -0.8,
-      "price": 0.522
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "macro",
-      "symbol": "BTCUSDT",
-      "stance": -1.0,
-      "price": 47631.45
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "macro",
-      "symbol": "ETHUSDT",
-      "stance": -1.0,
-      "price": 1457.05
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "macro",
-      "symbol": "SOLUSDT",
-      "stance": -1.0,
-      "price": 59.55
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "macro",
-      "symbol": "XRPUSDT",
-      "stance": -1.0,
-      "price": 0.788
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "COMI.CA",
       "stance": 0.5,
       "price": 126.89
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "HRHO.CA",
       "stance": -0.5,
       "price": 27.3
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ETEL.CA",
       "stance": 0.5,
       "price": 132.7
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "TMGH.CA",
       "stance": -0.5,
       "price": 89.89
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ABUK.CA",
       "stance": 0.5,
       "price": 70.83
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "MFPC.CA",
       "stance": -0.5,
       "price": 38.2
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "JUFO.CA",
       "stance": 0.5,
       "price": 22.01
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "BTCUSDT",
       "stance": 0.5,
-      "price": 47631.45
+      "price": 47563.04
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ETHUSDT",
       "stance": 0.5,
-      "price": 1457.05
+      "price": 1452.37
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SOLUSDT",
       "stance": 0.5,
-      "price": 59.55
+      "price": 59.88
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "XRPUSDT",
       "stance": 0.5,
-      "price": 0.788
+      "price": 0.7949
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "DOGEUSDT",
       "stance": 0.5,
-      "price": 0.04922
+      "price": 0.04872
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ADAUSDT",
       "stance": 0.5,
-      "price": 0.12994
+      "price": 0.12935
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "LINKUSDT",
       "stance": 0.5,
-      "price": 7.471
+      "price": 7.434
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "AVAXUSDT",
       "stance": 0.5,
-      "price": 5.637
+      "price": 5.695
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "LTCUSDT",
       "stance": 0.5,
-      "price": 34.618
+      "price": 35.961
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "DOTUSDT",
       "stance": 0.5,
-      "price": 0.522
+      "price": 0.5322
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ATOMUSDT",
       "stance": 0.5,
-      "price": 1.0301
+      "price": 1.0425
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "UNIUSDT",
       "stance": 0.5,
-      "price": 3.9393
+      "price": 3.9417
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "AAVEUSDT",
       "stance": 0.5,
-      "price": 85.08
+      "price": 86.08
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ETCUSDT",
       "stance": 0.5,
-      "price": 4.758
+      "price": 4.792
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "HYPEUSDT",
       "stance": 0.5,
-      "price": 57.52
+      "price": 59.38
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SUIUSDT",
       "stance": 0.5,
-      "price": 0.5885
+      "price": 0.5962
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "STRKUSDT",
       "stance": -0.5,
-      "price": 0.0523
+      "price": 0.05942
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "TAOUSDT",
       "stance": 0.5,
-      "price": 152.53
+      "price": 154.46
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ALGOUSDT",
       "stance": -0.5,
-      "price": 0.11278
+      "price": 0.10939
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "QNTUSDT",
       "stance": 0.5,
-      "price": 116.5
+      "price": 122.21
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ENAUSDT",
       "stance": 0.5,
-      "price": 0.08938
+      "price": 0.09
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "BNBUSDT",
       "stance": 0.5,
-      "price": 451.34
+      "price": 451.1
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ONDOUSDT",
       "stance": 0.5,
-      "price": 0.22712
+      "price": 0.22533
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "LIGHTERUSDT",
       "stance": 0.5,
-      "price": 1.909
+      "price": 1.891
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ICPUSDT",
       "stance": 0.5,
-      "price": 1.623
+      "price": 1.6219
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "PAXGUSDT",
       "stance": -0.5,
-      "price": 3751.87
+      "price": 3764.34
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ZROUSDT",
       "stance": 0.5,
-      "price": 0.6819
+      "price": 0.6566
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "MANTLEUSDT",
       "stance": 0.5,
-      "price": 0.2649
+      "price": 0.2634
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "WLFIUSDT",
       "stance": 0.5,
-      "price": 0.00731
+      "price": 0.00736
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "RENDERUSDT",
       "stance": 0.5,
-      "price": 1.0738
+      "price": 1.0911
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "MORPHOUSDT",
       "stance": 0.5,
-      "price": 1.2621
+      "price": 1.3401
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "FARTCOINUSDT",
       "stance": 0.5,
-      "price": 0.06176
+      "price": 0.0604
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "PENGUUSDT",
       "stance": 0.5,
-      "price": 0.00344
+      "price": 0.003381
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "CRVUSDT",
       "stance": 0.5,
-      "price": 0.129
+      "price": 0.1323
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SHIBUSDT",
       "stance": 0.5,
-      "price": 3.32e-06
+      "price": 3.31e-06
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "WLDUSDT",
       "stance": 0.5,
-      "price": 0.2047
+      "price": 0.2058
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "POLUSDT",
       "stance": 0.5,
-      "price": 0.06083
+      "price": 0.06086
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ARBUSDT",
       "stance": 0.5,
-      "price": 0.10658
+      "price": 0.10636
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "FILUSDT",
       "stance": 0.5,
-      "price": 0.4084
+      "price": 0.4048
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "OUSDT",
       "stance": -0.5,
-      "price": 0.86133
+      "price": 0.85873
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "DASHUSDT",
       "stance": 0.5,
-      "price": 29.79
+      "price": 30.04
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "JASMYUSDT",
       "stance": 0.5,
-      "price": 0.00276
+      "price": 0.00281
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "BONKUSDT",
-      "stance": 0.5,
-      "price": 1.94e-06
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "GRTUSDT",
-      "stance": 0.5,
-      "price": 0.014896
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SUPERUSDT",
       "stance": 0.5,
-      "price": 0.10026
+      "price": 0.10018
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "TIAUSDT",
       "stance": 0.5,
-      "price": 0.2511
+      "price": 0.2494
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "VETUSDT",
       "stance": 0.5,
-      "price": 0.004054
+      "price": 0.004061
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "PYTHUSDT",
       "stance": 0.5,
-      "price": 0.04107
+      "price": 0.0418
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "CVXUSDT",
       "stance": 0.5,
-      "price": 0.842
+      "price": 0.895
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "XCNUSDT",
       "stance": 0.5,
-      "price": 0.002627
+      "price": 0.002598
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SEIUSDT",
       "stance": 0.5,
-      "price": 0.03104
+      "price": 0.03193
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "GRASSUSDT",
       "stance": 0.5,
-      "price": 0.2755
+      "price": 0.2848
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "JITOSOLUSDT",
       "stance": 0.5,
-      "price": 78.34
+      "price": 78.72
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "CROUSDT",
       "stance": 0.5,
-      "price": 0.03471
+      "price": 0.03528
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "OPUSDT",
       "stance": 0.5,
-      "price": 0.06379
+      "price": 0.06447
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "LDOUSDT",
       "stance": 0.5,
-      "price": 0.19829
+      "price": 0.19667
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "STXUSDT",
       "stance": 0.5,
-      "price": 0.2141
+      "price": 0.2153
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "TRACUSDT",
       "stance": 0.5,
-      "price": 0.1975
+      "price": 0.2007
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "RLCUSDT",
-      "stance": 0.5,
-      "price": 0.2749
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ETHFIUSDT",
       "stance": 0.5,
-      "price": 0.366
+      "price": 0.359
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "PENDLEUSDT",
       "stance": 0.5,
-      "price": 0.936
+      "price": 0.9398
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "TOSHIUSDT",
       "stance": 0.5,
-      "price": 6.449e-05
+      "price": 6.553e-05
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "NMRUSDT",
-      "stance": 0.5,
-      "price": 6.25
+      "stance": -0.5,
+      "price": 7.73
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "SYRUPUSDT",
-      "stance": 0.5,
-      "price": 0.0675
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "VTHOUSDT",
       "stance": 0.5,
-      "price": 0.00033342
+      "price": 0.00033746
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "REUSDT",
       "stance": 0.5,
-      "price": 0.1685
+      "price": 0.1724
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "KITEUSDT",
       "stance": 0.5,
-      "price": 0.09432
+      "price": 0.09686
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "METUSDT",
       "stance": 0.5,
-      "price": 0.1615
+      "price": 0.1609
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "JTOUSDT",
       "stance": 0.5,
-      "price": 0.1588
+      "price": 0.1602
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SAFEUSDT",
       "stance": 0.5,
-      "price": 0.06398
+      "price": 0.06467
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "IRYSUSDT",
       "stance": 0.5,
-      "price": 0.01181
+      "price": 0.01201
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "BERAUSDT",
       "stance": 0.5,
-      "price": 0.06384
+      "price": 0.06402
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "FUN1USDT",
       "stance": 0.5,
-      "price": 0.00921
+      "price": 0.00961
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "GFIUSDT",
-      "stance": 0.5,
-      "price": 0.0245
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "CHIPUSDT",
       "stance": 0.5,
-      "price": 0.02002
+      "price": 0.021
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "EDGEUSDT",
       "stance": 0.5,
-      "price": 0.0654
+      "price": 0.06407
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "TRUSTUSDT",
-      "stance": 0.5,
-      "price": 0.04436
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ZAMAUSDT",
       "stance": 0.5,
-      "price": 0.04582
+      "price": 0.04554
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "ZENUSDT",
       "stance": 0.5,
-      "price": 3.338
+      "price": 3.385
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "XANUSDT",
       "stance": -0.5,
-      "price": 0.00899
+      "price": 0.00933
     },
     {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "LCXUSDT",
-      "stance": 0.5,
-      "price": 0.0266
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "strat_meanrev",
-      "symbol": "SUSDT",
-      "stance": 0.5,
-      "price": 0.0256
-    },
-    {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_meanrev",
       "symbol": "SKRUSDT",
       "stance": 0.5,
-      "price": 0.008434
+      "price": 0.008477
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_breakout",
       "symbol": "XANUSDT",
       "stance": 0.6,
-      "price": 0.00899
+      "price": 0.00933
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "advisor": "strat_rotation",
       "symbol": "STRKUSDT",
       "stance": 0.4,
-      "price": 0.0523
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "meanrev",
-      "symbol": "BTCUSDT",
-      "stance": -0.2,
-      "price": 47631.45
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "meanrev",
-      "symbol": "WLFIUSDT",
-      "stance": 0.3,
-      "price": 0.00731
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "meanrev",
-      "symbol": "CRVUSDT",
-      "stance": 0.2,
-      "price": 0.129
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "meanrev",
-      "symbol": "CVXUSDT",
-      "stance": 0.2,
-      "price": 0.842
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "volatility",
-      "symbol": "STRKUSDT",
-      "stance": -0.6,
-      "price": 0.0523
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "volatility",
-      "symbol": "ALGOUSDT",
-      "stance": -0.5,
-      "price": 0.11278
-    },
-    {
-      "date": "2026-12-07",
-      "advisor": "volatility",
-      "symbol": "WLFIUSDT",
-      "stance": -0.8,
-      "price": 0.00731
+      "price": 0.05942
     }
   ],
   "learning_history": [
@@ -6801,371 +6486,637 @@
     }
   ],
   "window_review": {
-    "date": "2026-12-07",
-    "day": 7,
-    "left": 23,
+    "date": "2026-12-08",
+    "day": 8,
+    "left": 22,
     "goal": "إتقان تداول العملات الرقمية",
     "lessons_active": 0,
-    "mistakes_logged": 25,
+    "mistakes_logged": 27,
     "notes_enabled": true,
     "sent_in_calls": true
   },
   "caution": {
-    "date": "2026-12-07",
-    "by_symbol": {
-      "BTCUSDT": {
-        "risk_expert": {
-          "caution": 0.85,
-          "reason": "حذر مرتفع بسبب الهبوط الحاد وتواجد السعر دون المتوسطين بقوة مع RSI متدني."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر من مطاردة الهبوط في BTCUSDT مع مؤشر قوة نسبية متدنٍ."
-        }
-      },
-      "ETHUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "حذر مرتفع نتيجة الضغط البيعي المتواصل وعائد 20 يوماً السلبي."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من البيع المفرط لـ ETHUSDT تحت متوسط 20."
-        }
-      },
-      "SOLUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "حذر مرتفع لانخفاض المؤشرات الفنية ودون المتوسط المتحرك لعشرين يومًا."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من تقلبات SOLUSDT السلبية والتشبع البيعي."
-        }
-      },
-      "XRPUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "حذر مرتفع بسبب ضعف الزخم وسلبية العوائد القصيرة والطويلة."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "الحذر من تراجع XRPUSDT المستمر وسقوطه تحت المتوسطات."
-        }
-      },
-      "STRKUSDT": {
-        "risk_expert": {
-          "caution": 0.95,
-          "reason": "حذر أقصى بسبب التذبذب العالي جداً والتمدد السعري الهائل."
-        },
-        "skeptic": {
-          "caution": 0.9,
-          "reason": "الحذر الشديد من مطاردة STRKUSDT بعد صعود استثنائي وتقلب عالٍ."
-        }
-      },
-      "HYPEUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب استمرار الاتجاه الهابط والتقلب اليومي."
-        },
-        "skeptic": {
-          "caution": 0.7,
-          "reason": "الحذر من استمرار الضغط البيعي على HYPEUSDT."
-        }
-      },
-      "DOGEUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب ضعف الزخم وعائد العشرين يوماً السلبي."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "الحذر من ضعف عزم DOGEUSDT واقترابه من دعم حرج."
-        }
-      },
-      "NEARUSDT": {
-        "risk_expert": {
-          "caution": 0.65,
-          "reason": "حذر متوسط إلى مرتفع نظراً لوجود السعر تحت المتوسطين."
-        },
-        "skeptic": {
-          "caution": 0.7,
-          "reason": "الحذر من مخالفة التداولات الحالية لاتجاه NEARUSDT الهابط."
-        }
-      },
-      "PEPEUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب التقلب اليومي الملحوظ وغياب وضوح المستويات."
-        },
-        "skeptic": {
-          "caution": 0.65,
-          "reason": "الحذر من ضوضاء العملات الميمية وغياب السيولة الواضحة."
-        }
-      },
-      "BNBUSDT": {
-        "risk_expert": {
-          "caution": 0.85,
-          "reason": "حذر مرتفع نتيجة الهبوط الكبير والتداول تحت المتوسطات بعيداً."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر العالي من مطاردة هبوط BNBUSDT المستمر."
-        }
-      },
-      "LTCUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "حذر مرتفع بسبب العوائد السلبية المتراكمة والزخم الضعيف."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من تكرار خسائر LTCUSDT السابقة دون إدارة مخاطر صارمة."
-        }
-      },
-      "UNIUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "حذر مرتفع نتيجة تراجع القوة النسبية وعمق الخسائر خلال 20 يوماً."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من الانخفاض الحاد لـ UNIUSDT تحت المتوسطات."
-        }
-      },
-      "ALGOUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "حذر شديد بسبب الارتفاع الحاد المفاجئ والتقلب المرتفع."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر الشديد من مطاردة الصعود السريع لـ ALGOUSDT قرب التشبع الشرائي."
-        }
-      },
-      "SUIUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب سلبية العوائد واقتراب مؤشر القوة النسبية من مناطق التشبع البيعي."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "الحذر من ضعف السعر الحالي لـ SUIUSDT مقارنة بمتوسط 20."
-        }
-      },
-      "WLFIUSDT": {
-        "risk_expert": {
-          "caution": 1.0,
-          "reason": "حذر أقصى مطلق بسبب انهيار السعر التاريخي وقراءة RSI المتدنية جداً والتقلب العالي."
-        },
-        "skeptic": {
-          "caution": 0.95,
-          "reason": "الحذر القصوى من الانهيار الهيكلي لـ WLFIUSDT والسيولة المعدومة."
-        }
-      },
-      "BCHUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب استمرار السعر دون المتوسطات المتحركة الرئيسية."
-        },
-        "skeptic": {
-          "caution": 0.7,
-          "reason": "الحذر من التذبذب السلبي لـ BCHUSDT."
-        }
-      },
-      "HBARUSDT": {
-        "risk_expert": {
-          "caution": 0.65,
-          "reason": "حذر مستمر بسبب الهبوط تحت المتوسط المتحرك لعشرين يومًا."
-        },
-        "skeptic": {
-          "caution": 0.65,
-          "reason": "الحذر من الركود والسعر العرضي لـ HBARUSDT."
-        }
-      },
-      "ADAUSDT": {
-        "risk_expert": {
-          "caution": 0.7,
-          "reason": "حذر بسبب ضعف الزخم وسلبية العوائد."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "الحذر من استمرار الاتجاه الهابط لـ ADAUSDT."
-        }
-      },
-      "XLMUSDT": {
-        "risk_expert": {
-          "caution": 0.65,
-          "reason": "حذر بسبب التداول دون المتوسط المتحرك لعشرين يومًا."
-        },
-        "skeptic": {
-          "caution": 0.65,
-          "reason": "الحذر من الثقة الزائدة في ارتداد XLMUSDT الطفيف."
-        }
-      },
-      "WLDUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "حذر مرتفع لتراجع العوائد بشكل حاد وابتعاد السعر عن متوسطاته."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من الضغط البيعي الهيكلي على WLDUSDT."
-        }
-      },
-      "AAVEUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "حذر مرتفع بسبب الخسائر الكبيرة خلال 20 يوماً."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من تداول AAVEUSDT دون متوسط 20."
-        }
-      },
-      "AVAXUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "حذر مرتفع لوجود RSI في مستويات منخفضة جداً مع هبوط واسع."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من التشبع البيعي العميق في AVAXUSDT."
-        }
-      },
-      "CRVUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "حذر شديد بسبب انهيار العوائد وقراءة RSI المتدنية للغاية."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر من الانهيار السعري المستمر والضعف الشديد لـ CRVUSDT."
-        }
-      },
-      "CVXUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "حذر شديد بسبب الهبوط العميق وعائد العشرين يوماً السلبي الكبير."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر من الهبوط القاسي وعالي التقلب لـ CVXUSDT."
-        }
-      },
-      "DOTUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "حذر مرتفع للضعف الواضح ومستويات القوة النسبية المتدنية جداً."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "الحذر من مطاردة المراكز القصيرة المفتوحة في DOTUSDT قرب مستويات متدنية."
-        }
-      },
-      "FILUSDT": {
-        "risk_expert": {
-          "caution": 0.85,
-          "reason": "تقلب عالٍ وتمدد هبوطي شديد تحت المتوسطات."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الحذر واجب من مطاردة البيع في قيعان متطرفة."
-        }
-      },
-      "GRASSUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "تقلب مرتفع جداً وعوائد سلبية متتابعة."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "التقلب العالي يرفع خطر الانعكاسات المفاجئة."
-        }
-      },
-      "KITEUSDT": {
-        "risk_expert": {
-          "caution": 0.75,
-          "reason": "ضعف مستمر وتشبع سلبي واضح."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "تشبع بيعي شديد يمنع الدخول العشوائي."
-        }
-      },
-      "LIGHTERUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "هبوط حاد وسريع مع تقلب مرتفع."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "بعد السعر السلبي عن المتوسطات يعكس مخاطر المطاردة."
-        }
-      },
-      "MANTLEUSDT": {
-        "risk_expert": {
-          "caution": 0.9,
-          "reason": "ضغط بيعي قوي وتراجع عميق."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "الاندفاع نحو البيع المكثف قد يقود لفخ ارتداد."
-        }
-      },
-      "MORPHOUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "ابتعاد كبير عن متوسط خمسين ووصول لمناطق تشبع."
-        },
-        "skeptic": {
-          "caution": 0.75,
-          "reason": "الابتعاد عن المتوسط خمسين 1.8771 يحذر من الاستمرار الأعمى."
-        }
-      },
-      "PENDLEUSDT": {
-        "risk_expert": {
-          "caution": 0.85,
-          "reason": "تشبع بيعي حاد وعائد سلبي كبير على المدى المتوسط."
-        },
-        "skeptic": {
-          "caution": 0.85,
-          "reason": "مستويات تشبع بيعي خطيرة تزيد من احتمالية ارتداد تصحيحي."
-        }
-      },
-      "TIAUSDT": {
-        "risk_expert": {
-          "caution": 0.85,
-          "reason": "استمرار النزيف السعري تحت المتوسطات المتحركة."
-        },
-        "skeptic": {
-          "caution": 0.8,
-          "reason": "استمرار الهبوط الحاد يجعل المطاردة مكلفة وخاطئة."
-        }
-      },
-      "TRUMPUSDT": {
-        "risk_expert": {
-          "caution": 0.8,
-          "reason": "أعلى تقلب يومي في القائمة مع تراجع ملحوظ."
-        },
-        "skeptic": {
-          "caution": 0.7,
-          "reason": "تقلب مرتفع جداً يستدعي الحذر من تذبذب الأسعار."
-        }
-      },
-      "ZROUSDT": {
-        "risk_expert": {
-          "caution": 0.95,
-          "reason": "انهيار سعري حاد وتراجع بأكثر من نصف القيمة في عشرين يوماً."
-        },
-        "skeptic": {
-          "caution": 0.9,
-          "reason": "خسائر تاريخية قوية تمنع الاعتماد على الاتجاه الحالي كفرصة آمنة."
-        }
-      }
-    }
+    "date": "2026-12-08",
+    "by_symbol": {}
   },
-  "intraday_pending": [],
+  "intraday_pending": [
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "BTCUSDT",
+      "stance": 0.5,
+      "price": 47563.04,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ETHUSDT",
+      "stance": 0.5,
+      "price": 1452.37,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SOLUSDT",
+      "stance": 0.5,
+      "price": 59.88,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "XRPUSDT",
+      "stance": 0.5,
+      "price": 0.7949,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "DOGEUSDT",
+      "stance": 0.5,
+      "price": 0.04872,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ADAUSDT",
+      "stance": 0.5,
+      "price": 0.12935,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LINKUSDT",
+      "stance": 0.5,
+      "price": 7.434,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "AVAXUSDT",
+      "stance": 0.5,
+      "price": 5.695,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LTCUSDT",
+      "stance": 0.5,
+      "price": 35.961,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "DOTUSDT",
+      "stance": 0.5,
+      "price": 0.5322,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ATOMUSDT",
+      "stance": 0.5,
+      "price": 1.0425,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "UNIUSDT",
+      "stance": 0.5,
+      "price": 3.9417,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "AAVEUSDT",
+      "stance": 0.5,
+      "price": 86.08,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ETCUSDT",
+      "stance": 0.5,
+      "price": 4.792,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "HYPEUSDT",
+      "stance": 0.5,
+      "price": 59.38,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SUIUSDT",
+      "stance": 0.5,
+      "price": 0.5962,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "STRKUSDT",
+      "stance": -0.5,
+      "price": 0.05942,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "TAOUSDT",
+      "stance": 0.5,
+      "price": 154.46,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ALGOUSDT",
+      "stance": -0.5,
+      "price": 0.10939,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "QNTUSDT",
+      "stance": 0.5,
+      "price": 122.21,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ENAUSDT",
+      "stance": 0.5,
+      "price": 0.09,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "BNBUSDT",
+      "stance": 0.5,
+      "price": 451.1,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ONDOUSDT",
+      "stance": 0.5,
+      "price": 0.22533,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LIGHTERUSDT",
+      "stance": 0.5,
+      "price": 1.891,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ICPUSDT",
+      "stance": 0.5,
+      "price": 1.6219,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "PAXGUSDT",
+      "stance": -0.5,
+      "price": 3764.34,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ZROUSDT",
+      "stance": 0.5,
+      "price": 0.6566,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "MANTLEUSDT",
+      "stance": 0.5,
+      "price": 0.2634,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "WLFIUSDT",
+      "stance": 0.5,
+      "price": 0.00736,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "RENDERUSDT",
+      "stance": 0.5,
+      "price": 1.0911,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "MORPHOUSDT",
+      "stance": 0.5,
+      "price": 1.3401,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "FARTCOINUSDT",
+      "stance": 0.5,
+      "price": 0.0604,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "PENGUUSDT",
+      "stance": 0.5,
+      "price": 0.003381,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "CRVUSDT",
+      "stance": 0.5,
+      "price": 0.1323,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SHIBUSDT",
+      "stance": 0.5,
+      "price": 3.31e-06,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "WLDUSDT",
+      "stance": 0.5,
+      "price": 0.2058,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "POLUSDT",
+      "stance": 0.5,
+      "price": 0.06086,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ARBUSDT",
+      "stance": 0.5,
+      "price": 0.10636,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "FILUSDT",
+      "stance": 0.5,
+      "price": 0.4048,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "OUSDT",
+      "stance": -0.5,
+      "price": 0.85873,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "DASHUSDT",
+      "stance": 0.5,
+      "price": 30.04,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "JASMYUSDT",
+      "stance": 0.5,
+      "price": 0.00281,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SUPERUSDT",
+      "stance": 0.5,
+      "price": 0.10018,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "TIAUSDT",
+      "stance": 0.5,
+      "price": 0.2494,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "VETUSDT",
+      "stance": 0.5,
+      "price": 0.004061,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "PYTHUSDT",
+      "stance": 0.5,
+      "price": 0.0418,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "CVXUSDT",
+      "stance": 0.5,
+      "price": 0.895,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "XCNUSDT",
+      "stance": 0.5,
+      "price": 0.002598,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SEIUSDT",
+      "stance": 0.5,
+      "price": 0.03193,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "GRASSUSDT",
+      "stance": 0.5,
+      "price": 0.2848,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "JITOSOLUSDT",
+      "stance": 0.5,
+      "price": 78.72,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "CROUSDT",
+      "stance": 0.5,
+      "price": 0.03528,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "OPUSDT",
+      "stance": 0.5,
+      "price": 0.06447,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "LDOUSDT",
+      "stance": 0.5,
+      "price": 0.19667,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "STXUSDT",
+      "stance": 0.5,
+      "price": 0.2153,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "TRACUSDT",
+      "stance": 0.5,
+      "price": 0.2007,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ETHFIUSDT",
+      "stance": 0.5,
+      "price": 0.359,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "PENDLEUSDT",
+      "stance": 0.5,
+      "price": 0.9398,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "TOSHIUSDT",
+      "stance": 0.5,
+      "price": 6.553e-05,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "NMRUSDT",
+      "stance": -0.5,
+      "price": 7.73,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "VTHOUSDT",
+      "stance": 0.5,
+      "price": 0.00033746,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "REUSDT",
+      "stance": 0.5,
+      "price": 0.1724,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "KITEUSDT",
+      "stance": 0.5,
+      "price": 0.09686,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "METUSDT",
+      "stance": 0.5,
+      "price": 0.1609,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "JTOUSDT",
+      "stance": 0.5,
+      "price": 0.1602,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SAFEUSDT",
+      "stance": 0.5,
+      "price": 0.06467,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "IRYSUSDT",
+      "stance": 0.5,
+      "price": 0.01201,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "BERAUSDT",
+      "stance": 0.5,
+      "price": 0.06402,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "FUN1USDT",
+      "stance": 0.5,
+      "price": 0.00961,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "CHIPUSDT",
+      "stance": 0.5,
+      "price": 0.021,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "EDGEUSDT",
+      "stance": 0.5,
+      "price": 0.06407,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ZAMAUSDT",
+      "stance": 0.5,
+      "price": 0.04554,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "ZENUSDT",
+      "stance": 0.5,
+      "price": 3.385,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "XANUSDT",
+      "stance": -0.5,
+      "price": 0.00933,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_meanrev",
+      "symbol": "SKRUSDT",
+      "stance": 0.5,
+      "price": 0.008477,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_breakout",
+      "symbol": "XANUSDT",
+      "stance": 0.6,
+      "price": 0.00933,
+      "done": []
+    },
+    {
+      "ts": "2026-12-08T07:04:19.271134+00:00",
+      "advisor": "strat_rotation",
+      "symbol": "STRKUSDT",
+      "stance": 0.4,
+      "price": 0.05942,
+      "done": []
+    }
+  ],
   "intraday_scores": {
     "crypto_majors": {
       "h1": {
@@ -29199,29 +29150,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-08T06:47:24+00:00",
+    "as_of": "2026-12-08T07:04:19+00:00",
     "prices": {
       "HRHO.CA": 27.3,
       "OCDI.CA": 25.47,
-      "^NDX": 26454.183594,
-      "NEARUSDT": 2.9513,
-      "DOTUSDT": 0.5319,
-      "ALGOUSDT": 0.11013,
-      "BNBUSDT": 451.34,
-      "CRVUSDT": 0.1324,
-      "FARTCOINUSDT": 0.06176,
-      "FILUSDT": 0.405,
-      "LIGHTERUSDT": 1.851,
-      "MANTLEUSDT": 0.2627,
-      "MORPHOUSDT": 1.3238,
-      "TRUMPUSDT": 0.7623,
-      "WLFIUSDT": 0.00734,
-      "ZROUSDT": 0.6542,
-      "AAVEUSDT": 86.09,
-      "ADAUSDT": 0.12955,
-      "AVAXUSDT": 5.703,
-      "BCHUSDT": 187.06,
-      "BTCUSDT": 47589.22,
+      "^NDX": 26454.179688,
+      "NEARUSDT": 2.9583,
+      "DOTUSDT": 0.5322,
+      "ALGOUSDT": 0.10939,
+      "BNBUSDT": 451.1,
+      "CRVUSDT": 0.1323,
+      "FARTCOINUSDT": 0.0604,
+      "FILUSDT": 0.4048,
+      "LIGHTERUSDT": 1.891,
+      "MANTLEUSDT": 0.2634,
+      "MORPHOUSDT": 1.3401,
+      "TRUMPUSDT": 0.7606,
+      "WLFIUSDT": 0.00736,
+      "ZROUSDT": 0.6566,
+      "AAVEUSDT": 86.08,
+      "ADAUSDT": 0.12935,
+      "AVAXUSDT": 5.695,
+      "BCHUSDT": 187.77,
+      "BTCUSDT": 47563.04,
       "COMI.CA": 126.89,
       "ETEL.CA": 132.7,
       "SWDY.CA": 116.86,
@@ -29232,117 +29183,117 @@
       "SKPC.CA": 14.7,
       "ORAS.CA": 750.0,
       "JUFO.CA": 22.01,
-      "^SPX": 7211.310059,
-      "SPY": 719.980103,
-      "QQQ": 643.200012,
-      "ETHUSDT": 1457.05,
-      "SOLUSDT": 59.55,
-      "XRPUSDT": 0.788,
-      "DOGEUSDT": 0.04922,
-      "LINKUSDT": 7.471,
-      "LTCUSDT": 34.618,
-      "ATOMUSDT": 1.0301,
-      "UNIUSDT": 3.9393,
-      "ETCUSDT": 4.758,
-      "HYPEUSDT": 57.52,
-      "SUIUSDT": 0.5885,
-      "STRKUSDT": 0.0523,
-      "XLMUSDT": 0.12242,
-      "TAOUSDT": 152.53,
-      "HBARUSDT": 0.05011,
-      "QNTUSDT": 116.5,
+      "^SPX": 7222.540039,
+      "SPY": 721.140015,
+      "QQQ": 644.159973,
+      "ETHUSDT": 1452.37,
+      "SOLUSDT": 59.88,
+      "XRPUSDT": 0.7949,
+      "DOGEUSDT": 0.04872,
+      "LINKUSDT": 7.434,
+      "LTCUSDT": 35.961,
+      "ATOMUSDT": 1.0425,
+      "UNIUSDT": 3.9417,
+      "ETCUSDT": 4.792,
+      "HYPEUSDT": 59.38,
+      "SUIUSDT": 0.5962,
+      "STRKUSDT": 0.05942,
+      "XLMUSDT": 0.12311,
+      "TAOUSDT": 154.46,
+      "HBARUSDT": 0.04898,
+      "QNTUSDT": 122.21,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.08938,
-      "ONDOUSDT": 0.22712,
-      "ICPUSDT": 1.623,
-      "PAXGUSDT": 3751.87,
-      "RENDERUSDT": 1.0738,
-      "PENGUUSDT": 0.00344,
-      "DRVUSDT": 0.33992,
+      "ENAUSDT": 0.09,
+      "ONDOUSDT": 0.22533,
+      "ICPUSDT": 1.6219,
+      "PAXGUSDT": 3764.34,
+      "RENDERUSDT": 1.0911,
+      "PENGUUSDT": 0.003381,
+      "DRVUSDT": 0.328,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.2047,
-      "POLUSDT": 0.06083,
-      "ARBUSDT": 0.10658,
-      "EULUSDT": 0.746,
-      "OUSDT": 0.86133,
-      "DASHUSDT": 29.79,
-      "JASMYUSDT": 0.00276,
+      "WLDUSDT": 0.2058,
+      "POLUSDT": 0.06086,
+      "ARBUSDT": 0.10636,
+      "EULUSDT": 0.72,
+      "OUSDT": 0.85873,
+      "DASHUSDT": 30.04,
+      "JASMYUSDT": 0.00281,
       "BONKUSDT": 2e-06,
-      "GRTUSDT": 0.014896,
-      "SUPERUSDT": 0.10026,
-      "APTUSDT": 0.358,
-      "TIAUSDT": 0.2493,
-      "VETUSDT": 0.004054,
-      "PYTHUSDT": 0.04107,
-      "CVXUSDT": 0.889,
-      "XCNUSDT": 0.002627,
-      "SEIUSDT": 0.03104,
-      "GRASSUSDT": 0.2827,
-      "JITOSOLUSDT": 78.34,
-      "CROUSDT": 0.03471,
-      "SKYUSDT": 0.04511,
-      "OPUSDT": 0.06379,
-      "SPKUSDT": 0.01171,
-      "LDOUSDT": 0.19829,
-      "STXUSDT": 0.2141,
-      "TRACUSDT": 0.1975,
-      "RLCUSDT": 0.2749,
-      "ETHFIUSDT": 0.366,
-      "ZKUSDT": 0.006337,
-      "PENDLEUSDT": 0.94,
+      "GRTUSDT": 0.015063,
+      "SUPERUSDT": 0.10018,
+      "APTUSDT": 0.3608,
+      "TIAUSDT": 0.2494,
+      "VETUSDT": 0.004061,
+      "PYTHUSDT": 0.0418,
+      "CVXUSDT": 0.895,
+      "XCNUSDT": 0.002598,
+      "SEIUSDT": 0.03193,
+      "GRASSUSDT": 0.2848,
+      "JITOSOLUSDT": 78.72,
+      "CROUSDT": 0.03528,
+      "SKYUSDT": 0.04522,
+      "OPUSDT": 0.06447,
+      "SPKUSDT": 0.0119,
+      "LDOUSDT": 0.19667,
+      "STXUSDT": 0.2153,
+      "TRACUSDT": 0.2007,
+      "RLCUSDT": 0.2873,
+      "ETHFIUSDT": 0.359,
+      "ZKUSDT": 0.007005,
+      "PENDLEUSDT": 0.9398,
       "BILLUSDT": 0.00372,
-      "TOSHIUSDT": 6.4e-05,
-      "NMRUSDT": 6.25,
-      "SYRUPUSDT": 0.0675,
-      "VTHOUSDT": 0.000333,
-      "REUSDT": 0.1685,
-      "SENTUSDT": 0.02173,
-      "KITEUSDT": 0.09698,
-      "METUSDT": 0.1615,
-      "JTOUSDT": 0.1588,
-      "DBRUSDT": 0.0131,
-      "SAFEUSDT": 0.06398,
-      "IRYSUSDT": 0.01181,
-      "MEGAUSDT": 0.03994,
-      "BERAUSDT": 0.06384,
-      "FUN1USDT": 0.00921,
-      "GFIUSDT": 0.0245,
-      "CHIPUSDT": 0.02002,
-      "EDGEUSDT": 0.0654,
-      "TRUSTUSDT": 0.04436,
-      "ZAMAUSDT": 0.04582,
-      "ZENUSDT": 3.338,
-      "XANUSDT": 0.00899,
-      "SIGNUSDT": 0.008391,
-      "LCXUSDT": 0.0266,
-      "SUSDT": 0.0256,
-      "SKRUSDT": 0.008434
+      "TOSHIUSDT": 6.6e-05,
+      "NMRUSDT": 7.73,
+      "SYRUPUSDT": 0.0707,
+      "VTHOUSDT": 0.000337,
+      "REUSDT": 0.1724,
+      "SENTUSDT": 0.02326,
+      "KITEUSDT": 0.09686,
+      "METUSDT": 0.1609,
+      "JTOUSDT": 0.1602,
+      "DBRUSDT": 0.01313,
+      "SAFEUSDT": 0.06467,
+      "IRYSUSDT": 0.01201,
+      "MEGAUSDT": 0.03962,
+      "BERAUSDT": 0.06402,
+      "FUN1USDT": 0.00961,
+      "GFIUSDT": 0.0256,
+      "CHIPUSDT": 0.021,
+      "EDGEUSDT": 0.06407,
+      "TRUSTUSDT": 0.04711,
+      "ZAMAUSDT": 0.04554,
+      "ZENUSDT": 3.385,
+      "XANUSDT": 0.00933,
+      "SIGNUSDT": 0.008626,
+      "LCXUSDT": 0.0276,
+      "SUSDT": 0.02612,
+      "SKRUSDT": 0.008477
     },
     "dates": {
       "HRHO.CA": "2026-12-07",
       "OCDI.CA": "2026-12-07",
       "^NDX": "2026-12-07",
-      "NEARUSDT": "2026-12-07",
-      "DOTUSDT": "2026-12-07",
-      "ALGOUSDT": "2026-12-07",
-      "CRVUSDT": "2026-12-07",
-      "FILUSDT": "2026-12-07",
-      "LIGHTERUSDT": "2026-12-07",
-      "MANTLEUSDT": "2026-12-07",
-      "MORPHOUSDT": "2026-12-07",
-      "TRUMPUSDT": "2026-12-07",
-      "WLFIUSDT": "2026-12-07",
-      "ZROUSDT": "2026-12-07",
-      "AAVEUSDT": "2026-12-07",
-      "ADAUSDT": "2026-12-07",
-      "AVAXUSDT": "2026-12-07",
-      "BCHUSDT": "2026-12-07",
-      "BTCUSDT": "2026-12-07",
-      "CVXUSDT": "2026-12-07",
-      "GRASSUSDT": "2026-12-07",
-      "KITEUSDT": "2026-12-07",
-      "PENDLEUSDT": "2026-12-07",
-      "TIAUSDT": "2026-12-07",
+      "NEARUSDT": "2026-12-08",
+      "DOTUSDT": "2026-12-08",
+      "ALGOUSDT": "2026-12-08",
+      "CRVUSDT": "2026-12-08",
+      "FILUSDT": "2026-12-08",
+      "LIGHTERUSDT": "2026-12-08",
+      "MANTLEUSDT": "2026-12-08",
+      "MORPHOUSDT": "2026-12-08",
+      "TRUMPUSDT": "2026-12-08",
+      "WLFIUSDT": "2026-12-08",
+      "ZROUSDT": "2026-12-08",
+      "AAVEUSDT": "2026-12-08",
+      "ADAUSDT": "2026-12-08",
+      "AVAXUSDT": "2026-12-08",
+      "BCHUSDT": "2026-12-08",
+      "BTCUSDT": "2026-12-08",
+      "CVXUSDT": "2026-12-08",
+      "GRASSUSDT": "2026-12-08",
+      "KITEUSDT": "2026-12-08",
+      "PENDLEUSDT": "2026-12-08",
+      "TIAUSDT": "2026-12-08",
       "COMI.CA": "2026-12-07",
       "ETEL.CA": "2026-12-07",
       "SWDY.CA": "2026-12-07",
@@ -29356,85 +29307,85 @@
       "^SPX": "2026-12-07",
       "SPY": "2026-12-07",
       "QQQ": "2026-12-07",
-      "ETHUSDT": "2026-12-07",
-      "SOLUSDT": "2026-12-07",
-      "XRPUSDT": "2026-12-07",
-      "DOGEUSDT": "2026-12-07",
-      "LINKUSDT": "2026-12-07",
-      "LTCUSDT": "2026-12-07",
-      "ATOMUSDT": "2026-12-07",
-      "UNIUSDT": "2026-12-07",
-      "ETCUSDT": "2026-12-07",
-      "HYPEUSDT": "2026-12-07",
-      "SUIUSDT": "2026-12-07",
-      "STRKUSDT": "2026-12-07",
-      "XLMUSDT": "2026-12-07",
-      "TAOUSDT": "2026-12-07",
-      "HBARUSDT": "2026-12-07",
-      "QNTUSDT": "2026-12-07",
-      "PEPEUSDT": "2026-12-07",
-      "ENAUSDT": "2026-12-07",
-      "BNBUSDT": "2026-12-07",
-      "ONDOUSDT": "2026-12-07",
-      "ICPUSDT": "2026-12-07",
-      "PAXGUSDT": "2026-12-07",
-      "RENDERUSDT": "2026-12-07",
-      "FARTCOINUSDT": "2026-12-07",
-      "PENGUUSDT": "2026-12-07",
-      "DRVUSDT": "2026-12-07",
-      "SHIBUSDT": "2026-12-07",
-      "WLDUSDT": "2026-12-07",
-      "POLUSDT": "2026-12-07",
-      "ARBUSDT": "2026-12-07",
-      "EULUSDT": "2026-12-07",
-      "OUSDT": "2026-12-07",
-      "DASHUSDT": "2026-12-07",
-      "JASMYUSDT": "2026-12-07",
-      "BONKUSDT": "2026-12-07",
-      "GRTUSDT": "2026-12-07",
-      "SUPERUSDT": "2026-12-07",
-      "APTUSDT": "2026-12-07",
-      "VETUSDT": "2026-12-07",
-      "PYTHUSDT": "2026-12-07",
-      "XCNUSDT": "2026-12-07",
-      "SEIUSDT": "2026-12-07",
-      "JITOSOLUSDT": "2026-12-07",
-      "CROUSDT": "2026-12-07",
-      "SKYUSDT": "2026-12-07",
-      "OPUSDT": "2026-12-07",
-      "SPKUSDT": "2026-12-07",
-      "LDOUSDT": "2026-12-07",
-      "STXUSDT": "2026-12-07",
-      "TRACUSDT": "2026-12-07",
-      "RLCUSDT": "2026-12-07",
-      "ETHFIUSDT": "2026-12-07",
-      "ZKUSDT": "2026-12-07",
-      "BILLUSDT": "2026-12-07",
-      "TOSHIUSDT": "2026-12-07",
-      "NMRUSDT": "2026-12-07",
-      "SYRUPUSDT": "2026-12-07",
-      "VTHOUSDT": "2026-12-07",
-      "REUSDT": "2026-12-07",
-      "SENTUSDT": "2026-12-07",
-      "METUSDT": "2026-12-07",
-      "JTOUSDT": "2026-12-07",
-      "DBRUSDT": "2026-12-07",
-      "SAFEUSDT": "2026-12-07",
-      "IRYSUSDT": "2026-12-07",
-      "MEGAUSDT": "2026-12-07",
-      "BERAUSDT": "2026-12-07",
-      "FUN1USDT": "2026-12-07",
-      "GFIUSDT": "2026-12-07",
-      "CHIPUSDT": "2026-12-07",
-      "EDGEUSDT": "2026-12-07",
-      "TRUSTUSDT": "2026-12-07",
-      "ZAMAUSDT": "2026-12-07",
-      "ZENUSDT": "2026-12-07",
-      "XANUSDT": "2026-12-07",
-      "SIGNUSDT": "2026-12-07",
-      "LCXUSDT": "2026-12-07",
-      "SUSDT": "2026-12-07",
-      "SKRUSDT": "2026-12-07"
+      "ETHUSDT": "2026-12-08",
+      "SOLUSDT": "2026-12-08",
+      "XRPUSDT": "2026-12-08",
+      "DOGEUSDT": "2026-12-08",
+      "LINKUSDT": "2026-12-08",
+      "LTCUSDT": "2026-12-08",
+      "ATOMUSDT": "2026-12-08",
+      "UNIUSDT": "2026-12-08",
+      "ETCUSDT": "2026-12-08",
+      "HYPEUSDT": "2026-12-08",
+      "SUIUSDT": "2026-12-08",
+      "STRKUSDT": "2026-12-08",
+      "XLMUSDT": "2026-12-08",
+      "TAOUSDT": "2026-12-08",
+      "HBARUSDT": "2026-12-08",
+      "QNTUSDT": "2026-12-08",
+      "PEPEUSDT": "2026-12-08",
+      "ENAUSDT": "2026-12-08",
+      "BNBUSDT": "2026-12-08",
+      "ONDOUSDT": "2026-12-08",
+      "ICPUSDT": "2026-12-08",
+      "PAXGUSDT": "2026-12-08",
+      "RENDERUSDT": "2026-12-08",
+      "FARTCOINUSDT": "2026-12-08",
+      "PENGUUSDT": "2026-12-08",
+      "DRVUSDT": "2026-12-08",
+      "SHIBUSDT": "2026-12-08",
+      "WLDUSDT": "2026-12-08",
+      "POLUSDT": "2026-12-08",
+      "ARBUSDT": "2026-12-08",
+      "EULUSDT": "2026-12-08",
+      "OUSDT": "2026-12-08",
+      "DASHUSDT": "2026-12-08",
+      "JASMYUSDT": "2026-12-08",
+      "BONKUSDT": "2026-12-08",
+      "GRTUSDT": "2026-12-08",
+      "SUPERUSDT": "2026-12-08",
+      "APTUSDT": "2026-12-08",
+      "VETUSDT": "2026-12-08",
+      "PYTHUSDT": "2026-12-08",
+      "XCNUSDT": "2026-12-08",
+      "SEIUSDT": "2026-12-08",
+      "JITOSOLUSDT": "2026-12-08",
+      "CROUSDT": "2026-12-08",
+      "SKYUSDT": "2026-12-08",
+      "OPUSDT": "2026-12-08",
+      "SPKUSDT": "2026-12-08",
+      "LDOUSDT": "2026-12-08",
+      "STXUSDT": "2026-12-08",
+      "TRACUSDT": "2026-12-08",
+      "RLCUSDT": "2026-12-08",
+      "ETHFIUSDT": "2026-12-08",
+      "ZKUSDT": "2026-12-08",
+      "BILLUSDT": "2026-12-08",
+      "TOSHIUSDT": "2026-12-08",
+      "NMRUSDT": "2026-12-08",
+      "SYRUPUSDT": "2026-12-08",
+      "VTHOUSDT": "2026-12-08",
+      "REUSDT": "2026-12-08",
+      "SENTUSDT": "2026-12-08",
+      "METUSDT": "2026-12-08",
+      "JTOUSDT": "2026-12-08",
+      "DBRUSDT": "2026-12-08",
+      "SAFEUSDT": "2026-12-08",
+      "IRYSUSDT": "2026-12-08",
+      "MEGAUSDT": "2026-12-08",
+      "BERAUSDT": "2026-12-08",
+      "FUN1USDT": "2026-12-08",
+      "GFIUSDT": "2026-12-08",
+      "CHIPUSDT": "2026-12-08",
+      "EDGEUSDT": "2026-12-08",
+      "TRUSTUSDT": "2026-12-08",
+      "ZAMAUSDT": "2026-12-08",
+      "ZENUSDT": "2026-12-08",
+      "XANUSDT": "2026-12-08",
+      "SIGNUSDT": "2026-12-08",
+      "LCXUSDT": "2026-12-08",
+      "SUSDT": "2026-12-08",
+      "SKRUSDT": "2026-12-08"
     }
   },
   "intraday_days": [
@@ -31693,6 +31644,472 @@
           }
         ],
         "blocked_count": 1,
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "mode": "live",
+      "cycle": "intraday",
+      "slot": "07:00",
+      "slot_source": "monitor",
+      "at": "2026-12-08T07:04:19+00:00",
+      "source": "live",
+      "equity_by_currency": {
+        "EGP": 100192.87,
+        "USD": 9826.95
+      },
+      "closed": [],
+      "executed": [],
+      "decisions": [
+        {
+          "symbol": "HRHO.CA",
+          "market": "egx",
+          "action": "HOLD",
+          "score": 0.506,
+          "notional": 0.0,
+          "reason": "لا قرار: الدرجة الصافية 0.51 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+        },
+        {
+          "symbol": "ABUK.CA",
+          "market": "egx",
+          "action": "HOLD",
+          "score": -0.468,
+          "notional": 0.0,
+          "reason": "لا قرار: الدرجة الصافية -0.47 ونسبة الاتفاق 50%. اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء."
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ADAUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ALGOUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": -0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ARBUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "ATOMUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "BERAUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        },
+        {
+          "symbol": "BNBUSDT",
+          "market": "crypto",
+          "action": "HOLD",
+          "score": 0.45,
+          "notional": 0.0,
+          "reason": "لا قرار: عدد الآراء الفاعلة 1 أقل من الحد الأدنى 2."
+        }
+      ],
+      "decision_counts": {
+        "total": 116,
+        "buy": 0,
+        "sell": 0,
+        "hold": 116,
+        "by_market": {
+          "crypto": {
+            "buy": 0,
+            "sell": 0,
+            "hold": 100
+          },
+          "egx": {
+            "buy": 0,
+            "sell": 0,
+            "hold": 12
+          },
+          "global": {
+            "buy": 0,
+            "sell": 0,
+            "hold": 4
+          }
+        }
+      },
+      "missing": [],
+      "blocked_by_lesson": [],
+      "windows": {
+        "egx": "البورصة المصرية لم تفتح بعد اليوم.",
+        "global": "خارج دورة النهار",
+        "crypto": "السوق يعمل ٢٤ ساعة"
+      },
+      "deferred": [
+        {
+          "symbol": "MFPC.CA",
+          "action": "SELL",
+          "score": -0.242
+        }
+      ],
+      "halted_books": {},
+      "block_log": [
+        {
+          "date": "2026-12-06",
+          "book": "egx",
+          "symbol": "ABUK.CA",
+          "reason": "no_size"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "egx",
+          "symbol": "JUFO.CA",
+          "reason": "no_size"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "crypto",
+          "symbol": "ATOMUSDT",
+          "reason": "already_open"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "crypto",
+          "symbol": "CROUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "crypto",
+          "symbol": "CVXUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "crypto",
+          "symbol": "DOTUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-06",
+          "book": "crypto",
+          "symbol": "ETCUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "egx",
+          "symbol": "MFPC.CA",
+          "reason": "no_size"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "egx",
+          "symbol": "MFPC.CA",
+          "reason": "no_size"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "TRACUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "WLFIUSDT",
+          "reason": "already_open"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "IRYSUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "JTOUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "KITEUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "VTHOUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "BTCUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "ETHUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "SOLUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "XRPUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "ALGOUSDT",
+          "reason": "already_open"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "STRKUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "BTCUSDT",
+          "reason": "already_open"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "SOLUSDT",
+          "reason": "exposure_cap"
+        },
+        {
+          "date": "2026-12-07",
+          "book": "crypto",
+          "symbol": "XRPUSDT",
+          "reason": "exposure_cap"
+        }
+      ],
+      "guard_blocked": [],
+      "cycle_markets": [
+        "crypto",
+        "egx"
+      ],
+      "model": {
+        "configured": true,
+        "calls": 9,
+        "controller_used": false
+      },
+      "data_quality": {
+        "slots": 332,
+        "ok": 70,
+        "failed": 262,
+        "failed_pct": 78.9,
+        "failed_provider": 262,
+        "failed_no_data": 0,
+        "error_samples": [
+          "المزود طلب التمهل (HTTP 429): حد الاستخدام المجاني أو معدل الطلبات",
+          "تم إيقاف باقي استدعاءات هذا التشغيل بعد طلب التمهل من المزود (429)"
+        ],
+        "advisors": 13,
+        "advisors_silent": [
+          "fundamental",
+          "macro",
+          "trend",
+          "meanrev",
+          "volatility",
+          "risk_expert",
+          "skeptic",
+          "egx_global_technical",
+          "egx_global_fundamental",
+          "egx_global_risk"
+        ],
+        "symbols_voted": 0,
+        "min_opinions": 0,
+        "median_opinions": 0,
+        "opinions_by_symbol": {},
+        "opinions_by_symbol_model": {},
+        "advisors_all_neutral": [
+          "crypto_majors",
+          "altcoins",
+          "technical",
+          "fundamental",
+          "macro",
+          "trend",
+          "meanrev",
+          "volatility",
+          "egx_global_technical",
+          "egx_global_fundamental",
+          "egx_global_risk"
+        ],
+        "reduced_panel": true
+      },
+      "market_facts": {
+        "egx_symbols": 12,
+        "global_symbols": 4,
+        "egx_with_fundamentals": 12,
+        "egx_without_fundamentals": [],
+        "with_history": 16,
+        "macro_available": true
+      },
+      "advisor_universe": {
+        "week": "2026-W50",
+        "picked_at": "2026-12-07T18:06:10+00:00",
+        "symbols": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "SOLUSDT",
+          "XRPUSDT",
+          "STRKUSDT",
+          "HYPEUSDT",
+          "DOGEUSDT",
+          "NEARUSDT",
+          "PEPEUSDT",
+          "BNBUSDT",
+          "LTCUSDT",
+          "UNIUSDT",
+          "ALGOUSDT",
+          "SUIUSDT",
+          "WLFIUSDT",
+          "BCHUSDT",
+          "HBARUSDT",
+          "ADAUSDT",
+          "XLMUSDT",
+          "WLDUSDT",
+          "AAVEUSDT",
+          "AVAXUSDT",
+          "CRVUSDT",
+          "CVXUSDT",
+          "DOTUSDT",
+          "FILUSDT",
+          "GRASSUSDT",
+          "KITEUSDT",
+          "LIGHTERUSDT",
+          "MANTLEUSDT",
+          "MORPHOUSDT",
+          "PENDLEUSDT",
+          "TIAUSDT",
+          "TRUMPUSDT",
+          "ZROUSDT"
+        ],
+        "top_symbols": [
+          "BTCUSDT",
+          "ETHUSDT",
+          "SOLUSDT",
+          "XRPUSDT",
+          "STRKUSDT",
+          "HYPEUSDT",
+          "DOGEUSDT",
+          "NEARUSDT",
+          "PEPEUSDT",
+          "BNBUSDT",
+          "LTCUSDT",
+          "UNIUSDT",
+          "ALGOUSDT",
+          "SUIUSDT",
+          "WLFIUSDT",
+          "BCHUSDT",
+          "HBARUSDT",
+          "ADAUSDT",
+          "XLMUSDT",
+          "WLDUSDT"
+        ],
+        "liquidity": {
+          "BTCUSDT": 1078361229.09,
+          "ETHUSDT": 327138282.31,
+          "SOLUSDT": 90505582.52,
+          "XRPUSDT": 40830500.1,
+          "STRKUSDT": 38462221.47,
+          "HYPEUSDT": 33386909.18,
+          "DOGEUSDT": 22902959.3,
+          "NEARUSDT": 21337486.44,
+          "PEPEUSDT": 20824363.73,
+          "BNBUSDT": 8525398.23,
+          "LTCUSDT": 7661942.48,
+          "UNIUSDT": 7613628.42,
+          "ALGOUSDT": 6498346.45,
+          "SUIUSDT": 5249604.2,
+          "WLFIUSDT": 4831511.89,
+          "BCHUSDT": 4642944.65,
+          "HBARUSDT": 4593917.04,
+          "ADAUSDT": 4574888.51,
+          "XLMUSDT": 4495655.51,
+          "WLDUSDT": 4364896.38
+        },
+        "excluded_recent": [],
+        "source": "okx_liquidity",
+        "kept_for_open_positions": []
+      },
+      "entry_gate": {
+        "applied": true,
+        "quality_available": true,
+        "codes": [
+          "advisor_silent"
+        ],
+        "silent_advisors": [
+          "fundamental",
+          "macro",
+          "trend",
+          "meanrev",
+          "volatility",
+          "risk_expert",
+          "skeptic",
+          "egx_global_technical",
+          "egx_global_fundamental",
+          "egx_global_risk"
+        ],
+        "silent_count": 10,
+        "panel_size": 10,
+        "max_silent_advisors": 3,
+        "panel_blocked": true,
+        "degraded_streak": 1,
+        "degraded_streak_threshold": 3,
+        "failed_pct": 78.9,
+        "quality_flags": [
+          "failed_slots_gt_20"
+        ],
+        "min_opinions": 3,
+        "counts": "model_advisors_only",
+        "max_failed_pct": 20.0,
+        "blocked": [],
+        "blocked_count": 0,
         "note": ""
       }
     }
