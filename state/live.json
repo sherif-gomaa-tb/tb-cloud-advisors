@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 83984.0,
-      "equity": 100318.34
+      "equity": 100327.32
     },
     "global": {
       "cash": 5399.4,
       "equity": 5979.09
     },
     "crypto": {
-      "cash": 2612.7221067279806,
-      "equity": 3844.55
+      "cash": 2588.469902133149,
+      "equity": 3839.1640812479454
     }
   },
   "positions": [
@@ -70,36 +70,6 @@
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
         "strat_rotation": 0.4
-      }
-    },
-    {
-      "id": 22,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "DOTUSDT",
-      "qty": 337.8689230314502,
-      "entry": 0.5023487000000001,
-      "stop": 0.5368811480643733,
-      "target": 0.4332838038712536,
-      "opened": "2026-12-05",
-      "cost": 169.89774226950433,
-      "notional": 169.7280142552491,
-      "risk_amount": 11.667441037149276,
-      "score": -0.4679999999999999,
-      "reason": "درجة صافية -0.47 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 295 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -1.0,
-        "meanrev": 0.0,
-        "volatility": 0.0
       }
     },
     {
@@ -411,36 +381,6 @@
       "opinions": {
         "altcoins": 0.0,
         "technical": -0.7,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.5
-      }
-    },
-    {
-      "id": 51,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "BCHUSDT",
-      "qty": 0.8874989174358396,
-      "entry": 176.5117,
-      "stop": 190.1267196994864,
-      "target": 149.28166060102726,
-      "opened": "2026-12-06",
-      "cost": 156.81059660742443,
-      "notional": 156.65394266475968,
-      "risk_amount": 12.083315244161787,
-      "score": -0.28333333333333327,
-      "reason": "درجة صافية -0.28 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 7.7% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 251 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": -0.5,
         "fundamental": 0.0,
         "strat_meanrev": 0.5,
         "strat_breakout": 0.0,
@@ -1695,19 +1635,79 @@
       },
       "score": -0.23727272727272722,
       "intraday": true
+    },
+    {
+      "id": 22,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "DOTUSDT",
+      "qty": 337.8689230314502,
+      "entry": 0.5023487000000001,
+      "exit": 0.5371495886384055,
+      "pnl": -11.9278667790507,
+      "r": -1.0223207249192197,
+      "opened": "2026-12-05",
+      "closed": "2026-12-08",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -1.0,
+        "meanrev": 0.0,
+        "volatility": 0.0
+      },
+      "score": -0.4679999999999999,
+      "intraday": true
+    },
+    {
+      "id": 51,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BCHUSDT",
+      "qty": 0.8874989174358396,
+      "entry": 176.5117,
+      "exit": 190.22178305933613,
+      "pnl": -12.32433781578103,
+      "r": -1.0199467254432262,
+      "opened": "2026-12-06",
+      "closed": "2026-12-08",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": -0.5,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.5
+      },
+      "score": -0.28333333333333327,
+      "intraday": true
     }
   ],
   "weights": {
-    "egx": 1.0,
-    "global": 1.0,
-    "crypto_majors": 1.0,
-    "altcoins": 1.0,
-    "technical": 1.0,
-    "fundamental": 1.0,
-    "macro": 1.0,
-    "risk": 1.0,
-    "discipline": 1.0,
-    "reviewer": 1.0
+    "crypto_majors": 1.1848931012845871,
+    "technical": 1.020857517484484,
+    "macro": 1.1028249862854334,
+    "strat_meanrev": 1.3465347203080842,
+    "altcoins": 1.0746764035355785,
+    "trend": 0.7821196680350758,
+    "volatility": 1.2112744832372995,
+    "strat_rotation": 0.9011164096982132,
+    "meanrev": 0.9066766074578764,
+    "strat_breakout": 0.9723038820774128
   },
   "counters": {
     "losses": {
@@ -1732,8 +1732,8 @@
         "last": "2026-12-06"
       },
       "BCHUSDT": {
-        "count": 1,
-        "last": "2026-12-06"
+        "count": 2,
+        "last": "2026-12-08"
       },
       "SOLUSDT": {
         "count": 1,
@@ -1798,6 +1798,10 @@
       "MORPHOUSDT": {
         "count": 1,
         "last": "2026-12-08"
+      },
+      "DOTUSDT": {
+        "count": 1,
+        "last": "2026-12-08"
       }
     }
   },
@@ -1819,7 +1823,7 @@
       "correct": 2
     },
     "technical": {
-      "votes": 4,
+      "votes": 5,
       "correct": 2
     },
     "fundamental": {
@@ -1843,15 +1847,15 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 34,
-      "correct": 2
+      "votes": 36,
+      "correct": 4
     },
     "trend": {
-      "votes": 26,
+      "votes": 27,
       "correct": 6
     },
     "volatility": {
-      "votes": 9,
+      "votes": 10,
       "correct": 6
     },
     "strat_rotation": {
@@ -3738,9 +3742,18 @@
       "candidate_score": -0.0315,
       "current_score": -0.0468,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-08",
+      "closed": 38,
+      "adopted": true,
+      "heldout": 12,
+      "candidate_score": -0.045,
+      "current_score": -0.0712,
+      "reason": "اجتازت التقييم المحجوب"
     }
   ],
-  "_last_closed_count": 36,
+  "_last_closed_count": 38,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -4018,6 +4031,27 @@
       "r": -1.0219220862242253,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
+        "volatility"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "DOTUSDT",
+      "side": "short",
+      "r": -1.0223207249192197,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "BCHUSDT",
+      "side": "short",
+      "r": -1.0199467254432262,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "technical",
         "volatility"
       ]
     }
@@ -6175,7 +6209,7 @@
     "lots": [],
     "realized_usd": 0.6911729540300959,
     "events": 19,
-    "last_price": 47390.91
+    "last_price": 47692.82
   },
   "intraday_closed": [
     {
@@ -6482,6 +6516,24 @@
       "symbol": "MORPHOUSDT",
       "reason": "وقف الخسارة",
       "pnl": -12.01,
+      "r": -1.02
+    },
+    {
+      "id": 22,
+      "date": "2026-12-08",
+      "ts": "2026-12-08T08:50:58.304505+00:00",
+      "symbol": "DOTUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -11.93,
+      "r": -1.02
+    },
+    {
+      "id": 51,
+      "date": "2026-12-08",
+      "ts": "2026-12-08T08:50:58.304505+00:00",
+      "symbol": "BCHUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -12.32,
       "r": -1.02
     }
   ],
@@ -29304,29 +29356,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-08T08:29:50+00:00",
+    "as_of": "2026-12-08T08:50:58+00:00",
     "prices": {
-      "HRHO.CA": 27.5,
+      "HRHO.CA": 27.52,
       "OCDI.CA": 25.7,
       "^NDX": 26454.183594,
-      "NEARUSDT": 2.9213,
+      "NEARUSDT": 2.9439,
       "DOTUSDT": 0.5321,
       "ALGOUSDT": 0.10939,
       "BNBUSDT": 451.1,
-      "CRVUSDT": 0.1304,
+      "CRVUSDT": 0.1319,
       "FARTCOINUSDT": 0.0604,
-      "FILUSDT": 0.4026,
+      "FILUSDT": 0.4049,
       "LIGHTERUSDT": 1.891,
-      "MANTLEUSDT": 0.2607,
+      "MANTLEUSDT": 0.2628,
       "MORPHOUSDT": 1.3401,
-      "TRUMPUSDT": 0.7479,
-      "WLFIUSDT": 0.00734,
-      "ZROUSDT": 0.656,
-      "AAVEUSDT": 86.12,
-      "ADAUSDT": 0.1289,
-      "AVAXUSDT": 5.671,
+      "TRUMPUSDT": 0.7513,
+      "WLFIUSDT": 0.00735,
+      "ZROUSDT": 0.6527,
+      "AAVEUSDT": 87.03,
+      "ADAUSDT": 0.12958,
+      "AVAXUSDT": 5.709,
       "BCHUSDT": 187.34,
-      "BTCUSDT": 47390.91,
+      "BTCUSDT": 47692.82,
       "COMI.CA": 126.89,
       "ETEL.CA": 132.7,
       "SWDY.CA": 116.86,
@@ -29376,13 +29428,13 @@
       "GRTUSDT": 0.015063,
       "SUPERUSDT": 0.10018,
       "APTUSDT": 0.3608,
-      "TIAUSDT": 0.2465,
+      "TIAUSDT": 0.2481,
       "VETUSDT": 0.004061,
       "PYTHUSDT": 0.0418,
-      "CVXUSDT": 0.882,
+      "CVXUSDT": 0.883,
       "XCNUSDT": 0.002598,
       "SEIUSDT": 0.03193,
-      "GRASSUSDT": 0.2786,
+      "GRASSUSDT": 0.284,
       "JITOSOLUSDT": 78.72,
       "CROUSDT": 0.03528,
       "SKYUSDT": 0.04522,
@@ -29394,7 +29446,7 @@
       "RLCUSDT": 0.2873,
       "ETHFIUSDT": 0.359,
       "ZKUSDT": 0.007005,
-      "PENDLEUSDT": 0.9461,
+      "PENDLEUSDT": 0.9496,
       "BILLUSDT": 0.00372,
       "TOSHIUSDT": 6.6e-05,
       "NMRUSDT": 7.73,
@@ -29402,7 +29454,7 @@
       "VTHOUSDT": 0.000337,
       "REUSDT": 0.1724,
       "SENTUSDT": 0.02326,
-      "KITEUSDT": 0.09648,
+      "KITEUSDT": 0.09615,
       "METUSDT": 0.1609,
       "JTOUSDT": 0.1602,
       "DBRUSDT": 0.01313,
