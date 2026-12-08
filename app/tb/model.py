@@ -11,8 +11,11 @@
 بدون TB_MODEL_API_KEY وTB_MODEL_NAME يبقى البرنامج في وضع القواعد فقط، ويعلن ذلك صراحةً.
 """
 
+import datetime
+import email.utils
 import json
 import os
+import random
 import re
 import time
 import urllib.error
@@ -28,7 +31,14 @@ class ModelError(Exception):
 
 
 class RateLimitError(ModelError):
-    """المزود طلب التمهل (HTTP 429). يوقف باقي استدعاءات هذا التشغيل ويعود البرنامج للقواعد."""
+    """المزود طلب التمهل (HTTP 429). يوقف باقي استدعاءات هذا التشغيل ويعود البرنامج للقواعد.
+
+    8 ديسمبر 2026: يحمل الآن مهلة المزود نفسه (هيدر Retry-After) إن أرسلها،
+    فينتظر العميل المدة التي طلبها المزود بدل تخمين رقم ثابت."""
+
+    def __init__(self, message, retry_after=None):
+        super().__init__(message)
+        self.retry_after = retry_after
 
 
 class TransientError(ModelError):
@@ -76,6 +86,30 @@ class ModelConfig:
         )
 
 
+def _parse_retry_after(value):
+    """يقرأ هيدر Retry-After: ثوانٍ أو تاريخ HTTP، ويعيد ثواني الانتظار أو None."""
+    if not value:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    try:
+        seconds = float(text)
+    except ValueError:
+        try:
+            when = email.utils.parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return None
+        if when is None:
+            return None
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=datetime.timezone.utc)
+        seconds = (when - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+    if seconds != seconds or seconds < 0:  # NaN أو مدة سالبة
+        return 0.0
+    return min(seconds, 3600.0)
+
+
 def _http_transport(url, headers, payload, timeout):
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
@@ -84,7 +118,11 @@ def _http_transport(url, headers, payload, timeout):
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         if exc.code == 429:
-            raise RateLimitError("المزود طلب التمهل (HTTP 429): حد الاستخدام المجاني أو معدل الطلبات") from exc
+            retry_after = _parse_retry_after(exc.headers.get("Retry-After") if exc.headers else None)
+            raise RateLimitError(
+                "المزود طلب التمهل (HTTP 429): حد الاستخدام المجاني أو معدل الطلبات",
+                retry_after=retry_after,
+            ) from exc
         if 500 <= exc.code < 600:
             raise TransientError("المزود غير متاح مؤقتاً (HTTP %s)" % exc.code) from exc
         raise ModelError("المزود رفض الطلب (HTTP %s)" % exc.code) from exc
@@ -128,17 +166,24 @@ class ModelClient:
         self.max_calls = config.MODEL["max_calls_per_run"]
         self._last_call_at = 0.0
         self._sleep = time.sleep
+        self._random = random.Random()
 
     @property
     def available(self):
         return self.config.configured
 
     def _pace(self):
-        """يباعد بين الطلبات حتى لا يتجاوز معدل المزود المسموح."""
+        """يباعد بين الطلبات حتى لا يتجاوز معدل المزود المسموح.
+
+        8 ديسمبر 2026: التباعد صار بفاصل ثابت + هامش عشوائي صغير، حتى لا تصطف
+        الاستدعاءات على نفس اللحظة في نفس الحد. المتوسط يبقى هو الفاصل المضبوط،
+        فلا تطول الدورة بلا داع."""
         gap = float(config.MODEL.get("min_call_interval_seconds") or 0)
         if gap <= 0:
             return
-        wait = self._last_call_at + gap - time.monotonic()
+        jitter = float(config.MODEL.get("min_call_interval_jitter_seconds") or 0)
+        target = gap + (self._random.uniform(0, jitter) if jitter > 0 else 0)
+        wait = self._last_call_at + target - time.monotonic()
         if wait > 0:
             self._sleep(wait)
         self._last_call_at = time.monotonic()
@@ -184,11 +229,18 @@ class ModelClient:
                 break
             except (RateLimitError, TransientError) as exc:
                 if attempt + 1 < attempts:
-                    wait = backoff
+                    wait = backoff * (attempt + 1)
                     if isinstance(exc, TransientError):
                         wait = float(config.MODEL.get("transient_backoff_seconds") or backoff)
+                    retry_after = getattr(exc, "retry_after", None)
+                    if isinstance(exc, RateLimitError) and retry_after:
+                        # 8 ديسمبر 2026: نحترم مهلة المزود إن أرسلها، بسقف يمنع انتظاراً طويلاً
+                        # يستهلك مهلة الدورة (20 دقيقة على GitHub).
+                        cap = float(config.MODEL.get("rate_limit_max_wait_seconds") or 0)
+                        wanted = min(retry_after, cap) if cap > 0 else retry_after
+                        wait = max(wait, wanted)
                     if wait > 0:
-                        self._sleep(wait * (attempt + 1))
+                        self._sleep(wait)
                     continue
                 if isinstance(exc, RateLimitError):
                     self.rate_limited = True

@@ -242,9 +242,14 @@ MODEL = {
     # استدعاء في الدورة، وأي فشل مزود يُعاد داخل نفس السقف.
     "max_calls_per_run": 200,
     "batch_symbols": 25,
-    "min_call_interval_seconds": 5.0,
+    # 8 ديسمبر 2026 (شريف عبر Main): تباعد أوسع قليلاً بين الاستدعاءات مع هامش عشوائي،
+    # وبقاء أطول بعد 429 يحترم Retry-After. تباعد فقط، بلا أي تغيير في القرار أو الحجم أو الوقف.
+    "min_call_interval_seconds": 6.0,
+    "min_call_interval_jitter_seconds": 1.5,
     "rate_limit_retries": 3,
-    "rate_limit_backoff_seconds": 30.0,
+    "rate_limit_backoff_seconds": 40.0,
+    # سقف انتظار واحد بعد 429، حتى لا تستهلك مهلة الدورة (20 دقيقة) في انتظار واحد.
+    "rate_limit_max_wait_seconds": 150.0,
     # 5xx من المزود عابر: انتظار قصير ثم إعادة، بدل إسقاط دفعة الرموز كلها.
     "transient_backoff_seconds": 3.0,
     "default_advisors": ["crypto_majors", "altcoins", "technical", "fundamental", "macro",

@@ -33,11 +33,21 @@ class TestPacing(unittest.TestCase):
         self.assertFalse(client.rate_limited)
 
     def test_gives_up_after_retries(self):
-        client, transport = make_client([model.RateLimitError("429")] * 10)
-        sleeps = []
-        client._sleep = lambda seconds: sleeps.append(seconds)
-        with self.assertRaises(model.RateLimitError):
-            client.complete_json("sys", "user")
+        # v0.8.8: التباعد صار 6 + هامش عشوائي، فنعطّل التباعد هنا حتى يبقى القياس
+        # على البقاء بعد 429 وحده.
+        saved_gap = config.MODEL.get("min_call_interval_seconds")
+        saved_jitter = config.MODEL.get("min_call_interval_jitter_seconds")
+        config.MODEL["min_call_interval_seconds"] = 0
+        config.MODEL["min_call_interval_jitter_seconds"] = 0
+        try:
+            client, transport = make_client([model.RateLimitError("429")] * 10)
+            sleeps = []
+            client._sleep = lambda seconds: sleeps.append(seconds)
+            with self.assertRaises(model.RateLimitError):
+                client.complete_json("sys", "user")
+        finally:
+            config.MODEL["min_call_interval_seconds"] = saved_gap
+            config.MODEL["min_call_interval_jitter_seconds"] = saved_jitter
         self.assertEqual(len(transport.calls), 3)
         self.assertTrue(client.rate_limited)
         backoffs = [x for x in sleeps if x > 6]  # نستثني انتظار التباعد القصير بين المحاولات

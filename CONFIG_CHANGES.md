@@ -223,3 +223,6 @@ ETHUSDT وهو عنده 3 آراء من 4، بسبب غياب `egx_global_fundam
 17 اختبار في `tests/test_entry_gate.py` (منهم 4 للسلاسل المتتالية)، والإجمالي 240.
 
 لا تغيير في أي قاعدة دخول/خروج/حجم/وقف، ولا في حد الآراء لكل رمز، ولا في الأوزان.
+
+## 2026-12-08: provider 429s silenced the whole panel (stagger + Retry-After backoff)
+The 07:00Z cycle failed 262 of 332 provider slots with HTTP 429 (78.9%) and the entry gate then found all 10 model advisors silent, so the panel blocked every entry for that slot. Approved by Sherif via Main as maintenance only, with no provider change and no strategy change: `MODEL["min_call_interval_seconds"]` 5.0 -> 6.0 with a new `MODEL["min_call_interval_jitter_seconds"]` 1.5 so calls no longer line up on the same moment, `MODEL["rate_limit_backoff_seconds"]` 30.0 -> 40.0, and a new `MODEL["rate_limit_max_wait_seconds"]` 150.0 that caps a single wait. A 429 now carries the provider's own `Retry-After` (seconds or HTTP date) into the retry wait, which takes the larger of the escalating backoff and the provider's ask, capped at 150s so one wait cannot eat the 20-minute job timeout. Nothing in entry, exit, size, stop, the advisor set, the gate thresholds or the universe changed.
