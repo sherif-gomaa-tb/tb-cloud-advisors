@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 2624.732348644076,
-      "equity": 3848.82
+      "equity": 3850.49
     }
   },
   "positions": [
@@ -6474,11 +6474,16 @@
         "level": -0.01,
         "price": 46938.0582,
         "qty": 0.000213046734004007
+      },
+      {
+        "level": -0.01,
+        "price": 46938.0582,
+        "qty": 0.000213046734004007
       }
     ],
     "realized_usd": 0.44814265099979234,
-    "events": 15,
-    "last_price": 46952.22
+    "events": 16,
+    "last_price": 46808.0
   },
   "intraday_closed": [
     {
@@ -29178,29 +29183,29 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-08T02:50:23+00:00",
+    "as_of": "2026-12-08T03:01:49+00:00",
     "prices": {
       "HRHO.CA": 27.3,
       "OCDI.CA": 25.47,
       "^NDX": 26454.183594,
-      "NEARUSDT": 2.9114,
-      "DOTUSDT": 0.5301,
+      "NEARUSDT": 2.8973,
+      "DOTUSDT": 0.5289,
       "ALGOUSDT": 0.11013,
       "BNBUSDT": 451.34,
-      "CRVUSDT": 0.1286,
+      "CRVUSDT": 0.1292,
       "FARTCOINUSDT": 0.06176,
-      "FILUSDT": 0.4007,
+      "FILUSDT": 0.4002,
       "LIGHTERUSDT": 1.851,
-      "MANTLEUSDT": 0.2616,
-      "MORPHOUSDT": 1.298,
-      "TRUMPUSDT": 0.7582,
+      "MANTLEUSDT": 0.26,
+      "MORPHOUSDT": 1.2942,
+      "TRUMPUSDT": 0.756,
       "WLFIUSDT": 0.00743,
-      "ZROUSDT": 0.6567,
-      "AAVEUSDT": 85.62,
-      "ADAUSDT": 0.1282,
-      "AVAXUSDT": 5.59,
-      "BCHUSDT": 184.66,
-      "BTCUSDT": 46952.22,
+      "ZROUSDT": 0.6538,
+      "AAVEUSDT": 85.38,
+      "ADAUSDT": 0.12803,
+      "AVAXUSDT": 5.586,
+      "BCHUSDT": 184.3,
+      "BTCUSDT": 46808.0,
       "COMI.CA": 126.89,
       "ETEL.CA": 132.7,
       "SWDY.CA": 116.86,
@@ -29253,10 +29258,10 @@
       "TIAUSDT": 0.2481,
       "VETUSDT": 0.004054,
       "PYTHUSDT": 0.04107,
-      "CVXUSDT": 0.856,
+      "CVXUSDT": 0.864,
       "XCNUSDT": 0.002627,
       "SEIUSDT": 0.03104,
-      "GRASSUSDT": 0.2777,
+      "GRASSUSDT": 0.2775,
       "JITOSOLUSDT": 78.34,
       "CROUSDT": 0.03471,
       "SKYUSDT": 0.04511,
@@ -29268,7 +29273,7 @@
       "RLCUSDT": 0.2749,
       "ETHFIUSDT": 0.366,
       "ZKUSDT": 0.006337,
-      "PENDLEUSDT": 0.9427,
+      "PENDLEUSDT": 0.9387,
       "BILLUSDT": 0.00372,
       "TOSHIUSDT": 6.4e-05,
       "NMRUSDT": 6.25,
@@ -29276,7 +29281,7 @@
       "VTHOUSDT": 0.000333,
       "REUSDT": 0.1685,
       "SENTUSDT": 0.02173,
-      "KITEUSDT": 0.09693,
+      "KITEUSDT": 0.09625,
       "METUSDT": 0.1615,
       "JTOUSDT": 0.1588,
       "DBRUSDT": 0.0131,
