@@ -440,6 +440,14 @@ def main(argv=None):
     code = args.func(args) or 0
     if os.environ.get("TB_GUI") == "1" and _LAST_SUMMARY:
         print("TB_SUMMARY " + json.dumps(_LAST_SUMMARY, ensure_ascii=False))
+        # 8 ديسمبر 2026: سطر جودة مختصر بعد الملخص، لأن سجل الوركفل يحتفظ بآخر
+        # 3000 حرف فقط، والملخص الطويل يُقصّ فيضيع منه تفصيل الجودة.
+        quality = _LAST_SUMMARY.get("model_quality") or {}
+        if quality:
+            keys = ("slots", "ok", "failed", "failed_pct", "failed_provider", "failed_no_data",
+                    "advisors_silent", "silent_reason", "failed_by_advisor", "failed_by_error",
+                    "min_opinions", "median_opinions", "advisors_all_neutral", "reduced_panel")
+            print("TB_QUALITY " + json.dumps({k: quality[k] for k in keys if k in quality}, ensure_ascii=False))
     return code
 
 

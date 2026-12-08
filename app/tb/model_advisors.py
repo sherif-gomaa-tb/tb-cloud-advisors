@@ -324,8 +324,8 @@ def model_expert_batch(client, advisor_id, snapshot, state=None, facts=None):
     return opinions, caution, statuses
 
 
-def _batch_chunk(client, advisor_id, snapshot, state, symbols, facts=None):
-    """مكالمة واحدة تغطي دفعة رموز. تُرجع (آراء، حذر، حالات)."""
+def _chunk_blocks(advisor_id, symbols, snapshot, facts):
+    """نص بيانات كل رمز. الرموز التي لا بيانات لها تُستبعد."""
     blocks, usable = [], []
     for symbol in symbols:
         # خبراء المصري والعالمي يقرأون أرقام market_facts (سعر، مؤشرات، أساسيات،
@@ -338,14 +338,14 @@ def _batch_chunk(client, advisor_id, snapshot, state, symbols, facts=None):
             continue
         blocks.append(text)
         usable.append(symbol)
-    opinions, caution, statuses = [], {}, []
-    for symbol in symbols:
-        if symbol not in usable:
-            opinions.append(advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "بيانات السوق غير كافية لهذا الرمز اليوم."))
-            statuses.append(ModelCallStatus(advisor_id, symbol, False, 0, "بيانات غير كافية").as_dict())
-    if not usable:
-        return opinions, caution, statuses
+    return blocks, usable
 
+
+def _ask_chunk(client, advisor_id, state, usable, blocks, reminder=""):
+    """مكالمة واحدة لدفعة رموز، ترجع عناصر الرد الخام.
+
+    8 ديسمبر 2026: فُصل بناء الطلب عن قراءة الرد، حتى تُستخدم نفس الصيغة في
+    المكالمة التكميلية التي تسأل عن الرموز الغائبة فقط."""
     notes = knowledge.notes_for(advisor_id)
     notes_block = ("\n\nملاحظات مرجعية من مكتبة المعرفة (ملخصات أصلية، تُقرأ كل دورة ولا تُحفظ في النموذج):\n%s" % notes) if notes else ""
     if _COACH["notes"].get(advisor_id):
@@ -356,64 +356,128 @@ def _batch_chunk(client, advisor_id, snapshot, state, symbols, facts=None):
         "البيانات المتاحة:\n%s%s%s\n\nأعط رأيك الآن بصيغة JSON فقط."
         % (advisor_id, config.ADVISOR_NAMES_AR.get(advisor_id, advisor_id), PERSONAS.get(advisor_id, ""),
            REMITS[advisor_id], ", ".join(usable), "\n-----\n".join(blocks), notes_block, extra))
+    if reminder:
+        user_prompt = user_prompt + "\n\n" + reminder
+    payload = client.complete_json(_batch_system_prompt(advisor_id) + window_note(), user_prompt)
+    if not isinstance(payload, dict):
+        raise model.ModelError("الرد ليس كائناً")
+    key = "cautions" if advisor_id in CAUTION_ADVISORS else "opinions"
+    items = payload.get(key)
+    if not isinstance(items, list) or not items:
+        raise model.ModelError("القائمة %s مفقودة" % key)
+    return items
 
+
+def _parse_items(advisor_id, usable, items, attempt):
+    """يتحقق من كل عنصر في الرد رمزاً رمزاً. يرجع (آراء، حالات، حذر)."""
+    got, got_status, caut = {}, [], {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        symbol = str(item.get("symbol") or "").strip()
+        if symbol not in usable or symbol in got or symbol in caut:
+            continue
+        try:
+            if advisor_id in CAUTION_ADVISORS:
+                value = model._as_float(item.get("caution"), "caution")
+                if not 0.0 <= value <= 1.0:
+                    raise model.ModelError("درجة الحذر خارج المدى")
+                ev = item.get("evidence")
+                probe = {"evidence": ev, "invalidation": "حذر استشاري"}
+                professional_reason(probe, "x")
+                reason = str(item.get("reason") or "").strip()[:300]
+                caut[symbol] = {"caution": round(value, 3), "reason": reason}
+                got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "حذر %.2f: %s" % (value, reason))
+                got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt))
+            else:
+                item.setdefault("advisor", advisor_id)
+                parsed = model.validate_opinion(item, symbol, set(REMITS) | {advisor_id})
+                if parsed[0] is None:
+                    got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, parsed[1])
+                else:
+                    stance, confidence, reason = parsed
+                    reason = professional_reason(item, reason)
+                    got[symbol] = advisors.Opinion(advisor_id, symbol, stance, confidence, reason)
+                got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt))
+        except model.ModelError as exc:
+            got[symbol] = _batch_error_item(advisor_id, symbol, "رُفض رأي هذا الرمز: %s" % exc)
+            got_status.append(ModelCallStatus(advisor_id, symbol, False, attempt, str(exc)))
+    return got, got_status, caut
+
+
+def _retry_missing(client, advisor_id, state, missing, blocks_by_symbol, got, got_status, caut):
+    """مكالمة تكميلية واحدة للرموز التي غاب رأيها أو رُفض.
+
+    8 ديسمبر 2026: كانت الرموز الغائبة من الرد (أو التي رُفض رأيها) تُسجَّل فاشلة
+    وتُنقص اللوحة، والخبير قد يصير صامتاً في الدورة كلها. الآن يُسأل عنها مرة
+    واحدة في مكالمة أصغر، وما لا يعود يبقى فاشلاً بسببه الأصلي."""
+    usable = [symbol for symbol in missing if symbol in blocks_by_symbol]
+    if not usable:
+        return got, got_status, caut
+    blocks = [blocks_by_symbol[symbol] for symbol in usable]
+    reasons = {}
+    for row in got_status:
+        if not row.ok and row.symbol in usable:
+            reasons.setdefault(row.symbol, row.error)
+    note = "؛ ".join("%s (%s)" % (symbol, reasons.get(symbol) or "لم يصل رأي") for symbol in usable[:12])
+    reminder = ("تنبيه: المحاولة السابقة لم تُرجع رأياً صالحاً لهذه الرموز: %s. "
+                "أعد الآن رأياً لكل رمز منها بالضبط، بصيغة JSON صحيحة، ولا شيء غيرها." % note)
+    try:
+        items = _ask_chunk(client, advisor_id, state, usable, blocks, reminder)
+        new_got, new_status, new_caut = _parse_items(advisor_id, usable, items, 2)
+    except model.ModelError:
+        return got, got_status, caut
+    replaced = {row.symbol for row in new_status if row.ok}
+    if not replaced:
+        return got, got_status, caut
+    got_status = [row for row in got_status if not (row.symbol in replaced and not row.ok)]
+    for row in new_status:
+        if row.symbol in replaced and row.ok:
+            got[row.symbol] = new_got[row.symbol]
+            got_status.append(row)
+            if row.symbol in new_caut:
+                caut[row.symbol] = new_caut[row.symbol]
+    return got, got_status, caut
+
+
+def _batch_chunk(client, advisor_id, snapshot, state, symbols, facts=None):
+    """مكالمة واحدة تغطي دفعة رموز. تُرجع (آراء، حذر، حالات)."""
+    blocks, usable = _chunk_blocks(advisor_id, symbols, snapshot, facts)
+    opinions, caution, statuses = [], {}, []
+    for symbol in symbols:
+        if symbol not in usable:
+            opinions.append(advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "بيانات السوق غير كافية لهذا الرمز اليوم."))
+            statuses.append(ModelCallStatus(advisor_id, symbol, False, 0, "بيانات غير كافية").as_dict())
+    if not usable:
+        return opinions, caution, statuses
+
+    blocks_by_symbol = dict(zip(usable, blocks))
+    reminder = ""
     last_error = ""
     for attempt in range(2):
         try:
-            payload = client.complete_json(_batch_system_prompt(advisor_id) + window_note(), user_prompt)
-            if not isinstance(payload, dict):
-                raise model.ModelError("الرد ليس كائناً")
-            key = "cautions" if advisor_id in CAUTION_ADVISORS else "opinions"
-            items = payload.get(key)
-            if not isinstance(items, list) or not items:
-                raise model.ModelError("القائمة %s مفقودة" % key)
-            got, got_status, caut = {}, [], {}
-            for item in items:
-                if not isinstance(item, dict):
-                    continue
-                symbol = str(item.get("symbol") or "").strip()
-                if symbol not in usable or symbol in got or symbol in caut:
-                    continue
-                try:
-                    if advisor_id in CAUTION_ADVISORS:
-                        value = model._as_float(item.get("caution"), "caution")
-                        if not 0.0 <= value <= 1.0:
-                            raise model.ModelError("درجة الحذر خارج المدى")
-                        ev = item.get("evidence")
-                        probe = {"evidence": ev, "invalidation": "حذر استشاري"}
-                        professional_reason(probe, "x")
-                        reason = str(item.get("reason") or "").strip()[:300]
-                        caut[symbol] = {"caution": round(value, 3), "reason": reason}
-                        got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "حذر %.2f: %s" % (value, reason))
-                        got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt + 1))
-                    else:
-                        item.setdefault("advisor", advisor_id)
-                        parsed = model.validate_opinion(item, symbol, set(REMITS) | {advisor_id})
-                        if parsed[0] is None:
-                            got[symbol] = advisors.Opinion(advisor_id, symbol, 0.0, 0.0, parsed[1])
-                        else:
-                            stance, confidence, reason = parsed
-                            reason = professional_reason(item, reason)
-                            got[symbol] = advisors.Opinion(advisor_id, symbol, stance, confidence, reason)
-                        got_status.append(ModelCallStatus(advisor_id, symbol, True, attempt + 1))
-                except model.ModelError as exc:
-                    got[symbol] = _batch_error_item(advisor_id, symbol, "رُفض رأي هذا الرمز: %s" % exc)
-                    got_status.append(ModelCallStatus(advisor_id, symbol, False, attempt + 1, str(exc)))
-            valid = [st for st in got_status if st.ok]
+            items = _ask_chunk(client, advisor_id, state, usable, blocks, reminder)
+            got, got_status, caut = _parse_items(advisor_id, usable, items, attempt + 1)
+            valid = [row for row in got_status if row.ok]
             if not valid:
                 raise model.ModelError("لا رأي صالحاً في الرد")
+            missing = [symbol for symbol in usable
+                       if not any(row.ok and row.symbol == symbol for row in got_status)]
+            if missing:
+                got, got_status, caut = _retry_missing(
+                    client, advisor_id, state, missing, blocks_by_symbol, got, got_status, caut)
             for symbol in usable:
                 if symbol not in got:
                     got[symbol] = _batch_error_item(advisor_id, symbol, "لم يرد الخبير برأي على هذا الرمز.")
                     got_status.append(ModelCallStatus(advisor_id, symbol, False, attempt + 1, "غاب الرمز من الرد"))
-            opinions.extend(got[s] for s in usable)
-            statuses.extend(st.as_dict() for st in got_status)
+            opinions.extend(got[symbol] for symbol in usable)
+            statuses.extend(row.as_dict() for row in got_status)
             return opinions, caut, statuses
         except model.ModelError as exc:
             last_error = str(exc)
-            user_prompt = user_prompt + "\n\nتنبيه: المحاولة السابقة رفضت (%s). أعد JSON صالحاً فقط." % last_error
             if isinstance(exc, model.RateLimitError):
                 break
+            reminder = "تنبيه: المحاولة السابقة رفضت (%s). أعد JSON صالحاً فقط." % last_error
     for symbol in usable:
         opinions.append(advisors.Opinion(advisor_id, symbol, 0.0, 0.0, "تعذر الحصول على رأي صالح من النموذج: %s" % last_error))
         statuses.append(ModelCallStatus(advisor_id, symbol, False, 2, last_error).as_dict())

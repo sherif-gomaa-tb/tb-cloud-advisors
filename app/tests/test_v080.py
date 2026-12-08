@@ -85,12 +85,15 @@ class TestBatch(unittest.TestCase):
     def test_missing_evidence_symbol_is_neutral_not_vote(self):
         bad = directional(["BTCUSDT", "ETHUSDT"])
         bad["opinions"][0]["evidence"] = ["لا رقم"]
-        c = Fake([bad])
+        # v0.9.1: الرمز الذي غاب أو رُفض رأيه يُسأل عنه مرة ثانية في مكالمة أصغر؛
+        # فإن غاب مجدداً يبقى محايداً ولا يُحتسب صوتاً.
+        c = Fake([bad, directional(["ETHUSDT"])])
         ops, _, sts = model_advisors.model_expert_batch(c, "trend", snap(), {})
+        self.assertEqual(c.calls, 2)
         by = {o.symbol: o for o in ops}
         self.assertFalse(by["BTCUSDT"].active)
         self.assertTrue(by["ETHUSDT"].active)
-        self.assertFalse(by["SOLUSDT"].active)   # لم يرد الخبير عليه
+        self.assertFalse(by["SOLUSDT"].active)   # لم يرد الخبير عليه في المكالمتين
 
     def test_total_failure_retries_once_then_neutral(self):
         c = Fake([model.ModelError("x"), model.ModelError("y")])

@@ -121,6 +121,22 @@ def _model_quality(statuses, model_opinions, advisor_ids):
     by_symbol = dict(sorted(per_symbol.items(), key=lambda kv: kv[1]))
     slots = len(rows)
     failed_pct = round(100.0 * len(failed) / slots, 1) if slots else 0.0
+    # 8 ديسمبر 2026: تفصيل الفشل لكل خبير ونوع خطأ، فالتشخيص كان يقف عند عينة
+    # من أربعة نصوص بلا معرفة أي خبير أو أي نوع خانة سقط.
+    by_advisor = {}
+    for row in failed:
+        key = row.get("advisor") or "?"
+        by_advisor[key] = by_advisor.get(key, 0) + 1
+    by_error = {}
+    for row in failed:
+        text = str(row.get("error") or "").strip()[:60] or "بلا سبب مسجل"
+        by_error[text] = by_error.get(text, 0) + 1
+    silent_reason = {}
+    for advisor_id in silent:
+        texts = [str(row.get("error") or "").strip()[:80]
+                 for row in failed if row.get("advisor") == advisor_id and str(row.get("error") or "").strip()]
+        if texts:
+            silent_reason[advisor_id] = max(set(texts), key=texts.count)
     return {
         "slots": slots,
         "ok": len(ok),
@@ -128,6 +144,9 @@ def _model_quality(statuses, model_opinions, advisor_ids):
         "failed_pct": failed_pct,
         "failed_provider": len(provider),
         "failed_no_data": len(no_data),
+        "failed_by_advisor": by_advisor,
+        "failed_by_error": sorted(by_error.items(), key=lambda kv: -kv[1])[:8],
+        "silent_reason": silent_reason,
         "error_samples": samples[:5],
         "advisors": len(advisor_ids or []),
         "advisors_silent": silent,

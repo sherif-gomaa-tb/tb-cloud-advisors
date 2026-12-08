@@ -137,21 +137,62 @@ def _http_transport(url, headers, payload, timeout):
         raise ModelError("استجابة غير صالحة من المزود") from exc
 
 
+def _balanced_json_object(text):
+    """أول كائن JSON متوازن في النص، أو None.
+
+    8 ديسمبر 2026: كان الاستخراج يأخذ من أول "{" إلى آخر "}" في النص، فأي كلام
+    بعد الكائن فيه قوس، أو كائنين متتاليين، يُفسد التحليل ويُسقط الدفعة كلها.
+    هنا نقف عند القوس الذي يُغلق الكائن الأول، ونتجاهل الأقواس داخل النصوص."""
+    start = text.find("{")
+    if start == -1:
+        return None
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:index + 1]
+    return None
+
+
+def _without_trailing_commas(text):
+    """يحذف الفاصلة الزائدة قبل قوس الإغلاق (‎,}‎ أو ‎,]‎)، وهي أشهر عيب في رد النموذج."""
+    return re.sub(r",(\s*[}\]])", r"\1", text)
+
+
 def extract_json(text):
     """يستخرج أول كائن JSON من نص النموذج، ويرفض ما ليس JSON."""
     if not isinstance(text, str) or not text.strip():
         raise ModelError("النموذج أرجع نصاً فارغاً")
     cleaned = text.strip()
-    cleaned = re.sub(r"^```(?:json)?", "", cleaned).strip()
-    cleaned = re.sub(r"```$", "", cleaned).strip()
-    start = cleaned.find("{")
-    end = cleaned.rfind("}")
-    if start == -1 or end == -1 or end <= start:
-        raise ModelError("النموذج لم يرجع كائن JSON")
-    try:
-        return json.loads(cleaned[start:end + 1])
-    except ValueError as exc:
-        raise ModelError("JSON غير صالح من النموذج") from exc
+    cleaned = re.sub(r"```(?:json|JSON)?", "", cleaned).strip()
+    candidate = _balanced_json_object(cleaned)
+    if candidate is None:
+        start = cleaned.find("{")
+        if start == -1:
+            raise ModelError("النموذج لم يرجع كائن JSON")
+        candidate = cleaned[start:]
+    for attempt in (candidate, _without_trailing_commas(candidate)):
+        try:
+            return json.loads(attempt)
+        except ValueError:
+            continue
+    raise ModelError("JSON غير صالح من النموذج")
 
 
 class ModelClient:
