@@ -450,7 +450,14 @@ def main(argv=None):
             print("TB_QUALITY " + json.dumps({k: quality[k] for k in keys if k in quality}, ensure_ascii=False))
         from tb import model_advisors as _ma
         if getattr(_ma, "_RAW", None):
-            print("TB_RAW " + json.dumps(_ma._RAW, ensure_ascii=False))
+            parts = []
+            for _adv, _row in _ma._RAW.items():
+                _sample = (_row.get("sample") or [{}])[0]
+                parts.append("%s:n=%s/abst=%s/zero=%s/st=%s/cf=%s/r=%s" % (
+                    _adv, _row.get("n"), _row.get("abstain"), _row.get("zero"),
+                    _sample.get("stance"), _sample.get("confidence"),
+                    str(_sample.get("reason") or "")[:70]))
+            print("TB_RAW " + " || ".join(parts))
     return code
 
 
