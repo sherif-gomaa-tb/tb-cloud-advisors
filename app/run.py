@@ -458,6 +458,15 @@ def main(argv=None):
                     _sample.get("stance"), _sample.get("confidence"),
                     str(_sample.get("reason") or "")[:70]))
             print("TB_RAW " + " || ".join(parts))
+        try:
+            _two = 0
+            for _d in (locals().get("decisions") or []):
+                _votes = getattr(_d, "votes", None) or []
+                if len([_v for _v in _votes if getattr(_v, "active", False)]) >= 2:
+                    _two += 1
+            print("TB_DEC " + json.dumps({"actions": len([_d for _d in (locals().get("decisions") or []) if getattr(_d, "action", "") in ("BUY", "SELL")]), "symbols_2plus": _two}, ensure_ascii=False))
+        except Exception:
+            pass
     return code
 
 
