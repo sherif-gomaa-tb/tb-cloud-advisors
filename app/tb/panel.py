@@ -50,6 +50,21 @@ def _apply_caution(state, symbol, notional, today):
     return notional * (1.0 - cut), " خفّض الخبراء الاستشاريون الحجم %.0f%% (حذر)." % (cut * 100)
 
 
+EXTENSION_LOOKBACK = 20
+
+
+def extension_pct(snapshot, symbol):
+    """عائد آخر 20 يوماً من إغلاقات اللقطة نفسها، أو None لو التاريخ أقصر من اللازم."""
+    entry = snapshot.get("symbols", {}).get(symbol) or {}
+    closes = [point["close"] for point in entry.get("history", [])]
+    if len(closes) < EXTENSION_LOOKBACK + 1:
+        return None
+    base = closes[-(EXTENSION_LOOKBACK + 1)]
+    if not base:
+        return None
+    return closes[-1] / base - 1.0
+
+
 def score_symbol(opinions, weights):
     """درجة صافية لكل رمز: مجموع (الرأي × الثقة × وزن المستشار) مقسوماً على كتلة الأوزان."""
     per_symbol: Dict[str, Dict[str, object]] = {}
@@ -105,6 +120,20 @@ def decide(snapshot, state, opinions, today):
             decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, 0.0,
                                       "لا قرار: الدرجة الصافية %.2f ونسبة الاتفاق %.0f%%. %s"
                                       % (adjusted, agreement * 100, review_note), votes))
+            continue
+
+        # 8 ديسمبر 2026: حارس التمدد — لا دخول مع اتجاه ممدود (بيع بعد هبوط حاد أو شراء
+        # بعد صعود حاد). العتبة نفسها على الجهتين، ولا يمنع الدخول عكس الحركة (الارتداد).
+        # التغيير الوحيد هو منع الدخول؛ الوقف والحجم وقواعد الخروج لا تمر من هنا.
+        cap = config.DECISION.get("max_extension_pct")
+        extension = extension_pct(snapshot, symbol)
+        chasing = False
+        if cap and extension is not None:
+            chasing = (wants_long and extension >= cap) or (wants_short and extension <= -cap)
+        if chasing:
+            decisions.append(Decision(market, symbol, "HOLD", adjusted, agreement, 0.0, 0.0,
+                                      "لا قرار: الحركة ممدودة (عائد 20 يوماً %.1f%%)؛ لا دخول مع اتجاه ممدود."
+                                      % (extension * 100), votes, blocked_by=["extension"]))
             continue
 
         risk = advisors.risk_verdict(snapshot, state, market, symbol, equity, cash,
