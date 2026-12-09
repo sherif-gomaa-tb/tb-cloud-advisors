@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 71968.1837876,
-      "equity": 99687.56452527252
+      "equity": 99687.56
     },
     "global": {
       "cash": 5399.4,
-      "equity": 5984.937199033668
+      "equity": 5987.62
     },
     "crypto": {
-      "cash": 2502.6929977711593,
-      "equity": 3833.0142680059917
+      "cash": 2501.450804487888,
+      "equity": 3822.727048808111
     }
   },
   "positions": [
@@ -537,38 +537,6 @@
         "strat_rotation": 0.0,
         "trend": 0.0,
         "meanrev": -0.6,
-        "volatility": -0.5
-      }
-    },
-    {
-      "id": 59,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ETHUSDT",
-      "qty": 0.016735688930758323,
-      "entry": 1446.4564100000002,
-      "stop": 1518.4749257435221,
-      "target": 1302.4193785129562,
-      "opened": "2026-12-08",
-      "cost": 24.231651974191088,
-      "notional": 24.207444529661426,
-      "risk_amount": 1.205279476738504,
-      "score": -0.41961582541020975,
-      "reason": "درجة صافية -0.42 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 5.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 42 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "crypto_majors": 0.0,
-        "technical": 0.0,
-        "fundamental": -0.7,
-        "macro": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "strat_funding": 0.0,
-        "trend": 0.0,
-        "meanrev": -0.5,
         "volatility": -0.5
       }
     },
@@ -1964,6 +1932,38 @@
       },
       "score": -0.6430188679245287,
       "intraday": true
+    },
+    {
+      "id": 59,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ETHUSDT",
+      "qty": 0.016735688930758323,
+      "entry": 1446.4564100000002,
+      "exit": 1519.2341632063938,
+      "pnl": -1.2421932832713627,
+      "r": -1.030626761050265,
+      "opened": "2026-12-08",
+      "closed": "2026-12-09",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "crypto_majors": 0.0,
+        "technical": 0.0,
+        "fundamental": -0.7,
+        "macro": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "strat_funding": 0.0,
+        "trend": 0.0,
+        "meanrev": -0.5,
+        "volatility": -0.5
+      },
+      "score": -0.41961582541020975,
+      "intraday": true
     }
   ],
   "weights": {
@@ -1997,8 +1997,8 @@
         "last": "2026-12-06"
       },
       "ETHUSDT": {
-        "count": 1,
-        "last": "2026-12-06"
+        "count": 2,
+        "last": "2026-12-09"
       },
       "BCHUSDT": {
         "count": 2,
@@ -2096,7 +2096,7 @@
       "correct": 2
     },
     "fundamental": {
-      "votes": 0,
+      "votes": 1,
       "correct": 0
     },
     "macro": {
@@ -2116,15 +2116,15 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 38,
-      "correct": 6
+      "votes": 39,
+      "correct": 7
     },
     "trend": {
       "votes": 27,
       "correct": 6
     },
     "volatility": {
-      "votes": 12,
+      "votes": 13,
       "correct": 6
     },
     "strat_rotation": {
@@ -2132,7 +2132,7 @@
       "correct": 0
     },
     "meanrev": {
-      "votes": 2,
+      "votes": 3,
       "correct": 0
     },
     "strat_breakout": {
@@ -4843,9 +4843,18 @@
       "candidate_score": -0.1052,
       "current_score": -0.0111,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-09",
+      "closed": 41,
+      "adopted": false,
+      "heldout": 13,
+      "candidate_score": -0.135,
+      "current_score": -0.0417,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 40,
+  "_last_closed_count": 41,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -5169,9 +5178,29 @@
         "technical",
         "volatility"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "r": -1.030626761050265,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "fundamental",
+        "meanrev",
+        "volatility"
+      ]
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "symbol": "ETHUSDT",
+      "side": "short",
+      "created": "2026-12-09",
+      "until": "2026-12-19",
+      "reason": "3 خسائر من آخر 5 صفقات في نفس الرمز والاتجاه"
+    }
+  ],
   "daily_scores": {
     "global": {
       "n": 6,
@@ -11480,7 +11509,7 @@
     "lots": [],
     "realized_usd": 0.7721830550401971,
     "events": 22,
-    "last_price": 49472.46
+    "last_price": 50617.94
   },
   "intraday_closed": [
     {
@@ -11824,6 +11853,15 @@
       "reason": "وقف الخسارة",
       "pnl": -1.21,
       "r": -1.02
+    },
+    {
+      "id": 59,
+      "date": "2026-12-09",
+      "ts": "2026-12-09T14:56:05.147546+00:00",
+      "symbol": "ETHUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -1.24,
+      "r": -1.03
     }
   ],
   "window_review": {
@@ -55449,27 +55487,27 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-09T14:38:45+00:00",
+    "as_of": "2026-12-09T14:56:05+00:00",
     "prices": {
       "HRHO.CA": 26.61,
       "OCDI.CA": 24.98,
-      "^NDX": 26721.228516,
-      "NEARUSDT": 2.9401,
-      "DOTUSDT": 0.5316,
+      "^NDX": 26843.568359,
+      "NEARUSDT": 2.9887,
+      "DOTUSDT": 0.5419,
       "ALGOUSDT": 0.09615,
-      "BNBUSDT": 457.67,
-      "CRVUSDT": 0.1302,
+      "BNBUSDT": 465.12,
+      "CRVUSDT": 0.1326,
       "FARTCOINUSDT": 0.05681,
-      "FILUSDT": 0.4022,
+      "FILUSDT": 0.4145,
       "LIGHTERUSDT": 1.891,
-      "MANTLEUSDT": 0.2604,
+      "MANTLEUSDT": 0.2667,
       "MORPHOUSDT": 1.2654,
-      "TRUMPUSDT": 0.7515,
-      "WLFIUSDT": 0.00743,
-      "ZROUSDT": 0.6978,
+      "TRUMPUSDT": 0.7666,
+      "WLFIUSDT": 0.00747,
+      "ZROUSDT": 0.7118,
       "AAVEUSDT": 90.86,
-      "ADAUSDT": 0.12982,
-      "AVAXUSDT": 5.81,
+      "ADAUSDT": 0.13301,
+      "AVAXUSDT": 5.923,
       "BCHUSDT": 188.95,
       "BTCUSDT": 49657.23,
       "COMI.CA": 125.97,
@@ -55488,14 +55526,14 @@
       "ETHUSDT": 1484.98,
       "SOLUSDT": 62.02,
       "XRPUSDT": 0.8103,
-      "DOGEUSDT": 0.0495,
+      "DOGEUSDT": 0.05076,
       "LINKUSDT": 7.459,
       "LTCUSDT": 35.93,
       "ATOMUSDT": 1.0086,
       "UNIUSDT": 3.8828,
       "ETCUSDT": 4.684,
-      "HYPEUSDT": 63.72,
-      "SUIUSDT": 0.5996,
+      "HYPEUSDT": 64.21,
+      "SUIUSDT": 0.6126,
       "STRKUSDT": 0.04364,
       "XLMUSDT": 0.124755,
       "TAOUSDT": 150.71,
@@ -55510,7 +55548,7 @@
       "PENGUUSDT": 0.003356,
       "DRVUSDT": 0.32218,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.2073,
+      "WLDUSDT": 0.2127,
       "POLUSDT": 0.06144,
       "ARBUSDT": 0.1012,
       "EULUSDT": 0.706,
@@ -55521,13 +55559,13 @@
       "GRTUSDT": 0.015004,
       "SUPERUSDT": 0.10053,
       "APTUSDT": 0.3569,
-      "TIAUSDT": 0.2456,
+      "TIAUSDT": 0.2502,
       "VETUSDT": 0.004108,
       "PYTHUSDT": 0.0421,
-      "CVXUSDT": 0.881,
+      "CVXUSDT": 0.903,
       "XCNUSDT": 0.002673,
       "SEIUSDT": 0.03109,
-      "GRASSUSDT": 0.2842,
+      "GRASSUSDT": 0.292,
       "JITOSOLUSDT": 81.58,
       "CROUSDT": 0.03522,
       "SKYUSDT": 0.04506,
@@ -55539,7 +55577,7 @@
       "RLCUSDT": 0.2764,
       "ETHFIUSDT": 0.36,
       "ZKUSDT": 0.005977,
-      "PENDLEUSDT": 0.9738,
+      "PENDLEUSDT": 0.9953,
       "BILLUSDT": 0.00396,
       "TOSHIUSDT": 6.9e-05,
       "NMRUSDT": 6.95,
@@ -55547,7 +55585,7 @@
       "VTHOUSDT": 0.000352,
       "REUSDT": 0.172,
       "SENTUSDT": 0.0238,
-      "KITEUSDT": 0.1028,
+      "KITEUSDT": 0.10399,
       "METUSDT": 0.166,
       "JTOUSDT": 0.1539,
       "DBRUSDT": 0.01288,
