@@ -248,3 +248,14 @@ Nothing else moved: no open position is trimmed, closed or re-stopped, stops and
 Revert: `git revert` this commit, or delete the `crypto` key from `MARKET_LIMITS`. The old size comes back on the next cycle with no state change.
 
 Tests: 271 pass (`python3 -m unittest discover -s tests` in `app`).
+
+## 2026-12-09 18:10 Cairo: crypto entries paused (stops untouched)
+Approved explicitly by the account owner (Sherif) via Main at 6:10 PM Cairo ("موافق"), in answer to his own question about why the crypto book keeps losing. The ask was one thing: stop new entries in the crypto book only.
+
+The change is one flag and one check: `guard.ENTRY_PAUSED = {"crypto": "..."}` and, as the first line of `guard.block_reason`, `if book in ENTRY_PAUSED: return "entries_paused"`. Every blocked entry is written to `state["block_log"]` with reason `entries_paused`, so the block shows up in the day record and the report exactly like `exposure_cap` or `one_side_cap` do.
+
+What it does not touch: exits and stops run in step 1 of the cycle, before the guard is ever consulted, so every open position still stops out on its own stop and no position is closed, trimmed or re-stopped by this change. `guard.SIZE_PCT`, `ONE_SIDE_CAP`, the sizing path, the advisor set, the weights, the universe, the slot schedule and the EGX and global books are unchanged; the flag names crypto only.
+
+Revert: set `ENTRY_PAUSED = {}` (one edit, no state change, entries resume on the next cycle) or `git revert` this commit.
+
+Tests: 275 pass. One existing test (`test_engine_blocks_one_side_and_logs_both_percentages`) now lifts the flag inside the test, because the pause is checked before the one-side cap; four new tests in `tests/test_guard.py` cover crypto blocked, EGX untouched, open positions untouched, and the one-line revert.

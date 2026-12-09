@@ -28,6 +28,12 @@ SHORT_MARKETS = ("crypto",)
 # 0.60 يعني ألا يزيد اتجاه واحد عن 60% من notional الكتاب المنشور بعد الدخول الجديد.
 ONE_SIDE_CAP = {"crypto": 0.60}
 
+# إيقاف الدخول (9 ديسمبر 2026، 6:10 م، بموافقة صاحب الحساب عبر Main): كتب لا يُسمح
+# فيها بأي دخول جديد. يمنع الدخول فقط: الستوبات والخروج تُنفَّذ في الخطوة 1 قبل الحارس،
+# والمراكز المفتوحة لا تُمس ولا تُقلَّص. كل منع يُسجَّل في block_log بسبب entries_paused.
+# للرجوع: ENTRY_PAUSED = {} — كلمة واحدة، بلا أي أثر آخر.
+ENTRY_PAUSED = {"crypto": "9 ديسمبر 2026، 6:10 م"}
+
 
 def _equity(state, book):
     try:
@@ -136,6 +142,8 @@ def one_side_check(state, book, action, amount, pending_side=None):
 
 def block_reason(state, book, symbol=None, pending=None):
     """سبب منع الدخول الآن، أو None إن كان مسموحاً. لا سقف أسماء."""
+    if book in ENTRY_PAUSED:
+        return "entries_paused"
     if book in halted(state):
         return "halt"
     equity = _equity(state, book)
