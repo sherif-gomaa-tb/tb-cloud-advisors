@@ -235,3 +235,16 @@ The change is one gate in `panel.decide`, after the score and agreement test and
 Replay of the 39 closed trades against OKX daily closes: 23 of the 35 measurable trades would have been refused, removing -212.52 USD of the -194.49 USD realised on those 35 (two of the 23 were winners: +17.11 and +7.13), leaving 12 trades and +18.03 USD. At a 0.25 threshold the guard refuses 16 and leaves -35.37 USD, so 0.20 is not a knife-edge fit. This is one regime, four days and 35 trades: a sanity check on the recorded book, not a validation.
 
 Tests: `tests/test_v089.py` (7 new, 256 total).
+
+## 2026-12-09: crypto entry size halved (temporary, until the loss cause is known)
+Approved explicitly by the account owner (Sherif) via Main at 1:01 PM Cairo, after the crypto book sat at -4.5% (3,839.44 of 4,018.81 USD) with 20 open positions. The ask was one thing only: a smaller new entry in the crypto book, nothing else.
+
+The recorded evidence behind it: 39 closed crypto trades, 9 winners (23.1%), average win +18.63 USD, average loss -12.47 USD, realised -206.59 USD, average R -0.34. At those win and loss averages break-even needs about a 40% hit rate, so the loss is a thin edge, not a size problem; the size cut slows the bleed (about -0.13% of book per trade to about -0.06%) and does not fix the edge. The diagnosis of the edge itself is a separate conversation and nothing here starts it.
+
+The change is two edits, both sizing: `MARKET_LIMITS["crypto"] = {"risk_per_trade_pct": 0.0025}` in `config.py`, and `advisors.risk_verdict` reading the per-market risk from `MARKET_LIMITS` first and falling back to `RISK["risk_per_trade_pct"]` (0.005) when a market has no entry. Effect on a new crypto entry: risk per trade 0.5% -> 0.25% of the book, so a typical entry of about 150 USD becomes about 75 USD. EGX and global have no key and keep 0.5% exactly as before.
+
+Nothing else moved: no open position is trimmed, closed or re-stopped, stops and targets stay as they are, `guard.SIZE_PCT` (12% ceiling) and `ONE_SIDE_CAP` (crypto 60%) are untouched, and the slot count, the 15-new-positions-per-day cap, the entry gate, the advisor set, the weights and the universe are unchanged.
+
+Revert: `git revert` this commit, or delete the `crypto` key from `MARKET_LIMITS`. The old size comes back on the next cycle with no state change.
+
+Tests: 271 pass (`python3 -m unittest discover -s tests` in `app`).

@@ -342,8 +342,11 @@ def risk_verdict(snapshot, state, market, symbol, market_equity, cash, extra_exp
     if room <= 0:
         return RiskVerdict(False, 0.0, stop_pct, notes + ["التعرض الإجمالي وصل الحد الأقصى."])
 
+    # سقف المخاطرة لكل صفقة: خاص بالسوق إن وُجد في MARKET_LIMITS، وإلا الافتراضي العام.
+    risk_pct = (config.MARKET_LIMITS.get(market) or {}).get(
+        "risk_per_trade_pct", config.RISK["risk_per_trade_pct"])
     notional = min(
-        market_equity * config.RISK["risk_per_trade_pct"] / stop_pct,
+        market_equity * risk_pct / stop_pct,
         market_equity * config.RISK["max_position_pct"],
         cash,
         room,
