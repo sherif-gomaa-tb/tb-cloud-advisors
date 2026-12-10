@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3248.7790187181054,
+      "cash": 3510.3015682156097,
       "equity": 3816.79
     }
   },
@@ -157,36 +157,6 @@
         "egx": 1.0,
         "strat_meanrev": -0.5,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 45,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "TRUMPUSDT",
-      "qty": 173.59926841155666,
-      "entry": 0.7354321,
-      "stop": 0.7942666680000001,
-      "target": 0.617762964,
-      "opened": "2026-12-06",
-      "cost": 127.79814500090116,
-      "notional": 127.67047452637479,
-      "risk_amount": 10.213637962109983,
-      "score": -0.31304347826086965,
-      "reason": "درجة صافية -0.31 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 213 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.8
       }
     },
     {
@@ -336,36 +306,6 @@
         "strat_rotation": 0.0,
         "trend": 0.0,
         "meanrev": 0.4,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 56,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "PENDLEUSDT",
-      "qty": 272.81357361293203,
-      "entry": 0.95877915,
-      "stop": 0.8886369288979452,
-      "target": 1.0990635922041097,
-      "opened": "2026-12-07",
-      "cost": 261.82953418328646,
-      "notional": 261.5679662170694,
-      "risk_amount": 19.13575,
-      "score": 0.36,
-      "reason": "درجة صافية 0.36 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 7.3% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 262 من عملة السوق بعد حدود المخاطر.",
-      "strategy": [
-        "strat_meanrev"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.3,
         "volatility": 0.0
       }
     },
@@ -1960,6 +1900,64 @@
         "volatility": 0.0
       },
       "score": 0.36
+    },
+    {
+      "id": 56,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "PENDLEUSDT",
+      "qty": 272.81357361293203,
+      "entry": 0.95877915,
+      "exit": 0.98440755,
+      "pnl": 6.4616476821575475,
+      "r": 0.33767412733535646,
+      "opened": "2026-12-07",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "strat_meanrev"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.3,
+        "volatility": 0.0
+      },
+      "score": 0.36
+    },
+    {
+      "id": 45,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "TRUMPUSDT",
+      "qty": 173.59926841155666,
+      "entry": 0.7354321,
+      "exit": 0.7736866499999999,
+      "pnl": -6.76863236793967,
+      "r": -0.6627053350676406,
+      "opened": "2026-12-06",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.8
+      },
+      "score": -0.31304347826086965
     }
   ],
   "weights": {
@@ -2069,6 +2067,10 @@
         "last": "2026-12-08"
       },
       "^NDX": {
+        "count": 1,
+        "last": "2026-12-10"
+      },
+      "TRUMPUSDT": {
         "count": 1,
         "last": "2026-12-10"
       }
