@@ -25,6 +25,8 @@ jobs:
         env:
           TB_STATE_DIR: ${{ github.workspace }}/state
         run: |
+          git config user.name "cloud-advisors"
+          git config user.email "cloud-advisors@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             python3 close_now.py
             git add -A state
