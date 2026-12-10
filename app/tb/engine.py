@@ -651,6 +651,21 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         if lessons.is_blocked(state, decision.symbol, side, today):
             blocked_by_lesson.append(decision.symbol)
             continue
+        # 10 ديسمبر 2026 (موافقة صريحة من شريف عبر Main على الخيار 3): سقف 5 صفقات
+        # جديدة في اليوم يكون trend هو الصوت القائد فيها، لكتاب الكريبتو وحده.
+        # يمنع الدخول فقط؛ لا يمس وقفاً ولا هدفاً ولا حجماً ولا أي كتاب آخر.
+        cap_blocked, cap_used, cap = guard.trend_cap_check(
+            state, now_local.date().isoformat(), decision)
+        if cap_blocked:
+            guard.log_block(state, today, decision.market, decision.symbol, "trend_daily_cap",
+                            {"used": cap_used, "cap": cap})
+            guard_blocked.append({"book": decision.market, "symbol": decision.symbol,
+                                  "reason": "trend_daily_cap", "used": cap_used, "cap": cap})
+            decision.reason = ("منع دخول %s: سقف %d صفقات في اليوم يقودها trend وصل "
+                               "(%d اليوم) في كتاب الكريبتو." % (decision.symbol, cap, cap_used))
+            decision.action = "HOLD"
+            decision.notional = 0.0
+            continue
         position = broker.open_position(state, decision, entry["price"], today, decision.votes)
         if position:
             executed.append(position)

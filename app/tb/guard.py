@@ -165,6 +165,59 @@ def log_block(state, today, book, symbol, reason, extra=None):
     return entry
 
 
+# ---------------------------------------------------------------------------
+# سقف صفقات trend اليومي (10 ديسمبر 2026، موافقة صريحة من شريف عبر Main على الخيار 3)
+# في كتاب العملات الرقمية فقط: لا يُسمح بأكثر من 5 صفقات جديدة في اليوم يكون صوت
+# trend هو الصوت القائد فيها. يمنع الدخول فقط، ولا يمس وقفاً ولا هدفاً ولا حجماً ولا
+# أي صوت أو كتاب آخر. كل منع يُسجَّل في block_log بالسبب trend_daily_cap.
+# ---------------------------------------------------------------------------
+TREND_DAILY_CAP = 5
+TREND_VOICE = "trend"
+
+
+def leading_voice(votes):
+    """الصوت القائد: الخبير صاحب أقوى رأي مطلق (نفس ما يُحفظ في opinions المركز)."""
+    best, best_abs = "", 0.0
+    for vote in votes or []:
+        try:
+            value = abs(float(getattr(vote, "stance", 0.0) or 0.0))
+        except (TypeError, ValueError):
+            continue
+        if value > best_abs:
+            best = str(getattr(vote, "advisor", "") or "")
+            best_abs = value
+    return best
+
+
+def trend_entries_today(state, day):
+    """عدد صفقات الكريبتو التي قادها trend واتفتحت في يوم معيّن (توقيت القاهرة).
+
+    يُحسب من السجل نفسه لا من عدّاد: المراكز المفتوحة الآن + المغلقة التي فُتحت في
+    اليوم، حتى لا يضيع شيء لو أُغلق مركز في نفس اليوم أو أُعيد تحميل الحالة."""
+    total = 0
+    records = list(state.get("positions") or []) + list(state.get("closed") or [])
+    for record in records:
+        if record.get("market") != "crypto" or record.get("opened") != day:
+            continue
+        opinions = record.get("opinions") or {}
+        if not opinions:
+            continue
+        voice = max(opinions.items(), key=lambda item: abs(float(item[1] or 0.0)))[0]
+        if voice == TREND_VOICE:
+            total += 1
+    return total
+
+
+def trend_cap_check(state, day, decision):
+    """سقف trend اليومي. يرجع (محظور؟, المستخدم اليوم, السقف)."""
+    used = trend_entries_today(state, day)
+    if getattr(decision, "market", None) != "crypto":
+        return False, used, TREND_DAILY_CAP
+    if leading_voice(getattr(decision, "votes", None)) != TREND_VOICE:
+        return False, used, TREND_DAILY_CAP
+    return used >= TREND_DAILY_CAP, used, TREND_DAILY_CAP
+
+
 def clamp(notional, state, book):
     """سقف صارم بعد أي تسعير من المتحكم."""
     return min(float(notional or 0.0), _equity(state, book) * SIZE_PCT)
