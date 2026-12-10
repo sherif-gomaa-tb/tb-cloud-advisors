@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "07:00",
+ "slot": "09:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-10T09:09:07.003736Z",
+ "run_at_utc": "2026-12-10T10:37:00.519400Z",
  "event": "schedule",
  "ai_key_present": true,
  "summary": {
@@ -23,8 +23,8 @@
   "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": null,
-  "closed_total": 52,
-  "win_rate": 0.346,
+  "closed_total": 56,
+  "win_rate": 0.393,
   "active_lessons": 1,
   "version": "0.8.5"
  }
