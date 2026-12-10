@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3516.603016496241,
+      "cash": 3770.695604085216,
       "equity": 3828.62
     }
   },
@@ -130,36 +130,6 @@
       }
     },
     {
-      "id": 46,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "WLFIUSDT",
-      "qty": 5669.522489890088,
-      "entry": 0.007506245000000001,
-      "stop": 0.008106744600000002,
-      "target": 0.0063052458,
-      "opened": "2026-12-06",
-      "cost": 42.59938166696715,
-      "notional": 42.556824842125025,
-      "risk_amount": 3.404545987370002,
-      "score": -0.4846153846153846,
-      "reason": "درجة صافية -0.48 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 85 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 50% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -1.0
-      }
-    },
-    {
       "id": 49,
       "market": "crypto",
       "side": "short",
@@ -217,36 +187,6 @@
         "trend": 0.0,
         "meanrev": 0.0,
         "volatility": -0.5
-      }
-    },
-    {
-      "id": 53,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "CVXUSDT",
-      "qty": 289.0898867374052,
-      "entry": 0.8274134999999999,
-      "stop": 0.7612204199999999,
-      "target": 0.9597996599999998,
-      "opened": "2026-12-07",
-      "cost": 239.436071875,
-      "notional": 239.196875,
-      "risk_amount": 19.13575,
-      "score": 0.4,
-      "reason": "درجة صافية 0.40 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 239 من عملة السوق بعد حدود المخاطر.",
-      "strategy": [
-        "strat_meanrev"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.4,
-        "volatility": 0.0
       }
     },
     {
@@ -1956,6 +1896,64 @@
         "volatility": -0.9
       },
       "score": -0.38999999999999996
+    },
+    {
+      "id": 53,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "CVXUSDT",
+      "qty": 289.0898867374052,
+      "entry": 0.8274134999999999,
+      "exit": 0.877561,
+      "pnl": 14.00424421006889,
+      "r": 0.7318367040784338,
+      "opened": "2026-12-07",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "strat_meanrev"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.4,
+        "volatility": 0.0
+      },
+      "score": 0.4
+    },
+    {
+      "id": 46,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "WLFIUSDT",
+      "qty": 5669.522489890088,
+      "entry": 0.007506245000000001,
+      "exit": 0.00738369,
+      "pnl": 0.652271503906359,
+      "r": 0.19158839572915745,
+      "opened": "2026-12-06",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -1.0
+      },
+      "score": -0.4846153846153846
     }
   ],
   "weights": {
