@@ -1,9 +1,12 @@
 name: manual-close
-# يقفل مركز واحد عند الطلب. زرار البيع في اللوحة بيكتب state/close-request.json،
-# والـworkflow ده بيقراه ويقفل المركز بنفس دالة الإغلاق بتاعة الوسيط، وبعدها بيحفظ الحالة.
+# يقفل كل المراكز اللي اللوحة طلبتها. كل دوسة على زرار البيع بتكتب ملف مستقل في
+# state/requests/<الرمز>.json، والـworkflow ده بيشتغل مرة مع كل push وبيـنفّذ كل ملفات
+# الطلبات الموجودة ويحفظ الحالة، وبعدها بيمسح كل ملف اتنفّذ. push بيوصل والـrun في
+# الطابور محتاج run واحد زيادة بس، لأن الـrun الواحد بيفضّي المجلد كله.
 on:
   push:
     paths:
+      - state/requests/**
       - state/close-request.json
   workflow_dispatch:
 permissions:
@@ -18,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: close the requested position
+      - name: close every requested position
         env:
           TB_STATE_DIR: ${{ github.workspace }}/state
         run: python3 close_now.py
