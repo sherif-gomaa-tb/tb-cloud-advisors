@@ -16,7 +16,7 @@
       "equity": 5987.81
     },
     "crypto": {
-      "cash": 2653.8295756323164,
+      "cash": 2915.333497740966,
       "equity": 3832.75
     }
   },
@@ -45,31 +45,6 @@
         "macro": 0.3,
         "strat_meanrev": 0.0,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 13,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "NEARUSDT",
-      "qty": 94.13969666229438,
-      "entry": 2.6945466,
-      "stop": 2.478982872,
-      "target": 3.1256740559999994,
-      "opened": "2026-12-05",
-      "cost": 253.91746336598308,
-      "notional": 253.66379956641666,
-      "risk_amount": 20.293103965313332,
-      "score": 0.408,
-      "reason": "درجة صافية 0.41 مع اتفاق المستشارين 100% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 254 من عملة السوق بعد حدود المخاطر.",
-      "strategy": [
-        "strat_meanrev",
-        "strat_rotation"
-      ],
-      "opinions": {
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.4
       }
     },
     {
@@ -1964,6 +1939,30 @@
       },
       "score": 0.4,
       "intraday": true
+    },
+    {
+      "id": 13,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "NEARUSDT",
+      "qty": 94.13969666229438,
+      "entry": 2.6945466,
+      "exit": 2.780609,
+      "pnl": 7.586458742666167,
+      "r": 0.3738441766047016,
+      "opened": "2026-12-05",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "strat_meanrev",
+        "strat_rotation"
+      ],
+      "opinions": {
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.4
+      },
+      "score": 0.408
     }
   ],
   "weights": {
