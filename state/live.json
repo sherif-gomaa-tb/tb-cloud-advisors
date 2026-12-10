@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3736.090105591199,
+      "cash": 3738.126404418479,
       "equity": 3896.3
     }
   },
@@ -97,36 +97,6 @@
         "egx": 1.0,
         "strat_meanrev": -0.5,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 50,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "AVAXUSDT",
-      "qty": 36.59752075386682,
-      "entry": 5.695151000000001,
-      "stop": 6.012111886842853,
-      "target": 5.061229226314297,
-      "opened": "2026-12-06",
-      "cost": 208.63683532582428,
-      "notional": 208.42840691890538,
-      "risk_amount": 11.599982634395314,
-      "score": -0.3933333333333332,
-      "reason": "درجة صافية -0.39 مع اتفاق المستشارين 67% (عدد الآراء 3)، ومعامل الثقة 1.13. وقف الخسارة 5.6% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 347 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": -0.7,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.5
       }
     },
     {
@@ -2123,6 +2093,35 @@
         "volatility": 0.2
       },
       "score": 0.21042766430973253
+    },
+    {
+      "id": 50,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "AVAXUSDT",
+      "qty": 36.59752075386682,
+      "entry": 5.695151000000001,
+      "exit": 5.6338155,
+      "pnl": 2.036298827279933,
+      "r": 0.1755432651461104,
+      "opened": "2026-12-06",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": -0.7,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.5
+      },
+      "score": -0.3933333333333332
     }
   ],
   "weights": {
@@ -2170,10 +2169,6 @@
       "ALGOUSDT": {
         "count": 2,
         "last": "2026-12-08"
-      },
-      "AVAXUSDT": {
-        "count": 1,
-        "last": "2026-12-06"
       },
       "BTCUSDT": {
         "count": 2,
