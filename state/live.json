@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3738.126404418479,
+      "cash": 3738.969259102945,
       "equity": 3896.3
     }
   },
@@ -127,36 +127,6 @@
         "trend": 0.0,
         "meanrev": 0.3,
         "volatility": 0.0
-      }
-    },
-    {
-      "id": 60,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "DOTUSDT",
-      "qty": 195.09754197126298,
-      "entry": 0.5411293,
-      "stop": 0.5769357666080127,
-      "target": 0.46951636678397457,
-      "opened": "2026-12-08",
-      "cost": 105.67856931494879,
-      "notional": 105.57299631863016,
-      "risk_amount": 6.985753621899391,
-      "score": -0.5035422374100847,
-      "reason": "درجة صافية -0.50 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 6.6% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 176 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.8,
-        "technical": 0.0,
-        "fundamental": -0.75,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.4
       }
     },
     {
@@ -2122,6 +2092,35 @@
         "volatility": -0.5
       },
       "score": -0.3933333333333332
+    },
+    {
+      "id": 60,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "DOTUSDT",
+      "qty": 195.09754197126298,
+      "entry": 0.5411293,
+      "exit": 0.536268,
+      "pnl": 0.842854684466284,
+      "r": 0.12065336541844944,
+      "opened": "2026-12-08",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.8,
+        "technical": 0.0,
+        "fundamental": -0.75,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.4
+      },
+      "score": -0.5035422374100847
     }
   ],
   "weights": {
@@ -2203,10 +2202,6 @@
         "last": "2026-12-07"
       },
       "MORPHOUSDT": {
-        "count": 1,
-        "last": "2026-12-08"
-      },
-      "DOTUSDT": {
         "count": 1,
         "last": "2026-12-08"
       },
