@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3773.048360840608,
+      "cash": 3776.38619764847,
       "equity": 3850.46
     }
   },
@@ -304,66 +304,6 @@
         "trend": -0.2,
         "meanrev": 0.0,
         "volatility": -0.2
-      }
-    },
-    {
-      "id": 63,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "DOGEUSDT",
-      "qty": 3577.6712848253874,
-      "entry": 0.04889554,
-      "stop": 0.052247834074883225,
-      "target": 0.04219095185023355,
-      "opened": "2026-12-09",
-      "cost": 175.10710158344517,
-      "notional": 174.93216941403114,
-      "risk_amount": 11.993406250000003,
-      "score": -0.28809586801924253,
-      "reason": "درجة صافية -0.29 مع اتفاق المستشارين 71% (عدد الآراء 7)، ومعامل الثقة 1.17. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 280 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.4,
-        "technical": -0.7,
-        "fundamental": -0.3,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.4,
-        "meanrev": 0.2,
-        "volatility": -0.3
-      }
-    },
-    {
-      "id": 65,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "SUIUSDT",
-      "qty": 119.36316865357544,
-      "entry": 0.5993002000000001,
-      "stop": 0.6257247861145669,
-      "target": 0.5464510277708661,
-      "opened": "2026-12-09",
-      "cost": 71.60590521756822,
-      "notional": 71.5343708467215,
-      "risk_amount": 3.1541223289939873,
-      "score": -0.2180279394108287,
-      "reason": "درجة صافية -0.22 مع اتفاق المستشارين 71% (عدد الآراء 7)، ومعامل الثقة 1.17. وقف الخسارة 4.4% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 119 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.3,
-        "technical": -0.3,
-        "fundamental": -0.6,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.4,
-        "meanrev": 0.3,
-        "volatility": -0.3
       }
     },
     {
@@ -1953,6 +1893,64 @@
         "volatility": -0.5
       },
       "score": -0.48868525319900286
+    },
+    {
+      "id": 63,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "DOGEUSDT",
+      "qty": 3577.6712848253874,
+      "entry": 0.04889554,
+      "exit": 0.04814406,
+      "pnl": 2.5136162477065467,
+      "r": 0.20958318223453376,
+      "opened": "2026-12-09",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.4,
+        "technical": -0.7,
+        "fundamental": -0.3,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.4,
+        "meanrev": 0.2,
+        "volatility": -0.3
+      },
+      "score": -0.28809586801924253
+    },
+    {
+      "id": 65,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "SUIUSDT",
+      "qty": 119.36316865357544,
+      "entry": 0.5993002000000001,
+      "exit": 0.59179575,
+      "pnl": 0.8242205601556154,
+      "r": 0.2613153435994038,
+      "opened": "2026-12-09",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.3,
+        "technical": -0.3,
+        "fundamental": -0.6,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.4,
+        "meanrev": 0.3,
+        "volatility": -0.3
+      },
+      "score": -0.2180279394108287
     }
   ],
   "weights": {
@@ -1970,10 +1968,6 @@
   "counters": {
     "losses": {
       "LINKUSDT": {
-        "count": 2,
-        "last": "2026-12-06"
-      },
-      "DOGEUSDT": {
         "count": 2,
         "last": "2026-12-06"
       },
@@ -2018,10 +2012,6 @@
         "last": "2026-12-09"
       },
       "ETCUSDT": {
-        "count": 1,
-        "last": "2026-12-06"
-      },
-      "SUIUSDT": {
         "count": 1,
         "last": "2026-12-06"
       },
