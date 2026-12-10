@@ -1,5 +1,8 @@
 """اختبارات حارس الكتب - المواصفة المعدلة (6 ديسمبر 2026): لا سقف أسماء، تكبير اتجاهي."""
 
+import unittest
+from unittest import mock
+
 from tb import guard
 
 
@@ -165,7 +168,13 @@ class OneSideCapTest(unittest.TestCase):
 
 
 class EntryPausedTest(unittest.TestCase):
-    """9 ديسمبر 2026 (شريف عبر Main): إيقاف الدخول في كتاب الكريبتو فقط."""
+    """9 ديسمبر 2026 (شريف عبر Main): إيقاف الدخول في كتاب الكريبتو فقط.
+
+    10 ديسمبر 12:04 م: رُفع الإيقاف عن الكريبتو بموافقة شريف حتى يعمل سقف صفقات
+    trend. الاختبارات دي بتشغّل المفتاح بنفسها، فتختبر الميكانيزم لا قيمة الإعداد
+    الحالية، وتفضل صالحة لو رجع الإيقاف في أي وقت."""
+
+    PAUSED = {"crypto": "اختبار"}
 
     class D:
         def __init__(self, symbol, action, notional, market="crypto"):
@@ -177,7 +186,8 @@ class EntryPausedTest(unittest.TestCase):
         s = _state()
         decisions = [self.D("BTCUSDT", "BUY", 100.0),
                      self.D("COMI.CA", "BUY", 5000.0, market="egx")]
-        blocked = engine.apply_guard(s, decisions, "2026-12-09")
+        with mock.patch.object(guard, "ENTRY_PAUSED", self.PAUSED):
+            blocked = engine.apply_guard(s, decisions, "2026-12-09")
         self.assertEqual(decisions[0].action, "HOLD")
         self.assertEqual(decisions[0].notional, 0.0)
         self.assertNotEqual(decisions[1].action, "HOLD")
@@ -190,14 +200,16 @@ class EntryPausedTest(unittest.TestCase):
         from tb import engine
         s = _state(pos=[_pos("ETHUSDT", 200.0, side="short")])
         before = [dict(p) for p in s["positions"]]
-        engine.apply_guard(s, [self.D("SOLUSDT", "BUY", 100.0)], "2026-12-09")
+        with mock.patch.object(guard, "ENTRY_PAUSED", self.PAUSED):
+            engine.apply_guard(s, [self.D("SOLUSDT", "BUY", 100.0)], "2026-12-09")
         self.assertEqual(s["positions"], before)
 
     def test_pause_does_not_block_stop_exits(self):
         # الخروج يتم في الخطوة 1 قبل الحارس؛ الحارس لا يلمس المركز المفتوح.
         s = _state(pos=[_pos("ETHUSDT", 200.0, side="short")])
         self.assertEqual(len(guard.open_positions(s, "crypto")), 1)
-        guard.block_reason(s, "crypto", "SOLUSDT")
+        with mock.patch.object(guard, "ENTRY_PAUSED", self.PAUSED):
+            guard.block_reason(s, "crypto", "SOLUSDT")
         self.assertEqual(len(guard.open_positions(s, "crypto")), 1)
 
     def test_revert_by_clearing_the_flag(self):

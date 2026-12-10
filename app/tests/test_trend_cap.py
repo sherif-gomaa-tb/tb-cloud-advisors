@@ -113,6 +113,18 @@ class TestTrendCapCheck(unittest.TestCase):
         self.assertFalse(blocked)
 
 
+class TestEntryPauseSwitch(unittest.TestCase):
+    """مفتاح إيقاف الدخول: رُفع عن الكريبتو 10 ديسمبر 12:04 م بموافقة شريف،
+    لكن الميكانيزم نفسه يفضل مغطى باختبار حتى لا يُكسر بصمت."""
+
+    def test_pause_blocks_and_lift_allows(self):
+        state = broker.new_state(DAY)
+        with mock.patch.object(guard, "ENTRY_PAUSED", {"crypto": "اختبار"}):
+            self.assertEqual(guard.block_reason(state, "crypto", "BTCUSDT"), "entries_paused")
+        with mock.patch.object(guard, "ENTRY_PAUSED", {}):
+            self.assertIsNone(guard.block_reason(state, "crypto", "BTCUSDT"))
+
+
 class TestEngineWiring(unittest.TestCase):
     def _run(self, state, decisions):
         snapshot = copy.deepcopy(SNAPSHOT)
