@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3510.3015682156097,
+      "cash": 3516.168115435988,
       "equity": 3828.62
     }
   },
@@ -103,36 +103,6 @@
         "egx": 1.0,
         "strat_meanrev": -0.5,
         "strat_breakout": 0.0
-      }
-    },
-    {
-      "id": 41,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "MANTLEUSDT",
-      "qty": 534.3580702355861,
-      "entry": 0.26346820000000004,
-      "stop": 0.28454565600000004,
-      "target": 0.22131328800000002,
-      "opened": "2026-12-06",
-      "cost": 140.9271452793639,
-      "notional": 140.78635892044346,
-      "risk_amount": 11.262908713635477,
-      "score": -0.23727272727272722,
-      "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 245 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.7
       }
     },
     {
@@ -1958,6 +1928,35 @@
         "volatility": -0.8
       },
       "score": -0.31304347826086965
+    },
+    {
+      "id": 41,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "MANTLEUSDT",
+      "qty": 534.3580702355861,
+      "entry": 0.26346820000000004,
+      "exit": 0.25222605,
+      "pnl": 5.866547220378583,
+      "r": 0.5208731926661385,
+      "opened": "2026-12-06",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.7
+      },
+      "score": -0.23727272727272722
     }
   ],
   "weights": {
