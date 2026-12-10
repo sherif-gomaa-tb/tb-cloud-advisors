@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3770.695604085216,
+      "cash": 3773.048360840608,
       "equity": 3850.46
     }
   },
@@ -217,36 +217,6 @@
         "trend": 0.0,
         "meanrev": 0.3,
         "volatility": 0.0
-      }
-    },
-    {
-      "id": 58,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "BNBUSDT",
-      "qty": 0.4177190571887308,
-      "entry": 450.32472500000006,
-      "stop": 476.7482183590807,
-      "target": 397.4777382818388,
-      "opened": "2026-12-08",
-      "cost": 188.29732877533027,
-      "notional": 188.1092195557745,
-      "risk_amount": 11.037596733587845,
-      "score": -0.48868525319900286,
-      "reason": "درجة صافية -0.49 مع اتفاق المستشارين 75% (عدد الآراء 4)، ومعامل الثقة 1.20. وقف الخسارة 5.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 327 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": -0.8,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": -0.6,
-        "volatility": -0.5
       }
     },
     {
@@ -1954,6 +1924,35 @@
         "volatility": -1.0
       },
       "score": -0.4846153846153846
+    },
+    {
+      "id": 58,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "BNBUSDT",
+      "qty": 0.4177190571887308,
+      "entry": 450.32472500000006,
+      "exit": 444.24200999999994,
+      "pnl": 2.352756755392027,
+      "r": 0.21315842680069066,
+      "opened": "2026-12-08",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": -0.8,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": -0.6,
+        "volatility": -0.5
+      },
+      "score": -0.48868525319900286
     }
   ],
   "weights": {
@@ -2043,10 +2042,6 @@
         "last": "2026-12-06"
       },
       "LTCUSDT": {
-        "count": 1,
-        "last": "2026-12-07"
-      },
-      "BNBUSDT": {
         "count": 1,
         "last": "2026-12-07"
       },
