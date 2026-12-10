@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3738.969259102945,
+      "cash": 3815.3620193060315,
       "equity": 3896.3
     }
   },
@@ -184,36 +184,6 @@
         "trend": -0.2,
         "meanrev": 0.0,
         "volatility": -0.2
-      }
-    },
-    {
-      "id": 72,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "GRASSUSDT",
-      "qty": 242.95802849827174,
-      "entry": 0.29964975,
-      "stop": 0.27567777,
-      "target": 0.34759370999999994,
-      "opened": "2026-12-10",
-      "cost": 72.8751148125,
-      "notional": 72.8023125,
-      "risk_amount": 5.824185,
-      "score": 0.2916721142305898,
-      "reason": "درجة صافية 0.29 مع اتفاق المستشارين 83% (عدد الآراء 6)، ومعامل الثقة 1.27. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 121 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "strat_meanrev"
-      ],
-      "opinions": {
-        "altcoins": -0.2,
-        "technical": 0.2,
-        "fundamental": 0.2,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.2,
-        "volatility": 0.2
       }
     }
   ],
@@ -2121,6 +2091,35 @@
         "volatility": -0.4
       },
       "score": -0.5035422374100847
+    },
+    {
+      "id": 72,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "GRASSUSDT",
+      "qty": 242.95802849827174,
+      "entry": 0.29964975,
+      "exit": 0.31474255,
+      "pnl": 3.517645390586196,
+      "r": 0.6039721249558859,
+      "opened": "2026-12-10",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "strat_meanrev"
+      ],
+      "opinions": {
+        "altcoins": -0.2,
+        "technical": 0.2,
+        "fundamental": 0.2,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.2,
+        "volatility": 0.2
+      },
+      "score": 0.2916721142305898
     }
   ],
   "weights": {
