@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3516.168115435988,
+      "cash": 3516.603016496241,
       "equity": 3828.62
     }
   },
@@ -157,36 +157,6 @@
         "trend": 0.0,
         "meanrev": 0.0,
         "volatility": -1.0
-      }
-    },
-    {
-      "id": 47,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "ZROUSDT",
-      "qty": 30.926272547058858,
-      "entry": 0.7224386,
-      "stop": 0.7802336880000001,
-      "target": 0.606848424,
-      "opened": "2026-12-06",
-      "cost": 22.364675375157752,
-      "notional": 22.342333042115637,
-      "risk_amount": 1.787386643369251,
-      "score": -0.38999999999999996,
-      "reason": "درجة صافية -0.39 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 43 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 48% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.9
       }
     },
     {
@@ -1957,6 +1927,35 @@
         "volatility": -0.7
       },
       "score": -0.23727272727272722
+    },
+    {
+      "id": 47,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "ZROUSDT",
+      "qty": 30.926272547058858,
+      "entry": 0.7224386,
+      "exit": 0.70765365,
+      "pnl": 0.4349010602525228,
+      "r": 0.24331672269449642,
+      "opened": "2026-12-06",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.9
+      },
+      "score": -0.38999999999999996
     }
   ],
   "weights": {
