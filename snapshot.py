@@ -11,9 +11,46 @@ import time
 
 PATHS = ("state", "status", "reports")
 
+# 10 Dec: the daily file was doubling every day (0.7 MB on the 8th, 1.2 on the 9th,
+# 2.3 on the 10th) because the state carries up to five near-complete copies of
+# itself in `pre_day`, and every copy keeps its own `intraday_days` run log. Left
+# alone it would pass GitHub's 100 MB per-file limit around the 16th-17th. The
+# snapshot is a restore point, not the working state: it keeps the newest pre-day
+# copy, without the nested run log (the top-level one is kept, capped), and every
+# other field exactly as the state holds it. Nothing here changes a trading rule.
+PRE_DAY_KEEP = 1
+INTRADAY_KEEP = 1
+
 
 def _now():
     return datetime.datetime.now(datetime.timezone.utc)
+
+
+def slim(data, snap_date):
+    """نسخة أخف من الحالة للحفظ في اللقطة اليومية.
+
+    لا تمسّ state/live.json: تُبنى نسخة جديدة، والملف المحفوظ هو وحده الذي يُقصّ.
+    pre_day: أحدث نسخة فقط، وبلا سجل intraday_days المتداخل.
+    intraday_days: كل تشغيلات يوم اللقطة + آخر INTRADAY_KEEP تشغيل قبله.
+    """
+    out = dict(data)
+    pre = data.get("pre_day")
+    if isinstance(pre, dict) and pre:
+        keep = {}
+        for day in sorted(pre)[-PRE_DAY_KEEP:]:
+            entry = pre[day]
+            if isinstance(entry, dict):
+                entry = dict(entry)
+                entry["intraday_days"] = []
+            keep[day] = entry
+        out["pre_day"] = keep
+    runs = data.get("intraday_days")
+    if isinstance(runs, list):
+        older = [r for r in runs if str(r.get("date") or "") < snap_date]
+        older = older[-INTRADAY_KEEP:] if INTRADAY_KEEP > 0 else []
+        same = [r for r in runs if str(r.get("date") or "") >= snap_date]
+        out["intraday_days"] = older + same
+    return out
 
 
 def write_snapshot(state_dir="state"):
@@ -28,10 +65,12 @@ def write_snapshot(state_dir="state"):
         return dst  # نسخة اليوم موجودة بالفعل؛ لا نعيد كتابتها كل تِك
     with open(src, encoding="utf-8") as f:
         data = json.load(f)
-    payload = {"snapshot_utc": _now().isoformat() + "Z", "state": data}
+    snap_date = _now().strftime("%Y-%m-%d")
+    payload = {"snapshot_utc": _now().isoformat() + "Z",
+               "state": slim(data, snap_date)}
     tmp = dst + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False)
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, dst)
     return dst
 
