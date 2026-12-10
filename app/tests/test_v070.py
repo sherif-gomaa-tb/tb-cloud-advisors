@@ -170,7 +170,11 @@ class TestStrategies(TempDirs):
     def test_funding_uses_positioning(self):
         values = [100.0] * 60
         snap = self.snapshot({"BTCUSDT": values})
-        snap["positioning"] = {"symbols": {"BTCUSDT": {"funding_rate": -0.001}}}
+        # 10 ديسمبر 2026: الحارس يحتاج وقت بيانات؛ بلا وقت تُعتبر غير صالحة ولا تُستخدم.
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        snap["positioning"] = {"fetched_at": stamp,
+                               "symbols": {"BTCUSDT": {"funding_rate": -0.001,
+                                                        "as_of": {"funding_rate": stamp}}}}
         ops = strategies._funding(snap, {})
         self.assertTrue(ops[0].active)
         self.assertGreater(ops[0].stance, 0)

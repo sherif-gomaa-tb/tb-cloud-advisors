@@ -35,7 +35,8 @@ for _symbol in config.MARKETS["crypto"]["symbols"]:
 YAHOO_MAP = {"^SPX": "^GSPC", "^NDX": "^NDX", "EGX30": "^CASE30", "SPY": "SPY", "QQQ": "QQQ"}
 
 
-def _http_text(url, timeout=20):
+def _http_bytes(url, timeout=20):
+    """البايتات كما هي: لازمة لملفات الأرشيف المضغوطة (zip)، لا للنص فقط."""
     req = urllib.request.Request(
         url,
         headers={
@@ -45,13 +46,17 @@ def _http_text(url, timeout=20):
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", "replace")
+            return resp.read()
     except urllib.error.HTTPError as exc:
         raise DataError("المصدر رفض الطلب (HTTP %s)" % exc.code) from exc
     except urllib.error.URLError as exc:
         raise DataError("تعذر الاتصال بالمصدر: %s" % exc) from exc
     except Exception as exc:  # noqa: BLE001
         raise DataError("خطأ في القراءة من المصدر: %s" % exc) from exc
+
+
+def _http_text(url, timeout=20):
+    return _http_bytes(url, timeout=timeout).decode("utf-8", "replace")
 
 
 def _http_json(url, timeout=20):

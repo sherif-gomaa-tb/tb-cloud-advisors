@@ -515,8 +515,15 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     mark_stale(snapshot, today)
 
     # 0.6) بيانات التمركز والمشاعر (عامة، بلا مفاتيح، تفشل بهدوء ولا توقف الدورة)
+    positioning_freshness = None
     if snapshot.get("source") == "live" and os.environ.get("TB_POSITIONING", "on").strip().lower() not in ("off", "0", "false"):
         snapshot["positioning"] = positioning.get()
+        # 10 ديسمبر 2026: حارس الصلاحية. أي قيمة تمركز أقدم من 24 ساعة لا تدخل التقييم،
+        # والتجاهل يُسجَّل صراحةً في سجل التشغيل وفي state["positioning_ignored"]
+        # وفي سجل الدورة. التمركز القديم الصامت هو العطل، لا انقطاع المصدر.
+        positioning_freshness = positioning.freshness(snapshot["positioning"])
+        if positioning_freshness["ignored"]:
+            positioning.log_ignored(state, snapshot["positioning"], positioning_freshness)
 
     # 1) إدارة المراكز المفتوحة أولاً (وقف، هدف، مدة)
     closed_today = broker.manage_positions(state, snapshot, today)
@@ -711,6 +718,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "model": {"configured": model_status["configured"], "calls": model_status["calls"],
                   "controller_used": bool((model_status.get("controller") or {}).get("used"))},
         "data_quality": model_status.get("quality"),
+        "positioning": positioning_freshness,
         "market_facts": model_status.get("market_facts"),
         "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,

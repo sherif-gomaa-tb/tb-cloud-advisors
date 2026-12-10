@@ -6,7 +6,7 @@
 كل شيء محاكاة ورقية، لا تنفيذ حقيقي.
 """
 
-from . import advisors, config
+from . import advisors, config, positioning
 
 STRATEGY_NAMES_AR = {
     "strat_meanrev": "ارتداد للمتوسط",
@@ -100,13 +100,26 @@ def _rotation(snapshot, state):
 
 
 def _funding(snapshot, state):
+    """مرشح التمويل: يقرأ التمويل من بيانات التمركز، ويسقط أي قيمة أقدم من 24 ساعة.
+
+    10 ديسمبر 2026: الحارس هنا في مسار التقييم نفسه، لا في التقرير وحده. قيمة
+    تمويل عمرها ثلاثة أيام لا تدخل أي درجة؛ يُكتب سبب التجاهل في الرأي نفسه
+    فيظهر في التقرير وفي سجل القرار، ويُسجَّل مرة كل دورة في state/positioning_ignored.
+    """
     doc = snapshot.get("positioning") or {}
     symbols = doc.get("symbols") or {}
     out = []
     for symbol in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
         if not _closes(snapshot, symbol):
             continue
-        rate = (symbols.get(symbol) or {}).get("funding_rate")
+        entry = symbols.get(symbol) or {}
+        rate = entry.get("funding_rate")
+        if rate is not None and not positioning.metric_fresh(doc, symbol, "funding_rate"):
+            as_of = (entry.get("as_of") or {}).get("funding_rate") or doc.get("fetched_at") or "غير معروف"
+            out.append(advisors.Opinion("strat_funding", symbol, 0.0, 0.0,
+                                        "تمويل %s بتاريخ %s أقدم من %d ساعة؛ تجاهله التقييم." % (
+                                            symbol, as_of, positioning.MAX_AGE_HOURS)))
+            continue
         if rate is None:
             out.append(advisors.Opinion("strat_funding", symbol, 0.0, 0.0,
                                         "لا بيانات تمويل متاحة."))
