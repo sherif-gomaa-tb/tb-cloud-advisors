@@ -24,18 +24,28 @@ jobs:
       - name: close every requested position
         env:
           TB_STATE_DIR: ${{ github.workspace }}/state
-        run: python3 close_now.py
-      - name: commit state
-        if: ${{ !cancelled() }}
         run: |
-          git config user.name "cloud-advisors"
-          git config user.email "cloud-advisors@users.noreply.github.com"
-          git add -A state
-          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
-          git commit -q -m "manual close $(date -u +%FT%TZ)"
-          for i in 1 2 3; do
-            if git pull --rebase -X theirs -q && git push -q; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 5
+          for i in 1 2 3 4 5; do
+            python3 close_now.py
+            git add -A state
+            if git diff --cached --quiet; then
+              echo "nothing left to commit on try $i"
+              break
+            fi
+            git commit -q -m "manual close $(date -u +%FT%TZ)"
+            if git push -q; then break; fi
+            echo "push rejected on try $i, syncing and running again"
+            if ! git pull --rebase origin main; then
+              git rebase --abort 2>/dev/null || true
+              git reset --hard origin/main
+            fi
+            sleep $((i * 3))
           done
-          echo "::error::push failed"; exit 1
+          # Whatever is still in state/requests was not executed. Fail loudly instead of
+          # reporting a green run: the next push or dispatch retries it.
+          left=$(ls state/requests/*.json 2>/dev/null | wc -l)
+          if [ "$left" -gt 0 ]; then
+            echo "::error::$left close request(s) still waiting after 5 tries"
+            ls -l state/requests
+            exit 1
+          fi
