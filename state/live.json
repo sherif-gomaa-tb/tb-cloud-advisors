@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3815.3620193060315,
+      "cash": 3816.5718428649357,
       "equity": 3896.3
     }
   },
@@ -154,36 +154,6 @@
         "egx_global_technical": 0.3,
         "egx_global_fundamental": 0.3,
         "egx_global_risk": 0.2
-      }
-    },
-    {
-      "id": 62,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "HYPEUSDT",
-      "qty": 3.196528536425816,
-      "entry": 60.869550000000004,
-      "stop": 65.08051663039673,
-      "target": 52.44761673920655,
-      "opened": "2026-12-09",
-      "cost": 194.76582482797244,
-      "notional": 194.57125357439804,
-      "risk_amount": 13.460474999999999,
-      "score": -0.34928179354399785,
-      "reason": "درجة صافية -0.35 مع اتفاق المستشارين 100% (عدد الآراء 5)، ومعامل الثقة 1.30. وقف الخسارة 6.9% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 278 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 30% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.3,
-        "technical": -0.4,
-        "fundamental": -0.3,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.2,
-        "meanrev": 0.0,
-        "volatility": -0.2
       }
     }
   ],
@@ -2120,6 +2090,35 @@
         "volatility": 0.2
       },
       "score": 0.2916721142305898
+    },
+    {
+      "id": 62,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "HYPEUSDT",
+      "qty": 3.196528536425816,
+      "entry": 60.869550000000004,
+      "exit": 60.43019999999999,
+      "pnl": 1.2098235589043216,
+      "r": 0.08987970772980312,
+      "opened": "2026-12-09",
+      "closed": "2026-12-10",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.3,
+        "technical": -0.4,
+        "fundamental": -0.3,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.2,
+        "meanrev": 0.0,
+        "volatility": -0.2
+      },
+      "score": -0.34928179354399785
     }
   ],
   "weights": {
@@ -2173,10 +2172,6 @@
         "last": "2026-12-09"
       },
       "ETCUSDT": {
-        "count": 1,
-        "last": "2026-12-06"
-      },
-      "HYPEUSDT": {
         "count": 1,
         "last": "2026-12-06"
       },
