@@ -1,0 +1,38 @@
+name: manual-close
+# يقفل مركز واحد عند الطلب. زرار البيع في اللوحة بيكتب state/close-request.json،
+# والـworkflow ده بيقراه ويقفل المركز بنفس دالة الإغلاق بتاعة الوسيط، وبعدها بيحفظ الحالة.
+on:
+  push:
+    paths:
+      - state/close-request.json
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: cloud-cycle
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: close the requested position
+        env:
+          TB_STATE_DIR: ${{ github.workspace }}/state
+        run: python3 close_now.py
+      - name: commit state
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "cloud-advisors"
+          git config user.email "cloud-advisors@users.noreply.github.com"
+          git add -A state
+          git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+          git commit -q -m "manual close $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::error::push failed"; exit 1
