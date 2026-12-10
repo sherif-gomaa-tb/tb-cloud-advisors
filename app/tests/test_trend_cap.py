@@ -101,6 +101,12 @@ class TestTrendCapCheck(unittest.TestCase):
             self._state(9), DAY, decision(market="egx", symbol="COMI"))
         self.assertFalse(blocked)
 
+    def test_zero_switch_turns_the_cap_off(self):
+        with mock.patch.object(guard, "TREND_DAILY_CAP", 0):
+            blocked, used, cap = guard.trend_cap_check(self._state(9), DAY, decision())
+        self.assertFalse(blocked)
+        self.assertEqual(cap, 0)
+
     def test_other_leading_voice_is_not_capped(self):
         blocked, _, _ = guard.trend_cap_check(
             self._state(9), DAY, decision(trend_stance=0.2, other_stance=0.9))

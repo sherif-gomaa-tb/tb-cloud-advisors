@@ -209,8 +209,12 @@ def trend_entries_today(state, day):
 
 
 def trend_cap_check(state, day, decision):
-    """سقف trend اليومي. يرجع (محظور؟, المستخدم اليوم, السقف)."""
+    """سقف trend اليومي. يرجع (محظور؟, المستخدم اليوم, السقف).
+
+    الرجوع بسطر واحد: TREND_DAILY_CAP = 0 يوقف السقف تماماً."""
     used = trend_entries_today(state, day)
+    if TREND_DAILY_CAP <= 0:
+        return False, used, TREND_DAILY_CAP
     if getattr(decision, "market", None) != "crypto":
         return False, used, TREND_DAILY_CAP
     if leading_voice(getattr(decision, "votes", None)) != TREND_VOICE:
