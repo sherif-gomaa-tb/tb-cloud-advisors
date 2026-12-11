@@ -16,8 +16,8 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3596.6960511704897,
-      "equity": 3895.45
+      "cash": 3666.6339280825678,
+      "equity": 3895.506864294487
     }
   },
   "positions": [
@@ -124,36 +124,6 @@
         "egx_global_technical": 0.3,
         "egx_global_fundamental": 0.3,
         "egx_global_risk": 0.2
-      }
-    },
-    {
-      "id": 73,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "KITEUSDT",
-      "qty": 644.9868280811282,
-      "entry": 0.11803899,
-      "stop": 0.10859587080000001,
-      "target": 0.1369252284,
-      "opened": "2026-12-11",
-      "cost": 76.20972734375002,
-      "notional": 76.13359375000002,
-      "risk_amount": 6.090687500000001,
-      "score": 0.26,
-      "reason": "درجة صافية 0.26 مع اتفاق المستشارين 100% (عدد الآراء 6)، ومعامل الثقة 1.30. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 122 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.2,
-        "technical": 0.2,
-        "fundamental": 0.2,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.2,
-        "meanrev": 0.2,
-        "volatility": 0.2
       }
     },
     {
@@ -2389,6 +2359,36 @@
         "volatility": 0.1
       },
       "score": 0.21045760409256
+    },
+    {
+      "id": 73,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "KITEUSDT",
+      "qty": 644.9868280811282,
+      "entry": 0.11803899,
+      "exit": 0.10854157286460002,
+      "pnl": -6.271850431671865,
+      "r": -1.029744249999998,
+      "opened": "2026-12-11",
+      "closed": "2026-12-11",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.2,
+        "technical": 0.2,
+        "fundamental": 0.2,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.2,
+        "meanrev": 0.2,
+        "volatility": 0.2
+      },
+      "score": 0.26,
+      "intraday": true
     }
   ],
   "weights": {
@@ -2476,6 +2476,10 @@
       "TRUMPUSDT": {
         "count": 1,
         "last": "2026-12-10"
+      },
+      "KITEUSDT": {
+        "count": 1,
+        "last": "2026-12-11"
       }
     }
   },
@@ -2493,15 +2497,15 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 3,
+      "votes": 4,
       "correct": 2
     },
     "technical": {
-      "votes": 8,
+      "votes": 9,
       "correct": 2
     },
     "fundamental": {
-      "votes": 1,
+      "votes": 2,
       "correct": 0
     },
     "macro": {
@@ -2525,11 +2529,11 @@
       "correct": 8
     },
     "trend": {
-      "votes": 27,
+      "votes": 28,
       "correct": 6
     },
     "volatility": {
-      "votes": 13,
+      "votes": 14,
       "correct": 6
     },
     "strat_rotation": {
@@ -2537,7 +2541,7 @@
       "correct": 0
     },
     "meanrev": {
-      "votes": 4,
+      "votes": 5,
       "correct": 1
     },
     "strat_breakout": {
@@ -9179,9 +9183,18 @@
       "candidate_score": 0.3279,
       "current_score": 0.3419,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-11",
+      "closed": 70,
+      "adopted": false,
+      "heldout": 21,
+      "candidate_score": 0.2842,
+      "current_score": 0.2942,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 69,
+  "_last_closed_count": 70,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -9528,6 +9541,21 @@
         "global",
         "macro",
         "technical"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "KITEUSDT",
+      "side": "long",
+      "r": -1.029744249999998,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "altcoins",
+        "fundamental",
+        "meanrev",
+        "technical",
+        "trend",
+        "volatility"
       ]
     }
   ],
@@ -20064,7 +20092,7 @@
     "lots": [],
     "realized_usd": 0.8531931560502983,
     "events": 28,
-    "last_price": 46736.74
+    "last_price": 46652.36
   },
   "intraday_closed": [
     {
@@ -20426,6 +20454,15 @@
       "reason": "الهدف",
       "pnl": 20.69,
       "r": 1.97
+    },
+    {
+      "id": 73,
+      "date": "2026-12-11",
+      "ts": "2026-12-11T13:02:15.750660+00:00",
+      "symbol": "KITEUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -6.27,
+      "r": -1.03
     }
   ],
   "window_review": {
@@ -154785,7 +154822,7 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-11T12:54:14+00:00",
+    "as_of": "2026-12-11T13:02:15+00:00",
     "prices": {
       "HRHO.CA": 26.4,
       "OCDI.CA": 25.0,
@@ -154800,10 +154837,10 @@
       "LIGHTERUSDT": 1.938,
       "MANTLEUSDT": 0.2438,
       "MORPHOUSDT": 1.271,
-      "TRUMPUSDT": 0.7521,
+      "TRUMPUSDT": 0.7569,
       "WLFIUSDT": 0.00681,
       "ZROUSDT": 0.6359,
-      "AAVEUSDT": 89.83,
+      "AAVEUSDT": 89.94,
       "ADAUSDT": 0.1252,
       "AVAXUSDT": 5.624,
       "BCHUSDT": 182.21,
@@ -154822,7 +154859,7 @@
       "SPY": 703.5,
       "QQQ": 632.599976,
       "ETHUSDT": 1451.83,
-      "SOLUSDT": 57.37,
+      "SOLUSDT": 57.22,
       "XRPUSDT": 0.7767,
       "DOGEUSDT": 0.04706,
       "LINKUSDT": 7.071,
@@ -154835,7 +154872,7 @@
       "STRKUSDT": 0.04017,
       "XLMUSDT": 0.120454,
       "TAOUSDT": 145.0,
-      "HBARUSDT": 0.0469,
+      "HBARUSDT": 0.04686,
       "QNTUSDT": 116.06,
       "PEPEUSDT": 4e-06,
       "ENAUSDT": 0.09626,
@@ -154857,13 +154894,13 @@
       "GRTUSDT": 0.014334,
       "SUPERUSDT": 0.09593,
       "APTUSDT": 0.3404,
-      "TIAUSDT": 0.2408,
+      "TIAUSDT": 0.241,
       "VETUSDT": 0.003964,
       "PYTHUSDT": 0.04094,
       "CVXUSDT": 0.862,
       "XCNUSDT": 0.002583,
       "SEIUSDT": 0.02944,
-      "GRASSUSDT": 0.3199,
+      "GRASSUSDT": 0.3225,
       "JITOSOLUSDT": 75.47,
       "CROUSDT": 0.03384,
       "SKYUSDT": 0.04028,
