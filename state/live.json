@@ -16,41 +16,11 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3667.0463285322357,
+      "cash": 3668.8770382868356,
       "equity": 3894.52
     }
   },
   "positions": [
-    {
-      "id": 36,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "CRVUSDT",
-      "qty": 1362.8811681450975,
-      "entry": 0.1287356,
-      "stop": 0.13664033687819493,
-      "target": 0.11292612624361015,
-      "opened": "2026-12-06",
-      "cost": 175.62677623476986,
-      "notional": 175.45132490986,
-      "risk_amount": 10.773217030433937,
-      "score": -0.23727272727272722,
-      "reason": "درجة صافية -0.24 مع اتفاق المستشارين 50% (عدد الآراء 2)، ومعامل الثقة 0.90، ومخفّض لقلة الآراء. وقف الخسارة 6.1% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 319 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 45% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.0,
-        "fundamental": 0.0,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": -0.7
-      }
-    },
     {
       "id": 39,
       "market": "egx",
@@ -2241,6 +2211,35 @@
         "volatility": -0.2
       },
       "score": -0.34928179354399785
+    },
+    {
+      "id": 36,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "CRVUSDT",
+      "qty": 1362.8811681450975,
+      "entry": 0.1287356,
+      "exit": 0.1272636,
+      "pnl": 1.8307097545997248,
+      "r": 0.16993157655954,
+      "opened": "2026-12-06",
+      "closed": "2026-12-11",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.0,
+        "fundamental": 0.0,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": -0.7
+      },
+      "score": -0.23727272727272722
     }
   ],
   "weights": {
