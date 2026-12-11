@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3666.6339280825678,
+      "cash": 3747.319661309497,
       "equity": 3896.56
     }
   },
@@ -216,36 +216,6 @@
         "trend": -0.6,
         "meanrev": 0.0,
         "volatility": -0.2
-      }
-    },
-    {
-      "id": 78,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "PEPEUSDT",
-      "qty": 20201725.79456128,
-      "entry": 3.62181e-06,
-      "stop": 3.3320652000000002e-06,
-      "target": 4.2012996e-06,
-      "opened": "2026-12-11",
-      "cost": 73.2399793125,
-      "notional": 73.16681249999999,
-      "risk_amount": 5.853344999999999,
-      "score": 0.21376784353699352,
-      "reason": "درجة صافية 0.21 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 122 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.2,
-        "technical": 0.0,
-        "fundamental": 0.2,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.1,
-        "volatility": 0.0
       }
     },
     {
@@ -2389,6 +2359,35 @@
       },
       "score": 0.26,
       "intraday": true
+    },
+    {
+      "id": 78,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "PEPEUSDT",
+      "qty": 20201725.79456128,
+      "entry": 3.62181e-06,
+      "exit": 3.998e-06,
+      "pnl": 7.445753914429346,
+      "r": 1.2720510946184356,
+      "opened": "2026-12-11",
+      "closed": "2026-12-11",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.2,
+        "technical": 0.0,
+        "fundamental": 0.2,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.1,
+        "volatility": 0.0
+      },
+      "score": 0.21376784353699352
     }
   ],
   "weights": {
