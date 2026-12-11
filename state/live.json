@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3668.8770382868356,
+      "cash": 3749.4761356101353,
       "equity": 3894.52
     }
   },
@@ -154,36 +154,6 @@
         "trend": 0.2,
         "meanrev": 0.2,
         "volatility": 0.2
-      }
-    },
-    {
-      "id": 74,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "PEPEUSDT",
-      "qty": 20180034.292246148,
-      "entry": 3.62181e-06,
-      "stop": 3.3320652000000002e-06,
-      "target": 4.2012996e-06,
-      "opened": "2026-12-11",
-      "cost": 73.16133825000001,
-      "notional": 73.08825000000002,
-      "risk_amount": 5.847060000000002,
-      "score": 0.21045760409256,
-      "reason": "درجة صافية 0.21 مع اتفاق المستشارين 100% (عدد الآراء 3)، ومعامل الثقة 1.30. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 122 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.0,
-        "technical": 0.2,
-        "fundamental": 0.2,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.0,
-        "meanrev": 0.0,
-        "volatility": 0.1
       }
     },
     {
@@ -2240,6 +2210,35 @@
         "volatility": -0.7
       },
       "score": -0.23727272727272722
+    },
+    {
+      "id": 74,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "PEPEUSDT",
+      "qty": 20180034.292246148,
+      "entry": 3.62181e-06,
+      "exit": 3.998e-06,
+      "pnl": 7.437759073299674,
+      "r": 1.2720510946184358,
+      "opened": "2026-12-11",
+      "closed": "2026-12-11",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.0,
+        "technical": 0.2,
+        "fundamental": 0.2,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.0,
+        "meanrev": 0.0,
+        "volatility": 0.1
+      },
+      "score": 0.21045760409256
     }
   ],
   "weights": {
