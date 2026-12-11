@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3759.7790149238035,
-      "equity": 3909.23
+      "equity": 3910.68
     }
   },
   "positions": [
@@ -20187,11 +20187,16 @@
         "level": -0.01,
         "price": 46346.1669,
         "qty": 0.0002157675740817306
+      },
+      {
+        "level": -0.02,
+        "price": 45878.023799999995,
+        "qty": 0.0002179692840213401
       }
     ],
     "realized_usd": 0.8531931560502983,
-    "events": 29,
-    "last_price": 45895.22
+    "events": 30,
+    "last_price": 45731.92
   },
   "intraday_closed": [
     {
@@ -154905,7 +154910,7 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-11T14:52:56+00:00",
+    "as_of": "2026-12-11T14:57:56+00:00",
     "prices": {
       "HRHO.CA": 26.4,
       "OCDI.CA": 25.0,
@@ -154920,10 +154925,10 @@
       "LIGHTERUSDT": 1.88,
       "MANTLEUSDT": 0.2442,
       "MORPHOUSDT": 1.268,
-      "TRUMPUSDT": 0.7487,
+      "TRUMPUSDT": 0.7418,
       "WLFIUSDT": 0.00672,
       "ZROUSDT": 0.633,
-      "AAVEUSDT": 88.66,
+      "AAVEUSDT": 88.42,
       "ADAUSDT": 0.12349,
       "AVAXUSDT": 5.558,
       "BCHUSDT": 180.45,
@@ -154942,7 +154947,7 @@
       "SPY": 704.039978,
       "QQQ": 633.43042,
       "ETHUSDT": 1424.19,
-      "SOLUSDT": 56.27,
+      "SOLUSDT": 56.11,
       "XRPUSDT": 0.7626,
       "DOGEUSDT": 0.04627,
       "LINKUSDT": 6.991,
@@ -154955,7 +154960,7 @@
       "STRKUSDT": 0.04208,
       "XLMUSDT": 0.11692,
       "TAOUSDT": 141.8,
-      "HBARUSDT": 0.04619,
+      "HBARUSDT": 0.04607,
       "QNTUSDT": 112.87,
       "PEPEUSDT": 3e-06,
       "ENAUSDT": 0.09528,
@@ -154966,7 +154971,7 @@
       "PENGUUSDT": 0.00319,
       "DRVUSDT": 0.28224,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1976,
+      "WLDUSDT": 0.1965,
       "POLUSDT": 0.06182,
       "ARBUSDT": 0.09549,
       "EULUSDT": 0.703,
@@ -154977,13 +154982,13 @@
       "GRTUSDT": 0.014173,
       "SUPERUSDT": 0.09442,
       "APTUSDT": 0.3363,
-      "TIAUSDT": 0.2371,
+      "TIAUSDT": 0.2358,
       "VETUSDT": 0.003905,
       "PYTHUSDT": 0.04054,
       "CVXUSDT": 0.856,
       "XCNUSDT": 0.002559,
       "SEIUSDT": 0.02925,
-      "GRASSUSDT": 0.3207,
+      "GRASSUSDT": 0.3209,
       "JITOSOLUSDT": 74.38,
       "CROUSDT": 0.03379,
       "SKYUSDT": 0.03951,
