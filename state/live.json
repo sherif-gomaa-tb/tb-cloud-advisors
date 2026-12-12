@@ -16,7 +16,7 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3607.002562970679,
+      "cash": 3608.3251189771627,
       "equity": 3902.61
     }
   },
@@ -185,36 +185,6 @@
         "strat_rotation": 0.0,
         "trend": -0.8,
         "meanrev": 0.1,
-        "volatility": -0.2
-      }
-    },
-    {
-      "id": 77,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "AAVEUSDT",
-      "qty": 0.8972021577594999,
-      "entry": 88.345805,
-      "stop": 95.41346940000001,
-      "target": 74.2104762,
-      "opened": "2026-12-11",
-      "cost": 79.343310921875,
-      "notional": 79.264046875,
-      "risk_amount": 6.34112375,
-      "score": -0.571992809156548,
-      "reason": "درجة صافية -0.57 مع اتفاق المستشارين 100% (عدد الآراء 5)، ومعامل الثقة 1.30. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 122 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 35% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.4,
-        "technical": -0.6,
-        "fundamental": -0.4,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.6,
-        "meanrev": 0.0,
         "volatility": -0.2
       }
     },
@@ -2477,6 +2447,35 @@
         "volatility": 0.2
       },
       "score": 0.3060717926054018
+    },
+    {
+      "id": 77,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "AAVEUSDT",
+      "qty": 0.8972021577594999,
+      "entry": 88.345805,
+      "exit": 86.78336999999999,
+      "pnl": 1.322556006483971,
+      "r": 0.20856808014257266,
+      "opened": "2026-12-11",
+      "closed": "2026-12-12",
+      "exit_reason": "إغلاق يدوي",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.4,
+        "technical": -0.6,
+        "fundamental": -0.4,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.6,
+        "meanrev": 0.0,
+        "volatility": -0.2
+      },
+      "score": -0.571992809156548
     }
   ],
   "weights": {
@@ -2516,10 +2515,6 @@
       "SOLUSDT": {
         "count": 1,
         "last": "2026-12-06"
-      },
-      "AAVEUSDT": {
-        "count": 2,
-        "last": "2026-12-08"
       },
       "ALGOUSDT": {
         "count": 2,
