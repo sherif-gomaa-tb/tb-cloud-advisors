@@ -366,3 +366,30 @@ class TestLearningView(unittest.TestCase):
         self.assertTrue(any(s in first_row for s in ("BTCUSDT", "ETHUSDT", "SOLUSDT")))
         portfolio = text[text.index("## المحفظة"):]
         self.assertIn("العملات الرقمية", [l for l in portfolio.splitlines() if l.startswith("| ")][2])
+
+
+class TestPrecheckSkipsBeforeFetch(unittest.TestCase):
+    """13 ديسمبر 2026: الخانة المكررة تخرج قبل جلب البيانات وقبل أي كتابة."""
+
+    def test_duplicate_slot_exits_before_snapshot(self):
+        import importlib
+        from tb import state as state_mod
+        run = importlib.import_module("run")
+        state = {
+            "days": [{"date": "2026-12-13", "slot": "17:07"}],
+            "midday_days": [{"date": "2026-12-13", "slot": "11:11"}],
+            "intraday_days": [{"date": "2026-12-13", "slot": "19:00"}],
+        }
+        original = state_mod.load
+        state_mod.load = lambda mode="live", path=None: state
+        try:
+            dup = run._duplicate_cycle("live", "2026-12-13", "intraday", "19:00")
+            self.assertTrue(dup["skipped"])
+            self.assertIn("19:00", dup["reason"])
+            self.assertIsNone(run._duplicate_cycle("live", "2026-12-13", "intraday", "20:30"))
+            self.assertIsNotNone(run._duplicate_cycle("live", "2026-12-13", "full", None))
+            self.assertIsNotNone(run._duplicate_cycle("live", "2026-12-13", "midday", None))
+            self.assertIsNone(run._duplicate_cycle("live", "2026-12-13", "intraday", "19:00", force=True))
+            self.assertIsNone(run._duplicate_cycle("live", "2026-12-14", "intraday", "19:00"))
+        finally:
+            state_mod.load = original

@@ -259,3 +259,17 @@ What it does not touch: exits and stops run in step 1 of the cycle, before the g
 Revert: set `ENTRY_PAUSED = {}` (one edit, no state change, entries resume on the next cycle) or `git revert` this commit.
 
 Tests: 275 pass. One existing test (`test_engine_blocks_one_side_and_logs_both_percentages`) now lifts the flag inside the test, because the pause is checked before the one-side cap; four new tests in `tests/test_guard.py` cover crypto blocked, EGX untouched, open positions untouched, and the one-line revert.
+
+## 2026-12-13 22:20 Cairo: a duplicate slot exits before fetching data (plumbing only, no trading change)
+
+Approved by Main at 10:17 PM Cairo on his own call (he stated the decision was his, not a fresh approval from Sherif). Scope as he set it: remove the duplicate work and the empty commit, keep the GitHub schedule line untouched.
+
+What the duplicate actually cost, measured before the change: the run that fired at 20:10:30Z (cron `0 19 * * *`, 70 minutes late) logged `لم يتم تنفيذ دورة جديدة: تم تشغيل هذه الدورة بالفعل (19:00)` at 20:10:47Z, so the engine's `(date, slot)` guard was already skipping it and no advisor or model call was made. The `model_calls: 22` in its summary is read back from the saved day record by `_summary_from_existing`, not a new call count. What it did still do was fetch a full market snapshot first, then write `status/latest.json` + `status/history.jsonl` and run the `snapshot.checkpoint` commit, which left a status-only commit in history for no gain. Same pattern at 16:50:52Z (cron `0 16`) and 18:06:20Z (cron `7 17`).
+
+The change is three small edits. `engine.slot_already_ran(state, today, cycle, slot)` is a public one-line wrapper around the existing `_slot_already_ran`. `run._duplicate_cycle(...)` calls it on the saved state before `_client()` and before `data.fetch_snapshot()`, and each of `cmd_daily`, `cmd_midday` and `cmd_intraday` returns early with the same skip message plus a machine-readable `TB_SKIP {...}` line. `cloud_run.py` sees `TB_SKIP` and exits before writing status or taking a checkpoint. `--force` and an empty/missing state both bypass the pre-check, exactly as they bypass the engine guard.
+
+Nothing about trading moved: entry, exit, size, stop and target logic are untouched, the advisor set and weights are untouched, the slot schedule and the ten crons are untouched, the state format is untouched, and the engine's own guard stays in place as the second line of defence. No position is opened, closed, trimmed or re-stopped by this.
+
+Revert: `git revert` this commit. The behaviour goes back to skipping after the snapshot fetch; nothing in state changes either way.
+
+Tests: 26 pass (`python3 -m unittest tests.test_engine` in `app`), including the new `test_duplicate_slot_exits_before_snapshot`, which checks that a slot already recorded today is refused, that an unrun slot and `--force` are allowed through, and that a different date is allowed through.

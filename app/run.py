@@ -178,11 +178,48 @@ def _report_path(result):
     return config.REPORT_DIR / result.get("mode", "live") / ("%s.md" % stamp)
 
 
+def _duplicate_cycle(mode, today, cycle, slot, force=False):
+    """فحص الخانة قبل أي جلب بيانات أو نداء خبراء.
+
+    13 ديسمبر 2026 (موافقة Main): المحرك كان بيتخطى التكرار بالفعل، لكن بعد جلب
+    لقطة السوق وبعد كتابة status، فكان التكرار بيسيب كوميت checkpoint فاضي في
+    تاريخ الريبو. الفحص هنا يخرج قبل الجلب وقبل أي كتابة. لا يغيّر أي قاعدة تداول."""
+    if force:
+        return None
+    state = state_mod.load(mode)
+    if not state:
+        return None
+    if not engine.slot_already_ran(state, today, cycle, slot):
+        return None
+    return {
+        "skipped": True,
+        "date": today,
+        "state": state,
+        "snapshot": {},
+        "mode": mode,
+        "cycle": cycle,
+        "slot": slot,
+        "reason": "تم تشغيل هذه الدورة بالفعل (%s). استخدم --force لإعادة التشغيل." % (slot or "اليوم"),
+    }
+
+
+def _print_duplicate(result):
+    """يطبع سطر التخطي، ويضيف TB_SKIP ليقرأه cloud_run فلا يكتب status ولا checkpoint."""
+    print("TB_SKIP " + json.dumps({"cycle": result.get("cycle"), "slot": result.get("slot"),
+                                   "date": result.get("date")}, ensure_ascii=False))
+    _print_summary(result)
+
+
 def cmd_midday(args):
     """دورة منتصف اليوم: العملات الرقمية والبورصة المصرية (جلستها مفتوحة في هذا الوقت).
 
     اللقطة تشمل كل الرموز، لكن بوابة ساعات السوق تمنع أي قرار على سوق خارج نافذته،
     فالأسهم العالمية لا تُقرَّر في هذه الدورة."""
+    today = args.date or date.today().isoformat()
+    duplicate = _duplicate_cycle("live", today, "midday", None, args.force)
+    if duplicate:
+        _print_duplicate(duplicate)
+        return 0
     client = _client()
     try:
         snapshot = data.fetch_snapshot()
@@ -202,6 +239,11 @@ def cmd_intraday(args):
 
     نفس الإشارات ونفس قواعد المخاطر ونفس سقف التعرض؛ الفرق الوحيد هو موعد التشغيل.
     بوابة ساعات السوق تمنع أي قرار على سوق خارج نافذته، كما في دورة المنتصف."""
+    today = args.date or date.today().isoformat()
+    duplicate = _duplicate_cycle("live", today, "intraday", args.slot, args.force)
+    if duplicate:
+        _print_duplicate(duplicate)
+        return 0
     client = _client()
     try:
         snapshot = data.fetch_snapshot()
@@ -236,6 +278,11 @@ def cmd_chat(args):
 
 
 def cmd_daily(args):
+    today = args.date or date.today().isoformat()
+    duplicate = _duplicate_cycle("live", today, "full", None, args.force)
+    if duplicate:
+        _print_duplicate(duplicate)
+        return 0
     client = _client()
     try:
         snapshot = data.fetch_snapshot()

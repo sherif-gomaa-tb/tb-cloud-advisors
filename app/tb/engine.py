@@ -458,6 +458,15 @@ def _slot_already_ran(state, today, cycle, slot):
     return False
 
 
+def slot_already_ran(state, today, cycle, slot):
+    """واجهة عامة لنفس فحص الخطوة صفر، يستخدمها الواجهة قبل جلب البيانات.
+
+    13 ديسمبر 2026 (موافقة Main): التكرار كان بيتخطى داخل المحرك بعد جلب اللقطة،
+    فكان بيكلّف جلب بيانات وكوميت checkpoint فاضي. الفحص ده يسمح بالخروج قبلهم.
+    لا يغيّر أي قاعدة تداول: نفس الدالة، نفس المعنى."""
+    return _slot_already_ran(state, today, cycle, slot)
+
+
 def run_day(snapshot, today=None, state=None, mode="live", force=False, client=None, save=True,
             cycle="full", usd_egp=None, now=None, slot=None):
     """دورة واحدة. cycle='full' دورة السابعة مساءً الكاملة، و'midday' دورة منتصف اليوم للعملات الرقمية فقط.

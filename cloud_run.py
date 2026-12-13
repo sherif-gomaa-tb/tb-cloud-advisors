@@ -46,6 +46,12 @@ summ = None
 for line in out.splitlines():
     if line.startswith("TB_SUMMARY "):
         summ = json.loads(line[len("TB_SUMMARY "):])
+
+# 13 ديسمبر 2026 (موافقة Main): تكرار نفس الخانة يخرج قبل جلب البيانات، فلا state
+# ولا status ولا checkpoint. التاريخ يفضل نظيف، والجدول يفضل خطاً ثانياً كما هو.
+if any(line.startswith("TB_SKIP ") for line in out.splitlines()):
+    print("خانة مكررة: مفيش كتابة state ولا status ولا checkpoint.")
+    sys.exit(0)
 status = {
     "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
     "paper_only": True,
