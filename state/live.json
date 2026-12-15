@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3395.466513188614,
-      "equity": 3938.57
+      "equity": 3939.01
     }
   },
   "positions": [
@@ -34842,38 +34842,12 @@
     }
   ],
   "grid": {
-    "anchor": 47581.11,
-    "date": "2026-12-14",
-    "lots": [
-      {
-        "level": -0.01,
-        "price": 47105.2989,
-        "qty": 0.0002122903417135519
-      },
-      {
-        "level": -0.02,
-        "price": 46629.4878,
-        "qty": 0.00021445656969022077
-      },
-      {
-        "level": -0.02,
-        "price": 46629.4878,
-        "qty": 0.00021445656969022077
-      },
-      {
-        "level": -0.02,
-        "price": 46629.4878,
-        "qty": 0.00021445656969022077
-      },
-      {
-        "level": -0.03,
-        "price": 46153.676699999996,
-        "qty": 0.00021666746216125401
-      }
-    ],
+    "anchor": 45598.73,
+    "date": "2026-12-15",
+    "lots": [],
     "realized_usd": 0.9342032570603995,
     "events": 36,
-    "last_price": 45673.11
+    "last_price": 45598.73
   },
   "intraday_closed": [
     {
@@ -537909,19 +537883,19 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-14T23:59:01+00:00",
+    "as_of": "2026-12-15T00:20:16+00:00",
     "prices": {
       "HRHO.CA": 24.41,
       "OCDI.CA": 23.16,
       "^NDX": 26094.382812,
-      "NEARUSDT": 2.2955,
+      "NEARUSDT": 2.2758,
       "DOTUSDT": 0.5379,
-      "ALGOUSDT": 0.09072,
+      "ALGOUSDT": 0.09102,
       "BNBUSDT": 441.09,
       "CRVUSDT": 0.119,
       "FARTCOINUSDT": 0.0557,
       "FILUSDT": 0.388,
-      "LIGHTERUSDT": 1.985,
+      "LIGHTERUSDT": 1.97,
       "MANTLEUSDT": 0.216,
       "MORPHOUSDT": 1.3209,
       "TRUMPUSDT": 0.746,
@@ -537929,7 +537903,7 @@
       "ZROUSDT": 0.6239,
       "AAVEUSDT": 87.89,
       "ADAUSDT": 0.11991,
-      "AVAXUSDT": 5.558,
+      "AVAXUSDT": 5.545,
       "BCHUSDT": 183.3,
       "BTCUSDT": 46508.67,
       "COMI.CA": 124.98,
@@ -537946,23 +537920,23 @@
       "SPY": 700.059998,
       "QQQ": 635.349976,
       "ETHUSDT": 1433.72,
-      "SOLUSDT": 55.84,
+      "SOLUSDT": 55.69,
       "XRPUSDT": 0.7629,
       "DOGEUSDT": 0.04661,
       "LINKUSDT": 7.043,
-      "LTCUSDT": 39.569,
+      "LTCUSDT": 39.684,
       "ATOMUSDT": 0.9605,
-      "UNIUSDT": 3.7937,
+      "UNIUSDT": 3.79,
       "ETCUSDT": 4.692,
-      "HYPEUSDT": 60.89,
-      "SUIUSDT": 0.5523,
-      "STRKUSDT": 0.0424,
+      "HYPEUSDT": 60.13,
+      "SUIUSDT": 0.5506,
+      "STRKUSDT": 0.04208,
       "XLMUSDT": 0.120242,
       "TAOUSDT": 147.75,
-      "HBARUSDT": 0.0457,
+      "HBARUSDT": 0.04551,
       "QNTUSDT": 112.47,
       "PEPEUSDT": 3e-06,
-      "ENAUSDT": 0.09904,
+      "ENAUSDT": 0.09906,
       "ONDOUSDT": 0.20754,
       "ICPUSDT": 1.4356,
       "PAXGUSDT": 3649.24,
@@ -537970,9 +537944,9 @@
       "PENGUUSDT": 0.003063,
       "DRVUSDT": 0.29166,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1968,
+      "WLDUSDT": 0.1945,
       "POLUSDT": 0.05948,
-      "ARBUSDT": 0.0963,
+      "ARBUSDT": 0.09663,
       "EULUSDT": 0.7,
       "OUSDT": 0.93829,
       "DASHUSDT": 27.52,
