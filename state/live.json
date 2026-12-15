@@ -9,7 +9,7 @@
   "markets": {
     "egx": {
       "cash": 87352.52902179261,
-      "equity": 99338.70721449211
+      "equity": 99338.71
     },
     "global": {
       "cash": 5986.930074962608,
@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3533.773903555536,
-      "equity": 3947.6625860741833
+      "equity": 3948.29
     }
   },
   "positions": [
@@ -36631,11 +36631,16 @@
         "level": -0.03,
         "price": 44230.7681,
         "qty": 0.00022608696230170148
+      },
+      {
+        "level": -0.01,
+        "price": 45142.7427,
+        "qty": 0.0002215195489218691
       }
     ],
     "realized_usd": 1.0152133580705007,
-    "events": 42,
-    "last_price": 45386.88
+    "events": 43,
+    "last_price": 45132.14
   },
   "intraday_closed": [
     {
@@ -541015,14 +541020,14 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-15T14:38:41+00:00",
+    "as_of": "2026-12-15T14:55:36+00:00",
     "prices": {
       "HRHO.CA": 25.24,
       "OCDI.CA": 22.8,
       "^NDX": 26163.046875,
-      "NEARUSDT": 2.3123,
+      "NEARUSDT": 2.2942,
       "DOTUSDT": 0.55,
-      "ALGOUSDT": 0.09734,
+      "ALGOUSDT": 0.09852,
       "BNBUSDT": 432.9,
       "CRVUSDT": 0.1212,
       "FARTCOINUSDT": 0.05575,
@@ -541035,7 +541040,7 @@
       "ZROUSDT": 0.6256,
       "AAVEUSDT": 87.74,
       "ADAUSDT": 0.12114,
-      "AVAXUSDT": 5.534,
+      "AVAXUSDT": 5.542,
       "BCHUSDT": 181.58,
       "BTCUSDT": 45231.56,
       "COMI.CA": 123.58,
@@ -541052,23 +541057,23 @@
       "SPY": 700.169983,
       "QQQ": 636.890991,
       "ETHUSDT": 1391.06,
-      "SOLUSDT": 55.8,
+      "SOLUSDT": 55.84,
       "XRPUSDT": 0.7508,
       "DOGEUSDT": 0.0453,
       "LINKUSDT": 6.964,
-      "LTCUSDT": 39.642,
+      "LTCUSDT": 39.456,
       "ATOMUSDT": 0.9299,
-      "UNIUSDT": 3.8512,
+      "UNIUSDT": 3.851,
       "ETCUSDT": 4.545,
-      "HYPEUSDT": 61.49,
-      "SUIUSDT": 0.5456,
+      "HYPEUSDT": 61.71,
+      "SUIUSDT": 0.544,
       "STRKUSDT": 0.04334,
       "XLMUSDT": 0.118846,
       "TAOUSDT": 148.26,
-      "HBARUSDT": 0.04581,
+      "HBARUSDT": 0.04596,
       "QNTUSDT": 115.5,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.10149,
+      "ENAUSDT": 0.10061,
       "ONDOUSDT": 0.20328,
       "ICPUSDT": 1.4135,
       "PAXGUSDT": 3669.57,
@@ -541076,9 +541081,9 @@
       "PENGUUSDT": 0.003059,
       "DRVUSDT": 0.30036,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1922,
+      "WLDUSDT": 0.1932,
       "POLUSDT": 0.05792,
-      "ARBUSDT": 0.0993,
+      "ARBUSDT": 0.09879,
       "EULUSDT": 0.694,
       "OUSDT": 1.07008,
       "DASHUSDT": 26.89,
