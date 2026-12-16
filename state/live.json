@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3545.8238996688656,
-      "equity": 3963.17
+      "equity": 3961.2
     }
   },
   "positions": [
@@ -41681,11 +41681,16 @@
         "level": -0.03,
         "price": 42843.9106,
         "qty": 0.0002334053978723408
+      },
+      {
+        "level": -0.03,
+        "price": 42843.9106,
+        "qty": 0.0002334053978723408
       }
     ],
     "realized_usd": 1.096223459080602,
-    "events": 51,
-    "last_price": 42865.29
+    "events": 52,
+    "last_price": 42737.46
   },
   "intraday_closed": [
     {
@@ -747654,14 +747659,14 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-16T17:30:01+00:00",
+    "as_of": "2026-12-16T17:55:13+00:00",
     "prices": {
       "HRHO.CA": 24.63,
       "OCDI.CA": 23.0,
       "^NDX": 26031.056641,
-      "NEARUSDT": 2.1391,
+      "NEARUSDT": 2.1367,
       "DOTUSDT": 0.5258,
-      "ALGOUSDT": 0.0926,
+      "ALGOUSDT": 0.09313,
       "BNBUSDT": 419.2,
       "CRVUSDT": 0.1202,
       "FARTCOINUSDT": 0.06024,
@@ -747674,7 +747679,7 @@
       "ZROUSDT": 0.6053,
       "AAVEUSDT": 84.49,
       "ADAUSDT": 0.11765,
-      "AVAXUSDT": 5.453,
+      "AVAXUSDT": 5.48,
       "BCHUSDT": 177.12,
       "BTCUSDT": 42829.29,
       "COMI.CA": 122.65,
@@ -747691,23 +747696,23 @@
       "SPY": 693.059998,
       "QQQ": 633.889404,
       "ETHUSDT": 1312.03,
-      "SOLUSDT": 53.55,
+      "SOLUSDT": 53.14,
       "XRPUSDT": 0.7232,
       "DOGEUSDT": 0.04291,
       "LINKUSDT": 6.728,
-      "LTCUSDT": 40.218,
+      "LTCUSDT": 40.213,
       "ATOMUSDT": 0.8938,
-      "UNIUSDT": 3.6888,
+      "UNIUSDT": 3.6946,
       "ETCUSDT": 4.432,
-      "HYPEUSDT": 62.34,
+      "HYPEUSDT": 62.37,
       "SUIUSDT": 0.5171,
       "STRKUSDT": 0.03965,
       "XLMUSDT": 0.112761,
       "TAOUSDT": 148.28,
-      "HBARUSDT": 0.04404,
+      "HBARUSDT": 0.04412,
       "QNTUSDT": 109.71,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.09634,
+      "ENAUSDT": 0.09633,
       "ONDOUSDT": 0.19663,
       "ICPUSDT": 1.3384,
       "PAXGUSDT": 3609.7,
@@ -747715,9 +747720,9 @@
       "PENGUUSDT": 0.003097,
       "DRVUSDT": 0.3032,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1949,
+      "WLDUSDT": 0.2001,
       "POLUSDT": 0.05735,
-      "ARBUSDT": 0.09649,
+      "ARBUSDT": 0.09714,
       "EULUSDT": 0.678,
       "OUSDT": 1.13226,
       "DASHUSDT": 25.86,
