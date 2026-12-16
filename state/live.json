@@ -9,15 +9,15 @@
   "markets": {
     "egx": {
       "cash": 87352.52902179261,
-      "equity": 99461.28317847881
+      "equity": 99456.91
     },
     "global": {
       "cash": 5986.930074962608,
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3533.773903555536,
-      "equity": 3961.015201262194
+      "cash": 3545.8238996688656,
+      "equity": 3961.3815683242055
     }
   },
   "positions": [
@@ -141,36 +141,6 @@
         "trend": 0.3,
         "meanrev": 0.3,
         "volatility": 0.2
-      }
-    },
-    {
-      "id": 88,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "SUIUSDT",
-      "qty": 209.1776310255506,
-      "entry": 0.5844076500000001,
-      "stop": 0.6136346040008952,
-      "target": 0.5259537419982097,
-      "opened": "2026-12-12",
-      "cost": 122.36725278798933,
-      "notional": 122.24500778020912,
-      "risk_amount": 6.113625,
-      "score": -0.4488213251113823,
-      "reason": "درجة صافية -0.45 مع اتفاق المستشارين 71% (عدد الآراء 7)، ومعامل الثقة 1.17. وقف الخسارة 5.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 196 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.3,
-        "technical": -0.7,
-        "fundamental": -0.7,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.8,
-        "meanrev": 0.2,
-        "volatility": -0.3
       }
     },
     {
@@ -2941,6 +2911,36 @@
       },
       "score": 0.29949866905999284,
       "intraday": true
+    },
+    {
+      "id": 88,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "SUIUSDT",
+      "qty": 209.1776310255506,
+      "entry": 0.5844076500000001,
+      "exit": 0.5262167188692087,
+      "pnl": 12.049996113329684,
+      "r": 1.9710067453155344,
+      "opened": "2026-12-12",
+      "closed": "2026-12-16",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.3,
+        "technical": -0.7,
+        "fundamental": -0.7,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.8,
+        "meanrev": 0.2,
+        "volatility": -0.3
+      },
+      "score": -0.4488213251113823,
+      "intraday": true
     }
   ],
   "weights": {
@@ -3065,16 +3065,16 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 8,
-      "correct": 3
+      "votes": 9,
+      "correct": 4
     },
     "technical": {
-      "votes": 13,
-      "correct": 3
+      "votes": 14,
+      "correct": 4
     },
     "fundamental": {
-      "votes": 6,
-      "correct": 1
+      "votes": 7,
+      "correct": 2
     },
     "macro": {
       "votes": 4,
@@ -3093,23 +3093,23 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 43,
+      "votes": 44,
       "correct": 10
     },
     "trend": {
-      "votes": 31,
-      "correct": 7
+      "votes": 32,
+      "correct": 8
     },
     "volatility": {
-      "votes": 17,
-      "correct": 6
+      "votes": 18,
+      "correct": 7
     },
     "strat_rotation": {
       "votes": 4,
       "correct": 0
     },
     "meanrev": {
-      "votes": 10,
+      "votes": 11,
       "correct": 4
     },
     "strat_breakout": {
@@ -19831,9 +19831,18 @@
       "candidate_score": 0.1767,
       "current_score": 0.1736,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-16",
+      "closed": 87,
+      "adopted": false,
+      "heldout": 27,
+      "candidate_score": 0.1955,
+      "current_score": 0.1954,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 86,
+  "_last_closed_count": 87,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -38225,10 +38234,16 @@
   "grid": {
     "anchor": 44168.98,
     "date": "2026-12-16",
-    "lots": [],
+    "lots": [
+      {
+        "level": -0.01,
+        "price": 43727.2902,
+        "qty": 0.0002286901373092632
+      }
+    ],
     "realized_usd": 1.096223459080602,
-    "events": 46,
-    "last_price": 43850.52
+    "events": 47,
+    "last_price": 43602.44
   },
   "intraday_closed": [
     {
@@ -38634,6 +38649,15 @@
       "symbol": "STRKUSDT",
       "reason": "الهدف",
       "pnl": 9.62,
+      "r": 1.97
+    },
+    {
+      "id": 88,
+      "date": "2026-12-16",
+      "ts": "2026-12-16T10:46:00.741868+00:00",
+      "symbol": "SUIUSDT",
+      "reason": "الهدف",
+      "pnl": 12.05,
       "r": 1.97
     }
   ],
@@ -644937,14 +644961,14 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-16T10:43:47+00:00",
+    "as_of": "2026-12-16T10:46:00+00:00",
     "prices": {
       "HRHO.CA": 25.0,
       "OCDI.CA": 23.0,
       "^NDX": 25951.630859,
-      "NEARUSDT": 2.2616,
+      "NEARUSDT": 2.2624,
       "DOTUSDT": 0.5452,
-      "ALGOUSDT": 0.09646,
+      "ALGOUSDT": 0.09668,
       "BNBUSDT": 425.09,
       "CRVUSDT": 0.1218,
       "FARTCOINUSDT": 0.05995,
@@ -644957,11 +644981,11 @@
       "ZROUSDT": 0.621,
       "AAVEUSDT": 85.53,
       "ADAUSDT": 0.12005,
-      "AVAXUSDT": 5.624,
+      "AVAXUSDT": 5.619,
       "BCHUSDT": 179.25,
       "BTCUSDT": 43620.83,
       "COMI.CA": 122.99,
-      "ETEL.CA": 138.3,
+      "ETEL.CA": 138.25,
       "SWDY.CA": 112.9,
       "TMGH.CA": 84.4,
       "ABUK.CA": 67.52,
@@ -644974,23 +644998,23 @@
       "SPY": 697.429993,
       "QQQ": 631.799988,
       "ETHUSDT": 1365.95,
-      "SOLUSDT": 55.09,
+      "SOLUSDT": 55.08,
       "XRPUSDT": 0.7376,
       "DOGEUSDT": 0.04357,
       "LINKUSDT": 6.948,
-      "LTCUSDT": 41.115,
+      "LTCUSDT": 41.008,
       "ATOMUSDT": 0.9128,
-      "UNIUSDT": 3.7888,
+      "UNIUSDT": 3.7887,
       "ETCUSDT": 4.555,
-      "HYPEUSDT": 63.7,
+      "HYPEUSDT": 63.98,
       "SUIUSDT": 0.5261,
       "STRKUSDT": 0.04191,
       "XLMUSDT": 0.115374,
       "TAOUSDT": 150.67,
-      "HBARUSDT": 0.04506,
+      "HBARUSDT": 0.04507,
       "QNTUSDT": 113.12,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.09796,
+      "ENAUSDT": 0.09764,
       "ONDOUSDT": 0.19898,
       "ICPUSDT": 1.4014,
       "PAXGUSDT": 3635.94,
@@ -644998,9 +645022,9 @@
       "PENGUUSDT": 0.00311,
       "DRVUSDT": 0.31178,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1875,
+      "WLDUSDT": 0.1872,
       "POLUSDT": 0.05761,
-      "ARBUSDT": 0.09823,
+      "ARBUSDT": 0.098,
       "EULUSDT": 0.696,
       "OUSDT": 0.93312,
       "DASHUSDT": 26.68,
