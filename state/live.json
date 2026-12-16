@@ -17,7 +17,7 @@
     },
     "crypto": {
       "cash": 3545.8238996688656,
-      "equity": 3963.43
+      "equity": 3962.49
     }
   },
   "positions": [
@@ -41690,7 +41690,7 @@
     ],
     "realized_usd": 1.096223459080602,
     "events": 52,
-    "last_price": 42711.12
+    "last_price": 43307.38
   },
   "intraday_closed": [
     {
@@ -42374,96 +42374,6 @@
     }
   },
   "intraday_pending": [
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "EDGEUSDT",
-      "stance": 0.5,
-      "price": 0.06086,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "TRUSTUSDT",
-      "stance": -0.5,
-      "price": 0.07176,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ZAMAUSDT",
-      "stance": 0.5,
-      "price": 0.03146,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "ZENUSDT",
-      "stance": 0.5,
-      "price": 3.042,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "LCXUSDT",
-      "stance": 0.5,
-      "price": 0.0234,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_meanrev",
-      "symbol": "SUSDT",
-      "stance": 0.5,
-      "price": 0.02405,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_breakout",
-      "symbol": "SPKUSDT",
-      "stance": 0.6,
-      "price": 0.014,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_breakout",
-      "symbol": "DBRUSDT",
-      "stance": 0.6,
-      "price": 0.01478,
-      "done": [
-        1
-      ]
-    },
-    {
-      "ts": "2026-12-16T14:45:19.856633+00:00",
-      "advisor": "strat_rotation",
-      "symbol": "OUSDT",
-      "stance": 0.4,
-      "price": 1.00919,
-      "done": [
-        1
-      ]
-    },
     {
       "ts": "2026-12-16T16:11:38.157344+00:00",
       "advisor": "crypto_majors",
@@ -46402,8 +46312,8 @@
         "hits": 3125
       },
       "h4": {
-        "n": 1833,
-        "hits": 839
+        "n": 1839,
+        "hits": 842
       }
     },
     "strat_rotation": {
@@ -46412,8 +46322,8 @@
         "hits": 45
       },
       "h4": {
-        "n": 34,
-        "hits": 12
+        "n": 35,
+        "hits": 13
       }
     },
     "trend": {
@@ -46462,7 +46372,7 @@
         "hits": 51
       },
       "h4": {
-        "n": 36,
+        "n": 38,
         "hits": 16
       }
     },
@@ -747979,14 +747889,14 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-16T18:37:04+00:00",
+    "as_of": "2026-12-16T18:58:17+00:00",
     "prices": {
       "HRHO.CA": 24.63,
       "OCDI.CA": 23.0,
       "^NDX": 26031.056641,
-      "NEARUSDT": 2.1418,
+      "NEARUSDT": 2.1858,
       "DOTUSDT": 0.5258,
-      "ALGOUSDT": 0.09388,
+      "ALGOUSDT": 0.09593,
       "BNBUSDT": 419.2,
       "CRVUSDT": 0.1202,
       "FARTCOINUSDT": 0.06024,
@@ -747999,7 +747909,7 @@
       "ZROUSDT": 0.6053,
       "AAVEUSDT": 84.49,
       "ADAUSDT": 0.11765,
-      "AVAXUSDT": 5.489,
+      "AVAXUSDT": 5.559,
       "BCHUSDT": 177.12,
       "BTCUSDT": 42829.29,
       "COMI.CA": 122.65,
@@ -748016,23 +747926,23 @@
       "SPY": 693.059998,
       "QQQ": 633.889404,
       "ETHUSDT": 1312.03,
-      "SOLUSDT": 53.21,
+      "SOLUSDT": 54.0,
       "XRPUSDT": 0.7232,
       "DOGEUSDT": 0.04291,
       "LINKUSDT": 6.728,
-      "LTCUSDT": 40.221,
+      "LTCUSDT": 40.825,
       "ATOMUSDT": 0.8938,
-      "UNIUSDT": 3.6937,
+      "UNIUSDT": 3.7727,
       "ETCUSDT": 4.432,
-      "HYPEUSDT": 62.28,
+      "HYPEUSDT": 63.22,
       "SUIUSDT": 0.5171,
       "STRKUSDT": 0.03965,
       "XLMUSDT": 0.112761,
       "TAOUSDT": 148.28,
-      "HBARUSDT": 0.04398,
+      "HBARUSDT": 0.04442,
       "QNTUSDT": 109.71,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.09732,
+      "ENAUSDT": 0.1004,
       "ONDOUSDT": 0.19663,
       "ICPUSDT": 1.3384,
       "PAXGUSDT": 3609.7,
@@ -748040,9 +747950,9 @@
       "PENGUUSDT": 0.003097,
       "DRVUSDT": 0.3032,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.1967,
+      "WLDUSDT": 0.2002,
       "POLUSDT": 0.05735,
-      "ARBUSDT": 0.09707,
+      "ARBUSDT": 0.0989,
       "EULUSDT": 0.678,
       "OUSDT": 1.13226,
       "DASHUSDT": 25.86,
