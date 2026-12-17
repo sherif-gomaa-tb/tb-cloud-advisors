@@ -16,8 +16,8 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3390.4476501602344,
-      "equity": 3954.37
+      "cash": 3384.2133477781103,
+      "equity": 3949.301814571611
     }
   },
   "positions": [
@@ -51,36 +51,6 @@
         "trend": -0.4,
         "meanrev": 0.3,
         "volatility": -0.3
-      }
-    },
-    {
-      "id": 79,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "WLDUSDT",
-      "qty": 444.5099723298746,
-      "entry": 0.20099945000000002,
-      "stop": 0.21471620497636573,
-      "target": 0.17356594004726855,
-      "opened": "2026-12-11",
-      "cost": 89.43560621777785,
-      "notional": 89.34625995782002,
-      "risk_amount": 6.097234375,
-      "score": -0.5660913894670443,
-      "reason": "درجة صافية -0.57 مع اتفاق المستشارين 83% (عدد الآراء 6)، ومعامل الثقة 1.27. وقف الخسارة 6.8% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 143 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.4,
-        "technical": -0.8,
-        "fundamental": -0.7,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.8,
-        "meanrev": 0.0,
-        "volatility": -0.2
       }
     },
     {
@@ -3031,6 +3001,36 @@
       },
       "score": -0.4488213251113823,
       "intraday": true
+    },
+    {
+      "id": 79,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "WLDUSDT",
+      "qty": 444.5099723298746,
+      "entry": 0.20099945000000002,
+      "exit": 0.2148235630788539,
+      "pnl": -6.234302382124209,
+      "r": -1.0224803572725067,
+      "opened": "2026-12-11",
+      "closed": "2026-12-17",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.4,
+        "technical": -0.8,
+        "fundamental": -0.7,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.8,
+        "meanrev": 0.0,
+        "volatility": -0.2
+      },
+      "score": -0.5660913894670443,
+      "intraday": true
     }
   ],
   "weights": {
@@ -3138,6 +3138,10 @@
       "LIGHTERUSDT": {
         "count": 1,
         "last": "2026-12-15"
+      },
+      "WLDUSDT": {
+        "count": 1,
+        "last": "2026-12-17"
       }
     }
   },
@@ -3155,15 +3159,15 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 9,
+      "votes": 10,
       "correct": 4
     },
     "technical": {
-      "votes": 14,
+      "votes": 15,
       "correct": 4
     },
     "fundamental": {
-      "votes": 7,
+      "votes": 8,
       "correct": 2
     },
     "macro": {
@@ -3183,15 +3187,15 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 44,
-      "correct": 10
+      "votes": 45,
+      "correct": 11
     },
     "trend": {
-      "votes": 32,
+      "votes": 33,
       "correct": 8
     },
     "volatility": {
-      "votes": 18,
+      "votes": 19,
       "correct": 7
     },
     "strat_rotation": {
@@ -21728,9 +21732,18 @@
       "candidate_score": 0.1955,
       "current_score": 0.1954,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-17",
+      "closed": 88,
+      "adopted": false,
+      "heldout": 27,
+      "candidate_score": 0.1727,
+      "current_score": 0.1707,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 87,
+  "_last_closed_count": 88,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -22190,6 +22203,20 @@
         "fundamental",
         "meanrev",
         "technical",
+        "volatility"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "WLDUSDT",
+      "side": "short",
+      "r": -1.0224803572725067,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "altcoins",
+        "fundamental",
+        "technical",
+        "trend",
         "volatility"
       ]
     }
@@ -44188,7 +44215,7 @@
     "lots": [],
     "realized_usd": 1.2582436611008039,
     "events": 54,
-    "last_price": 45533.52
+    "last_price": 45505.05
   },
   "intraday_closed": [
     {
@@ -44604,6 +44631,15 @@
       "reason": "الهدف",
       "pnl": 12.05,
       "r": 1.97
+    },
+    {
+      "id": 79,
+      "date": "2026-12-17",
+      "ts": "2026-12-17T13:26:31.126880+00:00",
+      "symbol": "WLDUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -6.23,
+      "r": -1.02
     }
   ],
   "window_review": {
@@ -749991,14 +750027,14 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-17T13:05:03+00:00",
+    "as_of": "2026-12-17T13:26:31+00:00",
     "prices": {
       "HRHO.CA": 24.85,
       "OCDI.CA": 23.0,
       "^NDX": 26252.679688,
-      "NEARUSDT": 2.3259,
+      "NEARUSDT": 2.32,
       "DOTUSDT": 0.5692,
-      "ALGOUSDT": 0.0995,
+      "ALGOUSDT": 0.09977,
       "BNBUSDT": 436.18,
       "CRVUSDT": 0.1292,
       "FARTCOINUSDT": 0.06348,
@@ -750006,12 +750042,12 @@
       "LIGHTERUSDT": 2.469,
       "MANTLEUSDT": 0.202,
       "MORPHOUSDT": 1.4335,
-      "TRUMPUSDT": 0.8178,
+      "TRUMPUSDT": 0.8148,
       "WLFIUSDT": 0.00645,
       "ZROUSDT": 0.661,
       "AAVEUSDT": 92.23,
       "ADAUSDT": 0.12955,
-      "AVAXUSDT": 5.956,
+      "AVAXUSDT": 5.936,
       "BCHUSDT": 184.05,
       "BTCUSDT": 45860.03,
       "COMI.CA": 123.05,
@@ -750028,23 +750064,23 @@
       "SPY": 696.150024,
       "QQQ": 638.940002,
       "ETHUSDT": 1440.72,
-      "SOLUSDT": 57.03,
+      "SOLUSDT": 56.99,
       "XRPUSDT": 0.7663,
       "DOGEUSDT": 0.04605,
       "LINKUSDT": 7.524,
-      "LTCUSDT": 41.383,
+      "LTCUSDT": 40.63,
       "ATOMUSDT": 0.9386,
-      "UNIUSDT": 3.9834,
+      "UNIUSDT": 3.9864,
       "ETCUSDT": 4.663,
-      "HYPEUSDT": 65.25,
+      "HYPEUSDT": 65.2,
       "SUIUSDT": 0.5646,
       "STRKUSDT": 0.04109,
-      "XLMUSDT": 0.119519,
+      "XLMUSDT": 0.119524,
       "TAOUSDT": 160.39,
-      "HBARUSDT": 0.04618,
+      "HBARUSDT": 0.04644,
       "QNTUSDT": 115.37,
       "PEPEUSDT": 4e-06,
-      "ENAUSDT": 0.11336,
+      "ENAUSDT": 0.11291,
       "ONDOUSDT": 0.20908,
       "ICPUSDT": 1.4633,
       "PAXGUSDT": 3664.85,
@@ -750054,7 +750090,7 @@
       "SHIBUSDT": 3e-06,
       "WLDUSDT": 0.2084,
       "POLUSDT": 0.05932,
-      "ARBUSDT": 0.10342,
+      "ARBUSDT": 0.10329,
       "EULUSDT": 0.708,
       "OUSDT": 0.80542,
       "DASHUSDT": 28.0,
