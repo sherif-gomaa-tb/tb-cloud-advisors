@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "14:30",
+ "slot": "16:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-17T14:39:28.069582Z",
+ "run_at_utc": "2026-12-17T16:13:42.009906Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,11 +16,11 @@
   "closed": 0,
   "equity": {
    "EGP": 99872.78820043417,
-   "USD": 9937.7869490681
+   "USD": 9935.701600708824
   },
   "model_configured": true,
-  "model_calls": 57,
-  "model_errors": 3,
+  "model_calls": 55,
+  "model_errors": 4,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 252,
@@ -30,7 +30,7 @@
    "failed_provider": 25,
    "failed_no_data": 0,
    "failed_by_advisor": {
-    "technical": 25
+    "volatility": 25
    },
    "failed_by_error": [
     [
@@ -39,27 +39,27 @@
     ]
    ],
    "silent_reason": {
-    "technical": "المزود غير متاح مؤقتاً (HTTP 503)"
+    "volatility": "المزود غير متاح مؤقتاً (HTTP 503)"
    },
    "error_samples": [
     "المزود غير متاح مؤقتاً (HTTP 503)"
    ],
    "advisors": 13,
    "advisors_silent": [
-    "technical"
+    "volatility"
    ],
    "symbols_voted": 41,
    "min_opinions": 1,
    "median_opinions": 5,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
     "PEPEUSDT": 3,
     "COMI.CA": 3,
+    "HRHO.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
+    "ABUK.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
@@ -69,6 +69,7 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "ETHUSDT": 5,
     "HYPEUSDT": 5,
     "DOGEUSDT": 5,
     "ETCUSDT": 5,
@@ -90,19 +91,18 @@
     "LIGHTERUSDT": 5,
     "SUIUSDT": 5,
     "BTCUSDT": 6,
-    "ETHUSDT": 6,
     "SOLUSDT": 6,
     "XRPUSDT": 6
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
     "PEPEUSDT": 3,
     "COMI.CA": 3,
+    "HRHO.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
+    "ABUK.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
@@ -112,6 +112,7 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "ETHUSDT": 5,
     "HYPEUSDT": 5,
     "DOGEUSDT": 5,
     "ETCUSDT": 5,
@@ -133,17 +134,16 @@
     "LIGHTERUSDT": 5,
     "SUIUSDT": 5,
     "BTCUSDT": 6,
-    "ETHUSDT": 6,
     "SOLUSDT": 6,
     "XRPUSDT": 6
    },
    "advisors_all_neutral": [
-    "technical"
+    "volatility"
    ],
    "reduced_panel": true
   },
-  "closed_total": 88,
-  "win_rate": 0.5,
+  "closed_total": 89,
+  "win_rate": 0.494,
   "active_lessons": 1,
   "version": "0.8.5"
  }
