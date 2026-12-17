@@ -127,10 +127,14 @@ def _http_transport(url, headers, payload, timeout):
             raise TransientError("المزود غير متاح مؤقتاً (HTTP %s)" % exc.code) from exc
         raise ModelError("المزود رفض الطلب (HTTP %s)" % exc.code) from exc
     except urllib.error.URLError as exc:
+        # 17 ديسمبر 2026: مهلة أثناء الاتصال تصل ملفوفة في URLError، فتُعامل كعابرة أيضاً.
+        if isinstance(getattr(exc, "reason", None), TimeoutError):
+            raise TransientError("انتهت مهلة الاتصال بالمزود (%s ثانية)" % timeout) from exc
         raise ModelError("تعذر الوصول إلى المزود: %s" % exc) from exc
     except TimeoutError as exc:
-        # v0.8.7: مهلة الشبكة تُعامل كخطأ مزود عادي بدل إسقاط الدورة كلها.
-        raise ModelError("انتهت مهلة الرد من المزود (%s ثانية)" % timeout) from exc
+        # 17 ديسمبر 2026 (شريف عبر Main): المهلة صارت خطأً عابراً يُعاد مثل 5xx،
+        # بدل إسقاط المستشار من أول مرة.
+        raise TransientError("انتهت مهلة الرد من المزود (%s ثانية)" % timeout) from exc
     except OSError as exc:
         raise ModelError("انقطاع في الاتصال بالمزود: %s" % exc) from exc
     except ValueError as exc:
@@ -287,7 +291,13 @@ class ModelClient:
                     self.rate_limited = True
                 raise
             except TimeoutError as exc:
-                # v0.8.7: أي مهلة من النقل تُحوَّل إلى ModelError حتى يكمل المحرك بالقواعد فقط.
+                # 17 ديسمبر 2026 (شريف عبر Main): المهلة تُعاد مثل الأخطاء العابرة،
+                # وتبقى ModelError بعد نفاد المحاولات حتى يكمل المحرك بالقواعد فقط.
+                if attempt + 1 < attempts:
+                    wait = float(config.MODEL.get("transient_backoff_seconds") or 0)
+                    if wait > 0:
+                        self._sleep(wait)
+                    continue
                 raise ModelError("انتهت مهلة الرد من المزود (%s ثانية)" % self.config.timeout) from exc
         try:
             content = response["choices"][0]["message"]["content"]

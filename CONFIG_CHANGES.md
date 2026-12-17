@@ -273,3 +273,18 @@ Nothing about trading moved: entry, exit, size, stop and target logic are untouc
 Revert: `git revert` this commit. The behaviour goes back to skipping after the snapshot fetch; nothing in state changes either way.
 
 Tests: 26 pass (`python3 -m unittest tests.test_engine` in `app`), including the new `test_duplicate_slot_exits_before_snapshot`, which checks that a slot already recorded today is refused, that an unrun slot and `--force` are allowed through, and that a different date is allowed through.
+
+## 2026-12-17 12:05 Cairo: provider retries 3 -> 5, and a timeout now retries (provider call only)
+
+Approved explicitly by the account owner (Sherif) via Main at 12:02 PM Cairo (Telegram reply 159618049 to Main's item 2: "نعملها"). Scope as he set it: the provider call only — no change to entry, exit, size, stop, target, thresholds, advisor set, weights or the slot schedule.
+
+Two edits in the call path:
+
+1. `config.MODEL["rate_limit_retries"]` 3 -> 5 (`app/tb/config.py`, the line under `rate_limit_backoff_seconds`). Attempts per call go from 4 to 6. The same budget covers 429 and 5xx, as before; `rate_limit_backoff_seconds` (40s, growing per attempt) and `transient_backoff_seconds` (3s) are unchanged.
+2. `model._http_transport` now raises `TransientError` (not `ModelError`) for a read timeout, and for a `urllib.error.URLError` whose `reason` is a timeout; `ModelClient._complete_json` retries a raw `TimeoutError` with `transient_backoff_seconds` before giving up. A timeout therefore re-enters the same retry path as 5xx instead of dropping the advisor on the first try. After the last attempt the behaviour is exactly as before: `ModelError` is raised and the advisor is skipped, so the gate and the fallback rules are untouched.
+
+Time cost, measured: each retry also pays the normal pacing gap (`min_call_interval_seconds` 6.0 + jitter up to 1.5) plus the 3s transient backoff, so one timeout retry costs about 10 seconds. A call that times out six times costs about 50 seconds; six 429 retries can wait up to 600s (40+80+120+160+200) where the old ceiling was 400s, inside a 20-minute cycle. Neither the pacing nor the 429 ceiling was changed; raising the ceiling is a separate decision.
+
+Tests: 305 pass. `tests/test_model.py` changed with the behaviour — `test_client_turns_transport_timeout_into_model_error` (which asserted one call and an immediate failure) is replaced by `test_client_retries_transport_timeout_then_raises` (attempts exhausted, then ModelError) and `test_client_recovers_after_transport_timeout` (timeout then success returns the payload).
+
+Revert: `git revert` this commit; nothing in state changes either way.

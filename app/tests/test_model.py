@@ -13,7 +13,7 @@ from tb import broker, config, controller, engine, model, model_advisors, report
 
 
 class TransportFailureTests(unittest.TestCase):
-    """v0.8.7: مهلة الشبكة تُصبح ModelError، فلا تسقط الدورة كلها."""
+    """v0.8.7: مهلة الشبكة لا تسقط الدورة كلها. 17 ديسمبر 2026: صارت عابرة وتُعاد قبل الاستسلام."""
 
     def _with_urlopen(self, exc):
         original = urllib.request.urlopen
@@ -27,12 +27,24 @@ class TransportFailureTests(unittest.TestCase):
         with self.assertRaises(model.ModelError):
             self._with_urlopen(TimeoutError("The read operation timed out"))
 
-    def test_client_turns_transport_timeout_into_model_error(self):
-        client, transport = make_client([TimeoutError("The read operation timed out")])
+    def test_client_retries_transport_timeout_then_raises(self):
+        # 17 ديسمبر 2026 (شريف عبر Main): المهلة تُعاد حتى نفاد المحاولات، ثم ترفع ModelError.
+        attempts = 1 + int(config.MODEL.get("rate_limit_retries") or 0)
+        client, transport = make_client([TimeoutError("The read operation timed out")] * attempts)
         with self.assertRaises(model.ModelError):
             client.complete_json("system", "user")
-        self.assertEqual(len(transport.calls), 1)
+        self.assertEqual(len(transport.calls), attempts)
         self.assertTrue(client.failures)
+
+    def test_client_recovers_after_transport_timeout(self):
+        client, transport = make_client([
+            TimeoutError("The read operation timed out"),
+            {"advisor": "technical", "stance": 0.4, "confidence": 0.6,
+             "reason": "المتوسط القصير أعلى من الطويل"},
+        ])
+        payload = client.complete_json("system", "user")
+        self.assertAlmostEqual(payload["stance"], 0.4)
+        self.assertEqual(len(transport.calls), 2)
 
 
 class FakeTransport:
