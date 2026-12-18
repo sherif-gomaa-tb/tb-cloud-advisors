@@ -58,6 +58,24 @@ class TestSlotAlreadyRan(unittest.TestCase):
         self.assertTrue(engine._slot_already_ran(state, self.today, "midday", None))
         self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "19:00"))
 
+    def test_a_slot_less_daily_record_blocks_the_slot_it_was_dispatched_for(self):
+        # 18 ديسمبر 2026: الدورة اليومية أُطلقت بخانة 07:00 وسجلها بلا خانة،
+        # فدورة نهار لنفس الخانة لازم تتخطى.
+        state = {"days": [{"date": self.today, "cycle": "full",
+                           "dispatch_slot": "07:00"}]}
+        self.assertTrue(engine._slot_already_ran(state, self.today, "intraday", "07:00"))
+
+    def test_a_day_without_a_daily_record_runs_its_first_slot(self):
+        state = {"days": [], "midday_days": [], "intraday_days": []}
+        self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "07:00"))
+
+    def test_a_daily_record_dispatched_at_1707_does_not_block_the_evening_slots(self):
+        state = {"days": [{"date": self.today, "cycle": "full",
+                           "dispatch_slot": "17:07"}]}
+        self.assertTrue(engine._slot_already_ran(state, self.today, "intraday", "17:07"))
+        self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "19:00"))
+        self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "20:30"))
+
     def test_run_day_returns_skipped_instead_of_running(self):
         state = {"days": [{"date": self.today, "cycle": "full"}]}
         result = engine.run_day({}, today=self.today, state=state, save=False,

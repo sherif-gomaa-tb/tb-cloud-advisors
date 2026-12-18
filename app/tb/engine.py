@@ -450,6 +450,12 @@ def _slot_already_ran(state, today, cycle, slot):
                 continue
             if (day.get("slot") or "") == want:
                 return True
+            # 18 ديسمبر 2026 (موافقة Main 10:06 ص): الدورة اليومية تُطلق أحياناً
+            # بخانة (إطلاق المراقب) وسجلها يبقى بلا خانة، فالسجل نفسه يحمل الخانة
+            # التي أُطلق بها. نفس الخانة لا تشتغل مرتين في اليوم بسبب ده.
+            # ولا يمسّ ده بقية الخانات: اليومية المُطلقة في 17:07 لا تلغي 19:00 ولا 20:30.
+            if not day.get("slot") and (day.get("dispatch_slot") or "") == want:
+                return True
             # سجلات قديمة بلا خانة: الكاملة هي 17:07 والمنتصف هو 11:11
             if not day.get("slot") and want in (DAILY_SLOT, MIDDAY_SLOT):
                 expected = "full" if want == DAILY_SLOT else "midday"
@@ -700,6 +706,10 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "mode": mode,
         "cycle": cycle,
         "slot": slot,
+        # 18 ديسمبر 2026: الخانة التي أُطلق بها التشغيل تُحفظ كمان، لأن الدورة
+        # اليومية تُطلق بخانة (إطلاق المراقب) وسجلها يبقى بلا خانة، فبلا الحقل ده
+        # ما ينفعش فحص التكرار يعرف إن الخانة دي اشتغلت أصلاً.
+        "dispatch_slot": slot,
         "slot_source": slot_source,
         # 7 Dec 2026: وقت الدورة يُحفظ معها، فالصفحة تعرض وقت آخر دورة فعلي
         # بدل نص ثابت (كان مكتوباً بالحرف "6 ديسمبر 2026، 7:49 م").

@@ -302,3 +302,20 @@ Nothing in this repo changed: no edit to `engine.py`, `config.py`, the guard, en
 Post-restore check, now standing: after any sandbox reset, the first thing to verify before the next slot is that the dispatcher sends the cycle type with the slot, not the slot alone.
 
 Revert: nothing to revert in this repo. In the monitor, dropping `cycle` from the dispatch body restores the broken behaviour and should not be done.
+
+## 2026-12-18 10:10 Cairo: a daily cycle remembers the slot it was dispatched for (duplicate check only)
+
+Approved by Main at 10:06 AM Cairo ("موافق على إصلاح التكرار، بشرط إنه يبقى في فحص التكرار بس"), after the 9:58 duplicate was reported: the monitor dispatched the 07:00Z slot with the wrong cycle type (recorded above), so the day's `days` record carried `slot: null`, and GitHub's own late cron run for the same 07:00 slot could not match it — the engine ran a second cycle for a slot that had already run (17 more advisor calls, 0 entries, 0 closes).
+
+Two edits in `app/tb/engine.py`, both in the duplicate path:
+
+1. `run_day` writes `"dispatch_slot": slot` into the day record next to `"slot"`. The daily cycle is sometimes dispatched with a slot label (the monitor passes one) while its own `slot` field stays empty, so without this field the check has nothing to compare.
+2. `_slot_already_ran` treats a slot-less record whose `dispatch_slot` equals the slot being run as that slot having run. The existing rules are untouched: same-slot records, the 17:07/11:11 legacy mapping, and the `(date, slot)` key.
+
+Deliberately not done: making a slot-less daily record block *every* slot that day. That was the literal reading of the request, but it would cancel the 19:00 and 20:30 intraday cycles on every normal day, after the 17:07 daily, and today it would have cancelled every remaining cycle. The narrower rule fixes the duplicate that actually happened and leaves the ten daily cycles alone. If the owner wants the broader rule, it is one condition in the same function.
+
+Nothing else changed: no entry, exit, size, stop, target or guard-threshold logic, no advisor set or weights, no universe, no slot schedule or cron, no other state field.
+
+Tests: 184 pass across the suite (`tests.test_engine`, `test_slot_dedupe`, `test_intraday`, `test_guard`, `test_entry_gate`, `test_report_closed`, `test_candidates`, `test_scoring`, `test_trend_cap`, `test_universe`, `test_positioning_*`, `test_marks_date_scale`, `test_egx_global_advisors`, `test_coach`, `test_knowledge`, `test_lessons`, `test_grid`, `test_model_quality`). `tests.test_model` was not run to completion here: it sleeps through the provider retry backoffs and takes longer than the 60s I gave it; the diff does not touch the model path. Three new tests in `tests/test_slot_dedupe.py`: a slot-less daily record dispatched for 07:00 blocks a 07:00 run; a day with no daily record runs its first slot; a daily record dispatched at 17:07 does not block 19:00 or 20:30.
+
+Revert: `git revert` this commit. Old records have no `dispatch_slot`, so the check simply ignores them and behaviour returns to before.
