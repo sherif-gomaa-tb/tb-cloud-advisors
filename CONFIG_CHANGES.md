@@ -288,3 +288,17 @@ Time cost, measured: each retry also pays the normal pacing gap (`min_call_inter
 Tests: 305 pass. `tests/test_model.py` changed with the behaviour — `test_client_turns_transport_timeout_into_model_error` (which asserted one call and an immediate failure) is replaced by `test_client_retries_transport_timeout_then_raises` (attempts exhausted, then ModelError) and `test_client_recovers_after_transport_timeout` (timeout then success returns the payload).
 
 Revert: `git revert` this commit; nothing in state changes either way.
+
+## 2026-12-18 09:14 Cairo: monitor slot dispatch now sends the cycle type (monitor plumbing only, no trading change)
+
+Reported by the monitor, decision taken by Main at 9:14 AM Cairo ("سيب 17:07Z تتخطى. مفيش force"), and recorded here on his instruction so a future sandbox reset has a line to check against.
+
+What happened: after the sandbox that runs the monitor was rebuilt from its saved files (3:41 AM Cairo, 18 Dec), the rewritten slot dispatcher sent only the `slot` input on `workflow_dispatch`. `cycle.yml` defaults the `cycle` input to `daily`, and `cloud_run.py` reads `INPUT_CYCLE` and falls back to `daily` for any value it does not know, so every dispatched slot ran a full daily cycle. The 07:00Z slot (9:00 Cairo) therefore ran the daily cycle at 07:04Z: 17 advisor calls, 10 decisions, 0 new entries, 3 positions closed on holding-period expiry (SOLUSDT +2.36, LTCUSDT +0.14, HBARUSDT -0.07 USD). The engine's own `(date, slot)` guard counted that slot as run, so the 17:07Z daily was left to skip as a duplicate rather than run a second daily record for the same day.
+
+The fix, in the monitor's dispatcher only (`cycle_slots.py`, outside this repo): each dispatch now sends `{"cycle": "intraday" | "midday" | "daily", "slot": "<HH:MM>"}` with the type matching the slot (17:07 daily, 11:11 midday, the rest intraday), which is what the dispatcher sent before the rebuild. It also now reads a slot-less `days` record with `cycle: full` as 17:07 and a slot-less `midday_days` record as 11:11, mirroring `engine._slot_already_ran`, so it no longer dispatches a slot the engine would skip.
+
+Nothing in this repo changed: no edit to `engine.py`, `config.py`, the guard, entry/exit/size/stop/target logic, the advisor set, the weights, the universe, the ten crons or the state format. GitHub's own schedule stays the second line. The only effect on trading is that today's daily cycle ran at 9:04 Cairo instead of 19:07 Cairo.
+
+Post-restore check, now standing: after any sandbox reset, the first thing to verify before the next slot is that the dispatcher sends the cycle type with the slot, not the slot alone.
+
+Revert: nothing to revert in this repo. In the monitor, dropping `cycle` from the dispatch body restores the broken behaviour and should not be done.
