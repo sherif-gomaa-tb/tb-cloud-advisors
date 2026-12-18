@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "10:30",
+ "cycle": "midday",
+ "slot": "11:11",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-18T10:44:10.773918Z",
+ "run_at_utc": "2026-12-18T11:24:57.189586Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,11 +16,11 @@
   "closed": 0,
   "equity": {
    "EGP": 99872.78820043417,
-   "USD": 9935.040675698614
+   "USD": 9933.907982496288
   },
   "model_configured": true,
-  "model_calls": 77,
-  "model_errors": 6,
+  "model_calls": 63,
+  "model_errors": 5,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 252,
@@ -30,7 +30,7 @@
    "failed_provider": 50,
    "failed_no_data": 0,
    "failed_by_advisor": {
-    "technical": 25,
+    "fundamental": 25,
     "meanrev": 25
    },
    "failed_by_error": [
@@ -40,7 +40,7 @@
     ]
    ],
    "silent_reason": {
-    "technical": "المزود غير متاح مؤقتاً (HTTP 503)",
+    "fundamental": "المزود غير متاح مؤقتاً (HTTP 503)",
     "meanrev": "المزود غير متاح مؤقتاً (HTTP 503)"
    },
    "error_samples": [
@@ -48,22 +48,21 @@
    ],
    "advisors": 13,
    "advisors_silent": [
-    "technical",
+    "fundamental",
     "meanrev"
    ],
    "symbols_voted": 41,
-   "min_opinions": 2,
+   "min_opinions": 1,
    "median_opinions": 4,
    "opinions_by_symbol": {
-    "PEPEUSDT": 2,
-    "ORAS.CA": 2,
-    "TRUMPUSDT": 3,
+    "ORAS.CA": 1,
+    "HRHO.CA": 2,
+    "ABUK.CA": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
-    "HRHO.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "ABUK.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
@@ -85,6 +84,7 @@
     "LTCUSDT": 4,
     "WLFIUSDT": 4,
     "XLMUSDT": 4,
+    "TRUMPUSDT": 4,
     "ARBUSDT": 4,
     "WLDUSDT": 4,
     "ALGOUSDT": 4,
@@ -98,15 +98,14 @@
     "XRPUSDT": 5
    },
    "opinions_by_symbol_model": {
-    "PEPEUSDT": 2,
-    "ORAS.CA": 2,
-    "TRUMPUSDT": 3,
+    "ORAS.CA": 1,
+    "HRHO.CA": 2,
+    "ABUK.CA": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
-    "HRHO.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "ABUK.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
@@ -128,6 +127,7 @@
     "LTCUSDT": 4,
     "WLFIUSDT": 4,
     "XLMUSDT": 4,
+    "TRUMPUSDT": 4,
     "ARBUSDT": 4,
     "WLDUSDT": 4,
     "ALGOUSDT": 4,
@@ -141,7 +141,7 @@
     "XRPUSDT": 5
    },
    "advisors_all_neutral": [
-    "technical",
+    "fundamental",
     "meanrev"
    ],
    "reduced_panel": true
