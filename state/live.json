@@ -16,41 +16,11 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3565.3946071654873,
-      "equity": 3930.75
+      "cash": 3646.8769811698885,
+      "equity": 3932.2715943256176
     }
   },
   "positions": [
-    {
-      "id": 90,
-      "market": "crypto",
-      "side": "long",
-      "symbol": "ALGOUSDT",
-      "qty": 757.1202453311947,
-      "entry": 0.09291643499999999,
-      "stop": 0.0854831202,
-      "target": 0.10778306459999998,
-      "opened": "2026-12-13",
-      "cost": 70.41926297656251,
-      "notional": 70.3489140625,
-      "risk_amount": 5.627913125,
-      "score": 0.3705247635301986,
-      "reason": "درجة صافية 0.37 مع اتفاق المستشارين 100% (عدد الآراء 5)، ومعامل الثقة 1.30. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 122 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 42% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": 0.2,
-        "technical": 0.3,
-        "fundamental": 0.3,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": 0.4,
-        "meanrev": 0.2,
-        "volatility": 0.0
-      }
-    },
     {
       "id": 98,
       "market": "egx",
@@ -3206,6 +3176,36 @@
       },
       "score": -0.45651425768076503,
       "intraday": true
+    },
+    {
+      "id": 90,
+      "market": "crypto",
+      "side": "long",
+      "symbol": "ALGOUSDT",
+      "qty": 757.1202453311947,
+      "entry": 0.09291643499999999,
+      "exit": 0.10772917306769998,
+      "pnl": 11.063111027838886,
+      "r": 1.9657572499999965,
+      "opened": "2026-12-13",
+      "closed": "2026-12-19",
+      "exit_reason": "الهدف",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": 0.2,
+        "technical": 0.3,
+        "fundamental": 0.3,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": 0.4,
+        "meanrev": 0.2,
+        "volatility": 0.0
+      },
+      "score": 0.3705247635301986,
+      "intraday": true
     }
   ],
   "weights": {
@@ -3239,10 +3239,6 @@
         "last": "2026-12-09"
       },
       "BCHUSDT": {
-        "count": 2,
-        "last": "2026-12-08"
-      },
-      "ALGOUSDT": {
         "count": 2,
         "last": "2026-12-08"
       },
@@ -3346,16 +3342,16 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 20,
-      "correct": 7
-    },
-    "technical": {
-      "votes": 25,
+      "votes": 21,
       "correct": 8
     },
+    "technical": {
+      "votes": 26,
+      "correct": 9
+    },
     "fundamental": {
-      "votes": 19,
-      "correct": 6
+      "votes": 20,
+      "correct": 7
     },
     "macro": {
       "votes": 5,
@@ -3378,8 +3374,8 @@
       "correct": 17
     },
     "trend": {
-      "votes": 42,
-      "correct": 10
+      "votes": 43,
+      "correct": 11
     },
     "volatility": {
       "votes": 28,
@@ -3390,8 +3386,8 @@
       "correct": 0
     },
     "meanrev": {
-      "votes": 19,
-      "correct": 6
+      "votes": 20,
+      "correct": 7
     },
     "strat_breakout": {
       "votes": 4,
@@ -25809,9 +25805,18 @@
       "candidate_score": 0.0499,
       "current_score": 0.0461,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-19",
+      "closed": 100,
+      "adopted": false,
+      "heldout": 30,
+      "candidate_score": 0.151,
+      "current_score": 0.146,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 99,
+  "_last_closed_count": 100,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -50233,18 +50238,9 @@
     "lots": [],
     "realized_usd": 2.030426716140999,
     "events": 68,
-    "last_price": 47257.48
+    "last_price": 47079.21
   },
   "intraday_closed": [
-    {
-      "id": 6,
-      "date": "2026-12-04",
-      "ts": "2026-12-04T22:39:31.109197+00:00",
-      "symbol": "LINKUSDT",
-      "reason": "وقف الخسارة",
-      "pnl": -20.03,
-      "r": -1.05
-    },
     {
       "id": 3,
       "date": "2026-12-04",
@@ -50685,6 +50681,15 @@
       "reason": "وقف الخسارة",
       "pnl": -6.27,
       "r": -1.03
+    },
+    {
+      "id": 90,
+      "date": "2026-12-19",
+      "ts": "2026-12-19T08:46:02.112338+00:00",
+      "symbol": "ALGOUSDT",
+      "reason": "الهدف",
+      "pnl": 11.06,
+      "r": 1.97
     }
   ],
   "window_review": {
@@ -927203,19 +927208,19 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-19T08:24:37+00:00",
+    "as_of": "2026-12-19T08:46:02+00:00",
     "prices": {
       "HRHO.CA": 24.88,
       "OCDI.CA": 22.6,
       "^NDX": 27826.759766,
-      "NEARUSDT": 2.4375,
+      "NEARUSDT": 2.444,
       "DOTUSDT": 0.5958,
       "ALGOUSDT": 0.10759,
-      "BNBUSDT": 456.16,
+      "BNBUSDT": 455.47,
       "CRVUSDT": 0.1368,
       "FARTCOINUSDT": 0.06825,
       "FILUSDT": 0.475,
-      "LIGHTERUSDT": 2.548,
+      "LIGHTERUSDT": 2.561,
       "MANTLEUSDT": 0.2058,
       "MORPHOUSDT": 1.6431,
       "TRUMPUSDT": 0.7869,
@@ -927242,16 +927247,16 @@
       "ETHUSDT": 1563.88,
       "SOLUSDT": 60.08,
       "XRPUSDT": 0.7939,
-      "DOGEUSDT": 0.05008,
+      "DOGEUSDT": 0.0502,
       "LINKUSDT": 7.976,
-      "LTCUSDT": 43.351,
+      "LTCUSDT": 43.64,
       "ATOMUSDT": 0.9918,
       "UNIUSDT": 4.4665,
       "ETCUSDT": 5.082,
-      "HYPEUSDT": 66.26,
+      "HYPEUSDT": 66.27,
       "SUIUSDT": 0.6149,
       "STRKUSDT": 0.04672,
-      "XLMUSDT": 0.121874,
+      "XLMUSDT": 0.121486,
       "TAOUSDT": 175.87,
       "HBARUSDT": 0.04866,
       "QNTUSDT": 123.77,
@@ -927266,7 +927271,7 @@
       "SHIBUSDT": 3e-06,
       "WLDUSDT": 0.2668,
       "POLUSDT": 0.06095,
-      "ARBUSDT": 0.11196,
+      "ARBUSDT": 0.11181,
       "EULUSDT": 0.74,
       "OUSDT": 0.64703,
       "DASHUSDT": 29.21,
