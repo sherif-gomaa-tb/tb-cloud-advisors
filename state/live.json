@@ -16,8 +16,8 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3573.024014482389,
-      "equity": 3933.89
+      "cash": 3566.7246240462387,
+      "equity": 3932.9615345487214
     }
   },
   "positions": [
@@ -136,36 +136,6 @@
         "trend": -0.3,
         "meanrev": 0.3,
         "volatility": 0.4
-      }
-    },
-    {
-      "id": 105,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "DOGEUSDT",
-      "qty": 1592.7071559892206,
-      "entry": 0.04659669,
-      "stop": 0.050315528066198836,
-      "target": 0.03915901386760233,
-      "opened": "2026-12-17",
-      "cost": 74.28909649001977,
-      "notional": 74.21488160841136,
-      "risk_amount": 5.92302,
-      "score": -0.43372513302501486,
-      "reason": "درجة صافية -0.43 مع اتفاق المستشارين 83% (عدد الآراء 6)، ومعامل الثقة 1.27. وقف الخسارة 8.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 124 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 40% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.3,
-        "technical": -0.8,
-        "fundamental": -0.8,
-        "strat_meanrev": 0.5,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.4,
-        "meanrev": -0.4,
-        "volatility": 0.0
       }
     },
     {
@@ -3236,6 +3206,37 @@
       },
       "score": 0.3705247635301986,
       "intraday": true
+    },
+    {
+      "id": 105,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "DOGEUSDT",
+      "qty": 1592.7071559892206,
+      "entry": 0.04659669,
+      "exit": 0.05050523999999999,
+      "pnl": -6.299390436150063,
+      "r": -1.0635436713281508,
+      "opened": "2026-12-17",
+      "closed": "2026-12-19",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.3,
+        "technical": -0.8,
+        "fundamental": -0.8,
+        "strat_meanrev": 0.5,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.4,
+        "meanrev": -0.4,
+        "volatility": 0.0
+      },
+      "score": -0.43372513302501486,
+      "exit_fill": "confirmed",
+      "intraday": true
     }
   ],
   "weights": {
@@ -3355,6 +3356,10 @@
       "AVAXUSDT": {
         "count": 1,
         "last": "2026-12-19"
+      },
+      "DOGEUSDT": {
+        "count": 1,
+        "last": "2026-12-19"
       }
     }
   },
@@ -3372,15 +3377,15 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 21,
+      "votes": 22,
       "correct": 8
     },
     "technical": {
-      "votes": 26,
+      "votes": 27,
       "correct": 9
     },
     "fundamental": {
-      "votes": 20,
+      "votes": 21,
       "correct": 7
     },
     "macro": {
@@ -3400,11 +3405,11 @@
       "correct": 0
     },
     "strat_meanrev": {
-      "votes": 52,
-      "correct": 17
+      "votes": 53,
+      "correct": 18
     },
     "trend": {
-      "votes": 43,
+      "votes": 44,
       "correct": 11
     },
     "volatility": {
@@ -3416,7 +3421,7 @@
       "correct": 0
     },
     "meanrev": {
-      "votes": 20,
+      "votes": 21,
       "correct": 7
     },
     "strat_breakout": {
@@ -25844,9 +25849,18 @@
       "candidate_score": 0.151,
       "current_score": 0.146,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-19",
+      "closed": 101,
+      "adopted": false,
+      "heldout": 31,
+      "candidate_score": 0.1272,
+      "current_score": 0.122,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 100,
+  "_last_closed_count": 101,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -26414,6 +26428,20 @@
       "symbol": "AVAXUSDT",
       "side": "short",
       "r": -1.025484338400368,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "altcoins",
+        "fundamental",
+        "meanrev",
+        "technical",
+        "trend"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "DOGEUSDT",
+      "side": "short",
+      "r": -1.0635436713281508,
       "exit_reason": "وقف الخسارة",
       "advisors_aligned_with_loss": [
         "altcoins",
@@ -50499,18 +50527,9 @@
     "lots": [],
     "realized_usd": 2.030426716140999,
     "events": 68,
-    "last_price": 46966.5
+    "last_price": 47159.99
   },
   "intraday_closed": [
-    {
-      "id": 3,
-      "date": "2026-12-04",
-      "ts": "2026-12-04T23:40:06.820130+00:00",
-      "symbol": "DOGEUSDT",
-      "reason": "وقف الخسارة",
-      "pnl": -19.15,
-      "r": -1.05
-    },
     {
       "id": 8,
       "date": "2026-12-04",
@@ -50951,6 +50970,15 @@
       "reason": "الهدف",
       "pnl": 11.06,
       "r": 1.97
+    },
+    {
+      "id": 105,
+      "date": "2026-12-19",
+      "ts": "2026-12-19T11:04:27.657152+00:00",
+      "symbol": "DOGEUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -6.3,
+      "r": -1.06
     }
   ],
   "window_review": {
@@ -929373,19 +929401,19 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-19T10:51:08+00:00",
+    "as_of": "2026-12-19T11:04:27+00:00",
     "prices": {
       "HRHO.CA": 24.88,
       "OCDI.CA": 22.6,
       "^NDX": 27826.759766,
-      "NEARUSDT": 2.4078,
+      "NEARUSDT": 2.4168,
       "DOTUSDT": 0.5948,
       "ALGOUSDT": 0.10552,
-      "BNBUSDT": 455.24,
+      "BNBUSDT": 455.86,
       "CRVUSDT": 0.1364,
       "FARTCOINUSDT": 0.06784,
       "FILUSDT": 0.4685,
-      "LIGHTERUSDT": 2.564,
+      "LIGHTERUSDT": 2.568,
       "MANTLEUSDT": 0.206,
       "MORPHOUSDT": 1.6861,
       "TRUMPUSDT": 0.7965,
@@ -929414,14 +929442,14 @@
       "XRPUSDT": 0.7953,
       "DOGEUSDT": 0.05024,
       "LINKUSDT": 7.994,
-      "LTCUSDT": 43.451,
+      "LTCUSDT": 43.346,
       "ATOMUSDT": 0.9953,
       "UNIUSDT": 4.458,
       "ETCUSDT": 5.078,
-      "HYPEUSDT": 66.31,
+      "HYPEUSDT": 66.38,
       "SUIUSDT": 0.6152,
       "STRKUSDT": 0.04568,
-      "XLMUSDT": 0.119736,
+      "XLMUSDT": 0.120208,
       "TAOUSDT": 179.12,
       "HBARUSDT": 0.04897,
       "QNTUSDT": 123.03,
@@ -929434,9 +929462,9 @@
       "PENGUUSDT": 0.003419,
       "DRVUSDT": 0.35265,
       "SHIBUSDT": 3e-06,
-      "WLDUSDT": 0.2553,
+      "WLDUSDT": 0.2571,
       "POLUSDT": 0.06018,
-      "ARBUSDT": 0.11124,
+      "ARBUSDT": 0.11134,
       "EULUSDT": 0.742,
       "OUSDT": 0.626,
       "DASHUSDT": 29.14,
@@ -1100741,5 +1100769,1423 @@
     "excluded_recent": [],
     "source": "okx_liquidity",
     "kept_for_open_positions": []
-  }
+  },
+  "learning_lanes": {
+    "system_exit": {
+      "weights": {
+        "crypto_majors": 1.1848931012845871,
+        "technical": 0.9286279124051602,
+        "macro": 1.0716045327014945,
+        "strat_meanrev": 1.7633107129979488,
+        "altcoins": 0.9710474217962402,
+        "trend": 0.6903563143662945,
+        "volatility": 1.0390248093169812,
+        "strat_rotation": 0.9011164096982132,
+        "meanrev": 0.8634933158322532,
+        "strat_breakout": 0.9723038820774128,
+        "fundamental": 0.9215414030756347,
+        "global": 0.9868428208113509,
+        "egx": 0.9182742180547766,
+        "egx_global_technical": 0.9463668339472867,
+        "egx_global_fundamental": 0.9463668339472867,
+        "egx_global_risk": 0.9463668339472867
+      },
+      "trades": 68,
+      "pnl": -942.44,
+      "last": "2026-12-19"
+    },
+    "manual_exit": {
+      "weights": {
+        "strat_meanrev": 1.0161397293576868,
+        "strat_rotation": 1.009389915630683,
+        "altcoins": 1.1756755826553857,
+        "technical": 1.3382424824372263,
+        "fundamental": 1.400296229388658,
+        "meanrev": 1.2276939225644847,
+        "volatility": 1.3109453184611644,
+        "trend": 1.0897554053435625
+      },
+      "trades": 33,
+      "pnl": 135.72,
+      "last": "2026-12-19"
+    }
+  },
+  "learning_ledger": [
+    {
+      "date": "2026-12-19",
+      "id": 1,
+      "symbol": "BTCUSDT",
+      "lane": "system_exit",
+      "pnl": 25.16,
+      "weight_deltas": {
+        "crypto_majors": 0.0501,
+        "technical": 0.0501,
+        "macro": 0.0501
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 2,
+      "symbol": "ETHUSDT",
+      "lane": "system_exit",
+      "pnl": 29.13,
+      "weight_deltas": {
+        "crypto_majors": 0.0528,
+        "technical": 0.0528,
+        "macro": 0.0528
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 4,
+      "symbol": "ETHUSDT",
+      "lane": "system_exit",
+      "pnl": -17.43,
+      "weight_deltas": {
+        "crypto_majors": -0.0282,
+        "technical": -0.0282,
+        "strat_meanrev": 0.0262
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 5,
+      "symbol": "SOLUSDT",
+      "lane": "system_exit",
+      "pnl": -19.08,
+      "weight_deltas": {
+        "technical": -0.0274,
+        "strat_meanrev": 0.0268,
+        "altcoins": -0.0255
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 11,
+      "symbol": "SOLUSDT",
+      "lane": "system_exit",
+      "pnl": 17.85,
+      "weight_deltas": {
+        "strat_meanrev": -0.0503,
+        "altcoins": 0.0488,
+        "trend": 0.0501,
+        "volatility": 0.0501
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 6,
+      "symbol": "LINKUSDT",
+      "lane": "system_exit",
+      "pnl": -20.03,
+      "weight_deltas": {
+        "strat_meanrev": -0.026,
+        "strat_rotation": -0.0259
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 3,
+      "symbol": "DOGEUSDT",
+      "lane": "system_exit",
+      "pnl": -19.15,
+      "weight_deltas": {
+        "strat_meanrev": -0.0254,
+        "strat_rotation": -0.0253
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 8,
+      "symbol": "ADAUSDT",
+      "lane": "system_exit",
+      "pnl": 17.37,
+      "weight_deltas": {
+        "strat_meanrev": -0.0453,
+        "trend": 0.0525,
+        "volatility": 0.0525
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 9,
+      "symbol": "BTCUSDT",
+      "lane": "system_exit",
+      "pnl": 17.11,
+      "weight_deltas": {
+        "crypto_majors": 0.054,
+        "strat_meanrev": -0.0433,
+        "trend": 0.0554,
+        "volatility": 0.0554,
+        "meanrev": -0.0478
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 10,
+      "symbol": "ETHUSDT",
+      "lane": "system_exit",
+      "pnl": 14.08,
+      "weight_deltas": {
+        "crypto_majors": 0.0563,
+        "strat_meanrev": -0.041,
+        "trend": 0.0577,
+        "volatility": 0.0577
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 12,
+      "symbol": "XRPUSDT",
+      "lane": "system_exit",
+      "pnl": 16.52,
+      "weight_deltas": {
+        "strat_meanrev": -0.0393,
+        "altcoins": 0.0513,
+        "trend": 0.061,
+        "volatility": 0.061,
+        "meanrev": -0.0455
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 25,
+      "symbol": "HBARUSDT",
+      "lane": "system_exit",
+      "pnl": -13.56,
+      "weight_deltas": {
+        "strat_meanrev": 0.0204,
+        "trend": -0.0324
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 32,
+      "symbol": "STRKUSDT",
+      "lane": "system_exit",
+      "pnl": 7.13,
+      "weight_deltas": {
+        "strat_meanrev": -0.0385,
+        "trend": 0.0627,
+        "strat_breakout": 0.0504
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 29,
+      "symbol": "OUSDT",
+      "lane": "system_exit",
+      "pnl": -11.49,
+      "weight_deltas": {
+        "strat_meanrev": 0.0199,
+        "trend": -0.0332,
+        "strat_breakout": -0.0267
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 24,
+      "symbol": "ETHUSDT",
+      "lane": "system_exit",
+      "pnl": -10.94,
+      "weight_deltas": {
+        "strat_meanrev": 0.0205,
+        "trend": -0.0325
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 19,
+      "symbol": "BCHUSDT",
+      "lane": "system_exit",
+      "pnl": -12.47,
+      "weight_deltas": {
+        "strat_meanrev": 0.0209,
+        "trend": -0.0314
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 31,
+      "symbol": "SOLUSDT",
+      "lane": "system_exit",
+      "pnl": -8.14,
+      "weight_deltas": {
+        "strat_meanrev": 0.0215,
+        "trend": -0.0307
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 14,
+      "symbol": "AAVEUSDT",
+      "lane": "system_exit",
+      "pnl": -12.49,
+      "weight_deltas": {
+        "strat_meanrev": 0.022,
+        "trend": -0.0299
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 16,
+      "symbol": "ALGOUSDT",
+      "lane": "system_exit",
+      "pnl": -10.45,
+      "weight_deltas": {
+        "strat_meanrev": 0.0227,
+        "trend": -0.0292,
+        "strat_rotation": -0.0241,
+        "strat_breakout": -0.026
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 21,
+      "symbol": "DOGEUSDT",
+      "lane": "system_exit",
+      "pnl": -12.48,
+      "weight_deltas": {
+        "strat_meanrev": 0.0232,
+        "trend": -0.0283
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 15,
+      "symbol": "ADAUSDT",
+      "lane": "system_exit",
+      "pnl": -12.86,
+      "weight_deltas": {
+        "strat_meanrev": 0.0239,
+        "trend": -0.0278
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 18,
+      "symbol": "AVAXUSDT",
+      "lane": "system_exit",
+      "pnl": -13.0,
+      "weight_deltas": {
+        "strat_meanrev": 0.0245,
+        "trend": -0.0271
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 20,
+      "symbol": "BTCUSDT",
+      "lane": "system_exit",
+      "pnl": -11.46,
+      "weight_deltas": {
+        "strat_meanrev": 0.0251,
+        "trend": -0.0263
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 23,
+      "symbol": "ETCUSDT",
+      "lane": "system_exit",
+      "pnl": -12.46,
+      "weight_deltas": {
+        "strat_meanrev": 0.0256,
+        "trend": -0.0255
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 33,
+      "symbol": "SUIUSDT",
+      "lane": "system_exit",
+      "pnl": -1.5,
+      "weight_deltas": {
+        "strat_meanrev": 0.0265,
+        "trend": -0.0251
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 26,
+      "symbol": "HYPEUSDT",
+      "lane": "system_exit",
+      "pnl": -14.05,
+      "weight_deltas": {
+        "strat_meanrev": 0.027,
+        "trend": -0.0243
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 27,
+      "symbol": "LINKUSDT",
+      "lane": "system_exit",
+      "pnl": -13.02,
+      "weight_deltas": {
+        "strat_meanrev": 0.0278,
+        "trend": -0.0237
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 30,
+      "symbol": "QNTUSDT",
+      "lane": "system_exit",
+      "pnl": -12.43,
+      "weight_deltas": {
+        "strat_meanrev": 0.0283,
+        "trend": -0.023
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 17,
+      "symbol": "ATOMUSDT",
+      "lane": "system_exit",
+      "pnl": -12.97,
+      "weight_deltas": {
+        "strat_meanrev": 0.0291,
+        "trend": -0.0224
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 44,
+      "symbol": "STRKUSDT",
+      "lane": "system_exit",
+      "pnl": -10.09,
+      "weight_deltas": {
+        "strat_meanrev": 0.0301,
+        "trend": -0.022,
+        "strat_rotation": -0.0235,
+        "strat_breakout": -0.0254
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 28,
+      "symbol": "LTCUSDT",
+      "lane": "system_exit",
+      "pnl": -11.93,
+      "weight_deltas": {
+        "strat_meanrev": 0.0306,
+        "trend": -0.0213
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 35,
+      "symbol": "BNBUSDT",
+      "lane": "system_exit",
+      "pnl": -11.08,
+      "weight_deltas": {
+        "strat_meanrev": 0.0316,
+        "volatility": -0.0324
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 37,
+      "symbol": "FARTCOINUSDT",
+      "lane": "system_exit",
+      "pnl": -11.48,
+      "weight_deltas": {
+        "strat_meanrev": 0.0321,
+        "volatility": -0.0313
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 34,
+      "symbol": "ALGOUSDT",
+      "lane": "system_exit",
+      "pnl": -10.09,
+      "weight_deltas": {
+        "strat_meanrev": 0.0333,
+        "trend": -0.0209
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 40,
+      "symbol": "LIGHTERUSDT",
+      "lane": "system_exit",
+      "pnl": 23.3,
+      "weight_deltas": {
+        "strat_meanrev": -0.0634,
+        "volatility": 0.0616
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 42,
+      "symbol": "MORPHOUSDT",
+      "lane": "system_exit",
+      "pnl": -12.01,
+      "weight_deltas": {
+        "strat_meanrev": 0.0323,
+        "volatility": -0.0322
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 22,
+      "symbol": "DOTUSDT",
+      "lane": "system_exit",
+      "pnl": -11.93,
+      "weight_deltas": {
+        "strat_meanrev": 0.0331,
+        "trend": -0.0202
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 51,
+      "symbol": "BCHUSDT",
+      "lane": "system_exit",
+      "pnl": -12.32,
+      "weight_deltas": {
+        "technical": -0.0264,
+        "strat_meanrev": 0.0339,
+        "volatility": -0.0313
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 48,
+      "symbol": "AAVEUSDT",
+      "lane": "system_exit",
+      "pnl": -11.85,
+      "weight_deltas": {
+        "technical": -0.0258,
+        "strat_meanrev": 0.0348,
+        "volatility": -0.0306
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 52,
+      "symbol": "BTCUSDT",
+      "lane": "system_exit",
+      "pnl": -1.21,
+      "weight_deltas": {
+        "technical": -0.0251,
+        "macro": -0.0278,
+        "strat_meanrev": 0.0358,
+        "volatility": -0.0298
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 59,
+      "symbol": "ETHUSDT",
+      "lane": "system_exit",
+      "pnl": -1.24,
+      "weight_deltas": {
+        "strat_meanrev": 0.037,
+        "volatility": -0.0293,
+        "meanrev": -0.0231,
+        "fundamental": -0.0254
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 55,
+      "symbol": "KITEUSDT",
+      "lane": "system_exit",
+      "pnl": 20.69,
+      "weight_deltas": {
+        "strat_meanrev": 0.0732,
+        "meanrev": 0.0445
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 13,
+      "symbol": "NEARUSDT",
+      "lane": "manual_exit",
+      "pnl": 7.59,
+      "weight_deltas": {
+        "strat_meanrev": 0.0094,
+        "strat_rotation": 0.0094
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 7,
+      "symbol": "^NDX",
+      "lane": "system_exit",
+      "pnl": -13.07,
+      "weight_deltas": {
+        "technical": -0.0128,
+        "macro": -0.0141,
+        "global": -0.0132
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 64,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 6.45,
+      "weight_deltas": {
+        "altcoins": 0.0284,
+        "technical": 0.0284,
+        "fundamental": 0.0284,
+        "meanrev": 0.0284,
+        "volatility": 0.0284
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 54,
+      "symbol": "GRASSUSDT",
+      "lane": "manual_exit",
+      "pnl": 15.64,
+      "weight_deltas": {
+        "strat_meanrev": 0.0208,
+        "meanrev": 0.0212
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 56,
+      "symbol": "PENDLEUSDT",
+      "lane": "manual_exit",
+      "pnl": 6.46,
+      "weight_deltas": {
+        "strat_meanrev": 0.0087,
+        "meanrev": 0.0089
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 45,
+      "symbol": "TRUMPUSDT",
+      "lane": "manual_exit",
+      "pnl": -6.77,
+      "weight_deltas": {
+        "strat_meanrev": 0.0174,
+        "volatility": -0.0169
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 41,
+      "symbol": "MANTLEUSDT",
+      "lane": "manual_exit",
+      "pnl": 5.87,
+      "weight_deltas": {
+        "strat_meanrev": -0.0137,
+        "volatility": 0.0133
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 47,
+      "symbol": "ZROUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.43,
+      "weight_deltas": {
+        "strat_meanrev": -0.0063,
+        "volatility": 0.0063
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 53,
+      "symbol": "CVXUSDT",
+      "lane": "manual_exit",
+      "pnl": 14.0,
+      "weight_deltas": {
+        "strat_meanrev": 0.0191,
+        "meanrev": 0.0195
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 46,
+      "symbol": "WLFIUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.65,
+      "weight_deltas": {
+        "strat_meanrev": -0.005,
+        "volatility": 0.005
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 58,
+      "symbol": "BNBUSDT",
+      "lane": "manual_exit",
+      "pnl": 2.35,
+      "weight_deltas": {
+        "strat_meanrev": -0.0056,
+        "fundamental": 0.0055,
+        "meanrev": 0.0058,
+        "volatility": 0.0055
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 63,
+      "symbol": "DOGEUSDT",
+      "lane": "manual_exit",
+      "pnl": 2.51,
+      "weight_deltas": {
+        "strat_meanrev": -0.0055,
+        "altcoins": 0.0054,
+        "technical": 0.0054,
+        "fundamental": 0.0054,
+        "meanrev": -0.0057,
+        "volatility": 0.0055,
+        "trend": 0.0053
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 65,
+      "symbol": "SUIUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.82,
+      "weight_deltas": {
+        "strat_meanrev": -0.0068,
+        "altcoins": 0.0068,
+        "technical": 0.0068,
+        "fundamental": 0.0068,
+        "meanrev": -0.007,
+        "volatility": 0.0069,
+        "trend": 0.0066
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 66,
+      "symbol": "WLDUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.29,
+      "weight_deltas": {
+        "strat_meanrev": -0.0042,
+        "altcoins": 0.0043,
+        "technical": 0.0043,
+        "fundamental": 0.0043,
+        "meanrev": -0.0044,
+        "volatility": 0.0043,
+        "trend": 0.0042
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 68,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 6.86,
+      "weight_deltas": {
+        "altcoins": 0.0338,
+        "technical": 0.0338,
+        "fundamental": 0.0339,
+        "trend": 0.0328
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 67,
+      "symbol": "KITEUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.98,
+      "weight_deltas": {
+        "altcoins": -0.005,
+        "technical": 0.005,
+        "fundamental": 0.005,
+        "meanrev": 0.0049,
+        "volatility": 0.0049
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 70,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 7.81,
+      "weight_deltas": {
+        "technical": 0.0372,
+        "fundamental": 0.0374,
+        "meanrev": 0.0368
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 38,
+      "symbol": "FILUSDT",
+      "lane": "manual_exit",
+      "pnl": 3.67,
+      "weight_deltas": {
+        "strat_meanrev": -0.0083,
+        "volatility": 0.0087
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 49,
+      "symbol": "ADAUSDT",
+      "lane": "manual_exit",
+      "pnl": 3.52,
+      "weight_deltas": {
+        "strat_meanrev": -0.0074,
+        "technical": 0.0082,
+        "volatility": 0.0078
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 71,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 7.43,
+      "weight_deltas": {
+        "altcoins": 0.0358,
+        "technical": 0.0376,
+        "fundamental": 0.0375,
+        "meanrev": 0.0369,
+        "volatility": 0.0359
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 69,
+      "symbol": "KITEUSDT",
+      "lane": "manual_exit",
+      "pnl": 2.03,
+      "weight_deltas": {
+        "altcoins": 0.0094,
+        "technical": -0.0098,
+        "fundamental": 0.0098,
+        "meanrev": 0.0097,
+        "volatility": 0.0094,
+        "trend": 0.0089
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 50,
+      "symbol": "AVAXUSDT",
+      "lane": "manual_exit",
+      "pnl": 2.04,
+      "weight_deltas": {
+        "strat_meanrev": -0.0044,
+        "technical": 0.0051,
+        "volatility": 0.0049
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 60,
+      "symbol": "DOTUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.84,
+      "weight_deltas": {
+        "strat_meanrev": -0.003,
+        "altcoins": 0.0034,
+        "fundamental": 0.0035,
+        "volatility": 0.0034
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 72,
+      "symbol": "GRASSUSDT",
+      "lane": "manual_exit",
+      "pnl": 3.52,
+      "weight_deltas": {
+        "strat_meanrev": 0.0153,
+        "altcoins": -0.0168,
+        "technical": 0.0177,
+        "fundamental": 0.0179,
+        "meanrev": 0.0176,
+        "volatility": 0.0172
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 62,
+      "symbol": "HYPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 1.21,
+      "weight_deltas": {
+        "altcoins": 0.0025,
+        "technical": 0.0027,
+        "fundamental": 0.0027,
+        "volatility": 0.0026,
+        "trend": 0.0024
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 36,
+      "symbol": "CRVUSDT",
+      "lane": "manual_exit",
+      "pnl": 1.83,
+      "weight_deltas": {
+        "strat_meanrev": -0.0043,
+        "volatility": 0.0049
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 74,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 7.44,
+      "weight_deltas": {
+        "technical": 0.0382,
+        "fundamental": 0.0387,
+        "volatility": 0.0374
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 73,
+      "symbol": "KITEUSDT",
+      "lane": "system_exit",
+      "pnl": -6.27,
+      "weight_deltas": {
+        "technical": -0.0243,
+        "altcoins": -0.0273,
+        "trend": -0.0199,
+        "volatility": -0.0285,
+        "meanrev": -0.0236,
+        "fundamental": -0.0248
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 78,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 7.45,
+      "weight_deltas": {
+        "altcoins": 0.0358,
+        "fundamental": 0.04,
+        "meanrev": 0.0379
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 80,
+      "symbol": "GRASSUSDT",
+      "lane": "manual_exit",
+      "pnl": 3.44,
+      "weight_deltas": {
+        "altcoins": 0.0156,
+        "technical": 0.0167,
+        "fundamental": 0.0174,
+        "meanrev": 0.0165,
+        "volatility": 0.0163,
+        "trend": 0.0145
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 77,
+      "symbol": "AAVEUSDT",
+      "lane": "manual_exit",
+      "pnl": 1.32,
+      "weight_deltas": {
+        "altcoins": 0.0061,
+        "technical": 0.0065,
+        "fundamental": 0.0068,
+        "volatility": 0.0063,
+        "trend": 0.0056
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 82,
+      "symbol": "GRASSUSDT",
+      "lane": "manual_exit",
+      "pnl": 1.05,
+      "weight_deltas": {
+        "altcoins": 0.0054,
+        "technical": 0.0058,
+        "fundamental": 0.0061,
+        "meanrev": 0.0057,
+        "volatility": 0.0057,
+        "trend": 0.005
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 84,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 8.0,
+      "weight_deltas": {
+        "technical": 0.0416,
+        "fundamental": 0.0435,
+        "volatility": 0.0408
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 85,
+      "symbol": "GRASSUSDT",
+      "lane": "manual_exit",
+      "pnl": 0.9,
+      "weight_deltas": {
+        "altcoins": 0.0049,
+        "technical": 0.0054,
+        "fundamental": 0.0056,
+        "meanrev": -0.0051,
+        "volatility": 0.0053,
+        "trend": 0.0045
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 87,
+      "symbol": "PEPEUSDT",
+      "lane": "manual_exit",
+      "pnl": 8.09,
+      "weight_deltas": {
+        "technical": 0.0419,
+        "fundamental": 0.0438,
+        "volatility": 0.041
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 39,
+      "symbol": "HRHO.CA",
+      "lane": "system_exit",
+      "pnl": -170.54,
+      "weight_deltas": {
+        "strat_meanrev": 0.0174,
+        "egx": -0.0112
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 43,
+      "symbol": "OCDI.CA",
+      "lane": "system_exit",
+      "pnl": -137.28,
+      "weight_deltas": {
+        "strat_meanrev": 0.0294,
+        "egx": -0.0184
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 86,
+      "symbol": "GRASSUSDT",
+      "lane": "system_exit",
+      "pnl": -6.3,
+      "weight_deltas": {
+        "technical": -0.0237,
+        "altcoins": -0.0266,
+        "trend": -0.0194,
+        "volatility": -0.0278,
+        "meanrev": 0.0236,
+        "fundamental": -0.0241
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 57,
+      "symbol": "TIAUSDT",
+      "lane": "system_exit",
+      "pnl": -1.98,
+      "weight_deltas": {
+        "strat_meanrev": -0.0118,
+        "meanrev": -0.007
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 76,
+      "symbol": "TRUMPUSDT",
+      "lane": "system_exit",
+      "pnl": -6.21,
+      "weight_deltas": {
+        "technical": -0.0229,
+        "altcoins": -0.0257,
+        "trend": -0.0187,
+        "volatility": -0.0268,
+        "meanrev": 0.0238,
+        "fundamental": -0.0233
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 61,
+      "symbol": "EAST.CA",
+      "lane": "system_exit",
+      "pnl": -307.13,
+      "weight_deltas": {
+        "egx": -0.0265,
+        "egx_global_technical": -0.0273,
+        "egx_global_fundamental": -0.0273,
+        "egx_global_risk": -0.0273
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 94,
+      "symbol": "HRHO.CA",
+      "lane": "system_exit",
+      "pnl": -107.27,
+      "weight_deltas": {
+        "egx": -0.0256,
+        "egx_global_technical": -0.0263,
+        "egx_global_fundamental": -0.0263,
+        "egx_global_risk": -0.0263
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 95,
+      "symbol": "LIGHTERUSDT",
+      "lane": "system_exit",
+      "pnl": -6.05,
+      "weight_deltas": {
+        "technical": -0.0225,
+        "altcoins": -0.0253,
+        "volatility": -0.0264,
+        "meanrev": -0.024,
+        "fundamental": -0.0229
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 92,
+      "symbol": "STRKUSDT",
+      "lane": "system_exit",
+      "pnl": 9.62,
+      "weight_deltas": {
+        "technical": 0.0435,
+        "altcoins": 0.0488,
+        "trend": 0.0365,
+        "meanrev": 0.0464,
+        "fundamental": 0.0443
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 88,
+      "symbol": "SUIUSDT",
+      "lane": "system_exit",
+      "pnl": 12.05,
+      "weight_deltas": {
+        "technical": 0.0458,
+        "strat_meanrev": -0.0751,
+        "altcoins": 0.0515,
+        "trend": 0.0384,
+        "volatility": 0.0511,
+        "meanrev": -0.0465,
+        "fundamental": 0.0467
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 79,
+      "symbol": "WLDUSDT",
+      "lane": "system_exit",
+      "pnl": -6.23,
+      "weight_deltas": {
+        "technical": -0.0241,
+        "strat_meanrev": 0.0385,
+        "altcoins": -0.027,
+        "trend": -0.0202,
+        "volatility": -0.0268,
+        "fundamental": -0.0245
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 102,
+      "symbol": "XLMUSDT",
+      "lane": "system_exit",
+      "pnl": -6.57,
+      "weight_deltas": {
+        "technical": -0.0234,
+        "strat_meanrev": 0.0394,
+        "altcoins": -0.0263,
+        "trend": -0.0196,
+        "volatility": -0.0261,
+        "fundamental": -0.0238
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 103,
+      "symbol": "TRUMPUSDT",
+      "lane": "system_exit",
+      "pnl": -6.38,
+      "weight_deltas": {
+        "technical": -0.023,
+        "strat_meanrev": 0.0409,
+        "altcoins": -0.0259,
+        "trend": -0.0193,
+        "volatility": -0.0257,
+        "meanrev": -0.0234,
+        "fundamental": -0.0235
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 75,
+      "symbol": "SOLUSDT",
+      "lane": "system_exit",
+      "pnl": 2.36,
+      "weight_deltas": {
+        "technical": 0.009,
+        "macro": 0.0108,
+        "strat_meanrev": -0.0161,
+        "altcoins": 0.0101,
+        "trend": 0.0075,
+        "volatility": 0.01,
+        "meanrev": -0.009,
+        "fundamental": 0.0091
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 81,
+      "symbol": "HBARUSDT",
+      "lane": "system_exit",
+      "pnl": -0.07,
+      "weight_deltas": {}
+    },
+    {
+      "date": "2026-12-19",
+      "id": 83,
+      "symbol": "LTCUSDT",
+      "lane": "system_exit",
+      "pnl": 0.14,
+      "weight_deltas": {
+        "technical": 0.0005,
+        "altcoins": 0.0006,
+        "volatility": 0.0006,
+        "fundamental": 0.0005
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 97,
+      "symbol": "ARBUSDT",
+      "lane": "system_exit",
+      "pnl": -6.26,
+      "weight_deltas": {
+        "technical": -0.0225,
+        "strat_meanrev": 0.0412,
+        "altcoins": -0.0253,
+        "trend": -0.0189,
+        "volatility": -0.0251,
+        "meanrev": 0.023,
+        "fundamental": -0.0229
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 93,
+      "symbol": "UNIUSDT",
+      "lane": "system_exit",
+      "pnl": -6.24,
+      "weight_deltas": {
+        "technical": -0.0219,
+        "strat_meanrev": 0.0421,
+        "altcoins": -0.0246,
+        "trend": -0.0184,
+        "meanrev": -0.023,
+        "fundamental": -0.0223
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 96,
+      "symbol": "ENAUSDT",
+      "lane": "system_exit",
+      "pnl": 12.49,
+      "weight_deltas": {
+        "technical": 0.0427,
+        "altcoins": 0.0479,
+        "volatility": 0.0488,
+        "fundamental": 0.0435
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 104,
+      "symbol": "SUIUSDT",
+      "lane": "system_exit",
+      "pnl": -6.08,
+      "weight_deltas": {
+        "strat_meanrev": 0.0434,
+        "altcoins": -0.0253,
+        "trend": -0.018,
+        "volatility": -0.0258,
+        "meanrev": -0.0225,
+        "fundamental": -0.0229
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 89,
+      "symbol": "PEPEUSDT",
+      "lane": "system_exit",
+      "pnl": 10.69,
+      "weight_deltas": {
+        "technical": 0.0414,
+        "volatility": 0.0462,
+        "fundamental": 0.0411
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 91,
+      "symbol": "AVAXUSDT",
+      "lane": "system_exit",
+      "pnl": -6.27,
+      "weight_deltas": {
+        "technical": -0.0236,
+        "altcoins": -0.0247,
+        "trend": -0.0175,
+        "meanrev": -0.0219,
+        "fundamental": -0.0234
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 90,
+      "symbol": "ALGOUSDT",
+      "lane": "system_exit",
+      "pnl": 11.06,
+      "weight_deltas": {
+        "technical": 0.0457,
+        "altcoins": 0.0478,
+        "trend": 0.034,
+        "meanrev": 0.0425,
+        "fundamental": 0.0454
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": 105,
+      "symbol": "DOGEUSDT",
+      "lane": "system_exit",
+      "pnl": -6.3,
+      "weight_deltas": {
+        "technical": -0.025,
+        "strat_meanrev": 0.0463,
+        "altcoins": -0.0262,
+        "trend": -0.0186,
+        "meanrev": -0.0233,
+        "fundamental": -0.0248
+      }
+    }
+  ],
+  "learning_seen_ids": [
+    1,
+    2,
+    4,
+    5,
+    11,
+    6,
+    3,
+    8,
+    9,
+    10,
+    12,
+    25,
+    32,
+    29,
+    24,
+    19,
+    31,
+    14,
+    16,
+    21,
+    15,
+    18,
+    20,
+    23,
+    33,
+    26,
+    27,
+    30,
+    17,
+    44,
+    28,
+    35,
+    37,
+    34,
+    40,
+    42,
+    22,
+    51,
+    48,
+    52,
+    59,
+    55,
+    13,
+    7,
+    64,
+    54,
+    56,
+    45,
+    41,
+    47,
+    53,
+    46,
+    58,
+    63,
+    65,
+    66,
+    68,
+    67,
+    70,
+    38,
+    49,
+    71,
+    69,
+    50,
+    60,
+    72,
+    62,
+    36,
+    74,
+    73,
+    78,
+    80,
+    77,
+    82,
+    84,
+    85,
+    87,
+    39,
+    43,
+    86,
+    57,
+    76,
+    61,
+    94,
+    95,
+    92,
+    88,
+    79,
+    102,
+    103,
+    75,
+    81,
+    83,
+    97,
+    93,
+    96,
+    104,
+    89,
+    91,
+    90,
+    105
+  ]
 }
