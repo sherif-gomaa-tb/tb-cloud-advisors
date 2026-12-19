@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-from . import advisors, config, learning, strategies
+from . import advisors, config, families, learning, strategies
 
 CAUTION_MAX_CUT = 0.5
 
@@ -26,6 +26,10 @@ class Decision:
     # بيغيّر قرار الدخول. قياس فقط: القرار نفسه بيتاخد بالأوزان التشغيلية.
     manual_lane_score: Optional[float] = None
     manual_lane_changed: bool = False
+    # 19 ديسمبر 2026 (المرحلة 4 (ج)): آراء الخبراء الأفراد (مش صوت العائلة)،
+    # وعدد العائلات المختلفة اللي صوّتت. family_count = None يعني التجميع مقفول.
+    member_opinions: List[advisors.Opinion] = field(default_factory=list)
+    family_count: Optional[int] = None
 
 
 def _market_of(symbol):
@@ -97,7 +101,13 @@ def decide(snapshot, state, opinions, today):
             weights[_adv] = weights.get(_adv, 1.0) * max(0.5, min(1.5, float(_m)))
     except (TypeError, ValueError):
         pass
-    scored = score_symbol(opinions, weights)
+    # 19 ديسمبر 2026 (المرحلة 4 (ج)): مع التجميع بالعائلات، العائلة صوت واحد.
+    # الأوزان بتتقرأ لكل عضو زي ما هي، ووزن العائلة = متوسط أوزان أعضائها.
+    if families.enabled():
+        family_opinions, family_weights = families.collapse(opinions, weights)
+        scored = score_symbol(family_opinions, dict(weights, **family_weights))
+    else:
+        scored = score_symbol(opinions, weights)
     decisions: List[Decision] = []
     planned: Dict[str, float] = {}   # تعرض الصفقات المقرّة في هذه الدورة لكل سوق
 
@@ -114,6 +124,9 @@ def decide(snapshot, state, opinions, today):
             continue  # لا قرارات على رموز بلا بيانات اليوم؛ المستشارون امتنعوا عنها أصلاً
 
         active = [vote for vote in votes if vote.active]
+        # الآراء الأصلية محفوظة جانباً: التخزين والتعلّم وأسماء الاستراتيجيات وصوت
+        # trend القائد كلهم بيفضلوا يشوفوا الخبراء الأفراد، مش صوت العائلة.
+        members = [member for vote in votes for member in (vote.members or [])] or list(votes)
         adjusted, agreement, review_note = advisors.reviewer_adjust(net, active)
         equity = state["markets"][market]["equity"]
         cash = state["markets"][market]["cash"]
@@ -165,10 +178,21 @@ def decide(snapshot, state, opinions, today):
         notional, caution_note = _apply_caution(state, symbol, notional, today)
         action = "BUY" if wants_long else "SELL"
         reason = "درجة صافية %.2f مع %s %s%s" % (adjusted, review_note, " ".join(risk.notes), caution_note)
-        tags = strategies.tags_for(active, action) or ["panel"]
+        tags = strategies.tags_for([vote for vote in members if vote.active], action) or ["panel"]
         planned[market] = planned.get(market, 0.0) + notional
-        decisions.append(Decision(market, symbol, action, adjusted, agreement, notional,
-                                  risk.stop_pct, reason, votes, strategy=tags))
+        decision = Decision(market, symbol, action, adjusted, agreement, notional,
+                            risk.stop_pct, reason, votes, strategy=tags)
+        decision.member_opinions = members
+        decision.family_count = families.count(votes) if families.enabled() else None
+        decisions.append(decision)
+    # كل قرار بيحمل آراء الأفراد وعدد العائلات، حتى قرارات الانتظار: البوابة
+    # والتقارير بيقروا الحقلين دول، ومش مضمون إن القرار عدّى من فرع الدخول.
+    for decision in decisions:
+        if not decision.member_opinions:
+            decision.member_opinions = [member for vote in decision.votes
+                                        for member in (vote.members or [])] or list(decision.votes)
+        if decision.family_count is None and families.enabled():
+            decision.family_count = families.count(decision.votes)
     _attach_manual_lane(decisions, opinions, state)
     return decisions
 

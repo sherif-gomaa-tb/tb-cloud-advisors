@@ -100,7 +100,9 @@ def open_position(state, decision, price, today, opinions):
         "score": decision.net_score,
         "reason": decision.reason,
         "strategy": list(getattr(decision, "strategy", None) or ["panel"]),
-        "opinions": {vote.advisor: round(vote.stance, 3) for vote in decision.votes},
+        # مع التجميع بالعائلات، آراء الأفراد تُحفظ للتعلّم مش صوت العائلة.
+        "opinions": {vote.advisor: round(vote.stance, 3)
+                     for vote in (getattr(decision, "member_opinions", None) or decision.votes)},
     }
     state["positions"].append(position)
     return position

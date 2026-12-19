@@ -9,7 +9,7 @@ try:  # Python 3.9+
 except Exception:  # noqa: BLE001
     ZoneInfo = None
 
-from . import advisors, broker, config, controller, data, guard, knowledge, learning, learning_view, lessons, candidates, market_facts, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
+from . import advisors, broker, config, controller, data, families, guard, knowledge, learning, learning_view, lessons, candidates, market_facts, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
 
 
 def _days_between(start, end):
@@ -239,6 +239,14 @@ def _entry_gate(quality, decisions, cycle, streak=0):
         if codes:
             blocked.append({"symbol": decision.symbol, "code": codes[0], "codes": list(codes),
                             "votes": votes, "votes_all": counts["all"]})
+        elif families.enabled():
+            # 19 ديسمبر 2026 (المرحلة 4 (ج)): مع التجميع بالعائلات، الشرط عائلتين
+            # مختلفتين في نفس الاتجاه، مش 3 آراء. تلات آراء من عائلة واحدة = صوت واحد.
+            family_count = families.count(getattr(decision, "member_opinions", None) or decision.votes)
+            if family_count < config.DECISION["min_families"]:
+                blocked.append({"symbol": decision.symbol, "code": "families_lt_2",
+                                "codes": ["families_lt_2"], "votes": votes, "votes_all": counts["all"],
+                                "families": family_count})
         elif votes < GATE_MIN_OPINIONS:
             blocked.append({"symbol": decision.symbol, "code": "opinions_lt_3",
                             "codes": ["opinions_lt_3"], "votes": votes, "votes_all": counts["all"]})
@@ -256,6 +264,8 @@ def _entry_gate(quality, decisions, cycle, streak=0):
         "failed_pct": failed_pct,
         "quality_flags": quality_flags,
         "min_opinions": GATE_MIN_OPINIONS,
+        "family_aggregation": families.enabled(),
+        "min_families": config.DECISION["min_families"],
         "counts": "model_advisors_only",
         "max_failed_pct": GATE_MAX_FAILED_PCT,
         "blocked": blocked,
@@ -295,6 +305,9 @@ def _gate_reason(item, gate):
             int(gate.get("silent_count") or 0), int(gate.get("panel_size") or 10),
             int(gate.get("max_silent_advisors") or 3),
             ", ".join(gate.get("silent_advisors") or []) or "—")
+    elif code == "families_lt_2":
+        detail = "عائلات مختلفة %d أقل من %d" % (
+            int(item.get("families") or 0), int(item.get("min_families") or 2))
     elif code == "failed_slots_gt_20":
         detail = "%.1f%% من خانات الآراء فشلت والحد %.0f%%" % (
             float(gate.get("failed_pct") or 0.0), GATE_MAX_FAILED_PCT)
