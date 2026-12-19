@@ -68,9 +68,13 @@ def close_one(sym, rid):
     pos = next((p for p in st.get("positions") or [] if p.get("symbol") == sym), None)
     if pos is None:
         return {"id": rid, "symbol": sym, "at": _now(), "ok": False, "error": "no_position", "reason": REASON}, True
-    price = ((st.get("marks") or {}).get("prices") or {}).get(sym) or pos["entry"]
+    marks = st.get("marks") or {}
+    price = (marks.get("prices") or {}).get(sym) or pos["entry"]
+    # جودة سعر التنفيذ: العلامة المعروضة وقت الدوس. لو من نفس اليوم فهي مؤكدة،
+    # ولو أقدم فهي مقدَّرة (بننفذ على آخر سعر معروف، مش على سعر لحظي).
+    fill = "confirmed" if str(marks.get("as_of") or "")[:10] == today else "estimated"
     try:
-        closed = broker.close_position(st, pos, price, today, REASON, manual=True)
+        closed = broker.close_position(st, pos, price, today, REASON, manual=True, fill=fill)
         # 19 ديسمبر 2026: الإغلاق البشري يدخل مسار التعلّم الكامل (إحصاء + بوابة أوزان
         # + دروس + مسار القياس البشري)، بنفس دالة الدورة. قبل كده كان بيحفظ الحالة وخلاص،
         # فالـ33 صفقة اللي قفلها إنسان ما وصلتش لا لإحصاء الدقة ولا للدروس.

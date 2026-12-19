@@ -106,11 +106,21 @@ def open_position(state, decision, price, today, opinions):
     return position
 
 
-def close_position(state, position, price, today, exit_reason, manual=False):
+# حالات تنفيذ الخروج (19 ديسمبر 2026، المرحلة 3). لا تُخلط في رقم واحد:
+#   confirmed — علامة تنفيذ مؤكدة: عندنا سعر حقيقي من اللقطة أو من مصدر سعر مباشر.
+#   estimated — خروج مقدَّر: مفيش سعر لحظي، والتنفيذ على آخر علامة معروفة.
+#   unpriced  — خروج بلا سعر: مفيش أي سعر، فالصفقة تُقفل بلا ادعاء حركة سوق
+#               (الرسوم والانزلاق فقط) وتُستثنى من إحصاءات R.
+EXIT_FILLS = ("confirmed", "estimated", "unpriced")
+
+
+def close_position(state, position, price, today, exit_reason, manual=False, fill="confirmed"):
     """إغلاق مركز ورقي وحساب الربح والخسارة ومعامل R.
 
     manual=True تعني أن الإغلاق جاء من يد إنسان (زرار اللوحة). تُوسم الصفقة
     manual_exit وتدخل التعلّم في مسارها المنفصل؛ الوسم للأمام فقط.
+    fill من EXIT_FILLS: جودة السعر اللي اتنفذ عليه الخروج. "unpriced" تستثني
+    الصفقة من إحصاءات R لأننا لا نعرف حركة السعر.
     """
     market = position["market"]
     side = position.get("side", "long")
@@ -148,7 +158,10 @@ def close_position(state, position, price, today, exit_reason, manual=False):
         "strategy": list(position.get("strategy") or ["panel"]),
         "opinions": position["opinions"],
         "score": position["score"],
+        "exit_fill": fill if fill in EXIT_FILLS else "confirmed",
     }
+    if record["exit_fill"] == "unpriced":
+        record["r_excluded"] = True
     if manual:
         record["manual_exit"] = True
     state["closed"].append(record)
@@ -164,29 +177,81 @@ def close_position(state, position, price, today, exit_reason, manual=False):
     return record
 
 
-def manage_positions(state, snapshot, today):
-    """إغلاق المراكز التي وصلت الوقف أو الهدف أو تجاوزت مدة الاحتفاظ."""
+UNMEASURED_MAX_CYCLES = 2
+
+
+def _snapshot_price(snapshot, symbol):
+    """(السعر، جودة السعر) من اللقطة: confirmed / estimated / (None, None).
+
+    اللقطة نفسها بتحط علامة سابقة مكان السعر الغايب (price_src = previous_mark)،
+    ودي علامة قديمة مش تنفيذ حقيقي، فتُعامَل «مقدَّرة».
+    """
+    entry = ((snapshot or {}).get("symbols") or {}).get(symbol) or {}
+    try:
+        price = float(entry.get("price"))
+    except (TypeError, ValueError):
+        return None, None
+    if price <= 0:
+        return None, None
+    quality = "estimated" if entry.get("price_src") == "previous_mark" else "confirmed"
+    return price, quality
+
+
+def manage_positions(state, snapshot, today, quote_fn=None, max_quotes=5):
+    """إغلاق المراكز التي وصلت الوقف أو الهدف أو تجاوزت مدة الاحتفاظ.
+
+    19 ديسمبر 2026 (المرحلة 3): قبل كده كان الوقف بيتنفذ على سعر الوقف بالظبط
+    دايماً (45 صفقة كلها بين -1.02R و-1.11R، مفيش فجوة واحدة)، وكان الرمز الغايب
+    عن اللقطة بيتخطاه `continue` فيفضل المركز مفتوح بلا وقف ولا مدة. دلوقتي:
+      * الوقف يتنفذ على السعر اللي كسره فعلاً، مش على رقم الوقف؛
+      * جودة السعر تتسجل مع الصفقة (confirmed / estimated / unpriced)؛
+      * الرمز الغايب بيتحاول نجيب له سعر، ولو مفيش بيتسجل «وقف غير مُقاس»،
+        والمركز ما يفضلش معلّق أكتر من دورة واحدة: الدورة التانية تقفله بلا سعر.
+    """
     closed_today = []
+    unmeasured = state.setdefault("unmeasured_stops", {})
+    budget = {"quotes": 0}
     for position in list(state["positions"]):
-        entry = snapshot["symbols"].get(position["symbol"])
-        if not entry:
-            continue
-        price = entry["price"]
+        symbol = position["symbol"]
+        price, quality = _snapshot_price(snapshot, symbol)
+        if price is None and quote_fn is not None and budget["quotes"] < max_quotes:
+            budget["quotes"] += 1
+            price = quote_fn(symbol)
+            quality = "confirmed" if price else None
+        if price is None:
+            previous = previous_mark(state, symbol)
+            if previous:
+                price, quality = previous, "estimated"
         age = _days_between(position["opened"], today)
+
+        if price is None:
+            # مفيش سعر خالص: نسجّل «وقف غير مُقاس» ونحاول تاني الدورة الجاية.
+            seen = unmeasured.get(symbol) or {}
+            cycles = int(seen.get("cycles") or 0) + 1
+            unmeasured[symbol] = {"since": seen.get("since") or today, "cycles": cycles,
+                                  "date": today, "market": position.get("market")}
+            if cycles < UNMEASURED_MAX_CYCLES:
+                continue
+            # الدورة التانية بلا سعر: نقفل بلا ادعاء حركة سوق، ونستثنيها من R.
+            closed_today.append(close_position(state, position, position["entry"], today,
+                                               "خروج بلا سعر", fill="unpriced"))
+            unmeasured.pop(symbol, None)
+            continue
+        unmeasured.pop(symbol, None)
 
         closed = None
         if position.get("side", "long") == "short":
             if price >= position["stop"]:
-                closed = close_position(state, position, position["stop"], today, "وقف الخسارة")
+                closed = close_position(state, position, price, today, "وقف الخسارة", fill=quality)
             elif price <= position["target"]:
-                closed = close_position(state, position, position["target"], today, "الهدف")
+                closed = close_position(state, position, position["target"], today, "الهدف", fill=quality)
         elif price <= position["stop"]:
-            closed = close_position(state, position, position["stop"], today, "وقف الخسارة")
+            closed = close_position(state, position, price, today, "وقف الخسارة", fill=quality)
         elif price >= position["target"]:
-            closed = close_position(state, position, position["target"], today, "الهدف")
+            closed = close_position(state, position, position["target"], today, "الهدف", fill=quality)
 
         if closed is None and age >= config.RISK["max_holding_days"]:
-            closed = close_position(state, position, price, today, "انتهاء مدة الاحتفاظ")
+            closed = close_position(state, position, price, today, "انتهاء مدة الاحتفاظ", fill=quality)
 
         if closed is not None:
             closed_today.append(closed)

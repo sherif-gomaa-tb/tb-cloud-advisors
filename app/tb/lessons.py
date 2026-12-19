@@ -92,7 +92,9 @@ def is_blocked(state, symbol, side, today):
 
 def summary(state):
     closed = state.get("closed", [])
-    rs = [t.get("r", 0.0) for t in closed]
+    # 19 ديسمبر 2026: الصفقات اللي اتقفلت بلا سعر (r_excluded) ما تدخلش متوسط R،
+    # لأننا مش عارفين حركة السعر فيها. تسجيل الخروج نفسه يفضل في السجل.
+    rs = [t.get("r", 0.0) for t in closed if not t.get("r_excluded")]
     split = win_split(state)
     return {
         "closed_trades": len(closed),
