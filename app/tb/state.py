@@ -30,7 +30,11 @@ def save(state, mode="live", path=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False, dir=str(path.parent))
     try:
-        json.dump(state, handle, ensure_ascii=False, indent=2)
+        # 19 ديسمبر 2026 (قرار Main): كانت الحالة بتتكتب بـindent=2، والمسافات
+        # لوحدها كانت 13.9 ميجا من 37.7 ميجا في الملف — 37% من كل كوميت بيتحفظ
+        # في git بلا فايدة. الحالة الحية ملف آلة، مش مستند يُقرأ؛ النسخة اليومية
+        # في state/daily تفضل كما هي للقراءة عند الحاجة.
+        json.dump(state, handle, ensure_ascii=False, separators=(",", ":"))
         handle.flush()
         os.fsync(handle.fileno())
     finally:
