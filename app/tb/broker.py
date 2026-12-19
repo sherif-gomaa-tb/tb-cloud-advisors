@@ -328,7 +328,9 @@ def mark_markets(state, snapshot):
     for market in config.MARKETS:
         state["markets"][market]["equity"] = market_equity(state, market, snapshot)
     total = total_equity(state, snapshot)
-    state["last_equity"] = {"total": total}
+    # 19 ديسمبر 2026: كان الحقل اسمه total ويجمع الجنيه بالدولار (109,790.41 وهو
+    # رقم بلا معنى). الاسم الآن يصرخ بما هو: مجموع مختلط لا يُعرض.
+    state["last_equity"] = {"mixed_total_do_not_display": total}
     # v0.8.7: الدورة تعيد تسعير الكتب ولا تلمس marks، فيتحرك رقم على الصفحة ويقف
     # وقته. كل إعادة تسعير تغيّر رصيداً تختم وقت العلامات، فيتحرك الاثنان معاً.
     if any(state["markets"][m].get("equity") != before.get(m) for m in config.MARKETS):

@@ -96,7 +96,12 @@ def decide(snapshot, state, opinions, today):
     decisions: List[Decision] = []
     planned: Dict[str, float] = {}   # تعرض الصفقات المقرّة في هذه الدورة لكل سوق
 
-    for symbol, (net, votes) in sorted(scored.items()):
+    # 19 ديسمبر 2026: أولوية التوزيع بالدرجة الأعلى لا بالأبجدية. المساحة والسقوف
+    # تُستهلك بالترتيب، فكان الاسم الأبجدي أولاً يأخذها ويُحرم الأعلى درجة. الترتيب
+    # الآن بقوة الدرجة (مطلقها، فالبيع القوي مثل الشراء القوي)، والرمز يفصل عند التساوي
+    # ليبقى الترتيب ثابتاً بين الدورات.
+    ordered = sorted(scored.items(), key=lambda item: (-abs(item[1][0]), item[0]))
+    for symbol, (net, votes) in ordered:
         market = _market_of(symbol)
         if not market:
             continue

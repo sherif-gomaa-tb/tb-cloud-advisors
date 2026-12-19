@@ -12,6 +12,33 @@
 
 LESSON_RULE = {"window": 5, "min_losses": 3, "cooldown_days": 10}
 
+# سبب الإغلاق الذي يكتبه close_now.py عند الإغلاق من زرار اللوحة. أي إغلاق بسببه
+# مختلف قفله النظام نفسه (وقف، هدف، انتهاء مدة). التمييز هنا فقط للعرض والقياس.
+MANUAL_EXIT_REASON = "إغلاق يدوي"
+
+
+def win_split(state):
+    """نسبة الفوز مفصولة: النظام وحده، الإغلاق البشري وحده، والمجموع.
+
+    19 ديسمبر 2026: الخلط بين الاثنين هو ما جعل «49% فوز» يظهر في التقارير.
+    33 صفقة قفلها إنسان يدوياً بنسبة 97%، و67 صفقة قفلها النظام بنسبة 25.4%.
+    أي عرض لرقم مدموج وحده يخفي أن النظام نفسه خاسر.
+    """
+    closed = list((state or {}).get("closed") or [])
+    human = [t for t in closed if t.get("exit_reason") == MANUAL_EXIT_REASON]
+    system = [t for t in closed if t.get("exit_reason") != MANUAL_EXIT_REASON]
+
+    def block(rows):
+        wins = sum(1 for t in rows if float(t.get("pnl") or 0.0) > 0)
+        return {
+            "closed": len(rows),
+            "wins": wins,
+            "win_rate": round(wins / len(rows), 3) if rows else None,
+            "pnl": round(sum(float(t.get("pnl") or 0.0) for t in rows), 2),
+        }
+
+    return {"system": block(system), "human": block(human), "total": block(closed)}
+
 
 def _days_between(start, end):
     from datetime import date
@@ -65,11 +92,21 @@ def is_blocked(state, symbol, side, today):
 
 def summary(state):
     closed = state.get("closed", [])
-    wins = [t for t in closed if t.get("pnl", 0.0) > 0]
     rs = [t.get("r", 0.0) for t in closed]
+    split = win_split(state)
     return {
         "closed_trades": len(closed),
-        "win_rate": round(len(wins) / len(closed), 3) if closed else None,
+        # win_rate يبقى مجموعاً للتوافق فقط، ولا يُعرض وحده في أي مكان:
+        # كل عرض يعرض النظام والإغلاق البشري والمجموع معاً (انظر report._win_lines).
+        "win_rate": split["total"]["win_rate"],
+        "win_rate_system": split["system"]["win_rate"],
+        "win_rate_human": split["human"]["win_rate"],
+        "closed_system": split["system"]["closed"],
+        "wins_system": split["system"]["wins"],
+        "closed_human": split["human"]["closed"],
+        "wins_human": split["human"]["wins"],
+        "pnl_system": split["system"]["pnl"],
+        "pnl_human": split["human"]["pnl"],
         "avg_r": round(sum(rs) / len(rs), 3) if rs else None,
         "mistakes_logged": len(state.get("mistakes", [])),
         "active_lessons": len(state.get("lessons", [])),

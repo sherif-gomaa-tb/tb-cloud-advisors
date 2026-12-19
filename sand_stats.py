@@ -15,6 +15,7 @@ import sys
 
 STATE = os.environ.get("TB_STATE_DIR") or "state"
 PATH = "status/sand-stats.json"
+MANUAL_EXIT = "إغلاق يدوي"  # نفس سبب الإغلاق الذي يكتبه close_now.py
 
 
 def compute():
@@ -29,9 +30,17 @@ def compute():
         raise SystemExit("state has no marks.as_of")
     today = as_of[:10]
     today_closed = [t for t in closed if t.get("closed") == today]
+    # 19 ديسمبر 2026: العدّاد المجموع (wins_total) هو أصل «49% فوز» المضلل، فالعدّادات
+    # تُفصل بنفس تقسيم lessons.win_split: إغلاق النظام وحده، والإغلاق البشري وحده.
+    human = [t for t in closed if t.get("exit_reason") == MANUAL_EXIT]
+    system = [t for t in closed if t.get("exit_reason") != MANUAL_EXIT]
     return {
         "closed_total": len(closed),
         "wins_total": sum(1 for t in closed if (t.get("pnl") or 0) > 0),
+        "closed_system": len(system),
+        "wins_system": sum(1 for t in system if (t.get("pnl") or 0) > 0),
+        "closed_human": len(human),
+        "wins_human": sum(1 for t in human if (t.get("pnl") or 0) > 0),
         "closes_today": len(today_closed),
         "wins_today": sum(1 for t in today_closed if (t.get("pnl") or 0) > 0),
         "as_of": as_of,

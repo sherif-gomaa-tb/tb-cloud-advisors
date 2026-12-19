@@ -159,7 +159,7 @@ class TestEngine(unittest.TestCase):
             result = engine.run_day(snap, today=day, state=state, save=False)
 
         self.assertIsNotNone(result)
-        self.assertIn("equity_total", result)
+        self.assertIn("mixed_total_do_not_display", result)
         text = report.build_markdown(result)
         self.assertIn("قرارات المجلس", text)
         self.assertIn("محاكاة ورقية", text)

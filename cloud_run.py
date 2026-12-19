@@ -62,7 +62,9 @@ status = {
     "run_at_utc": datetime.datetime.utcnow().isoformat() + "Z",
     "event": os.environ.get("EVENT"),
     "ai_key_present": bool(os.environ.get("TB_MODEL_API_KEY")),
-    "summary": {k: summ.get(k) for k in ("date", "mode", "actions", "executed", "closed", "equity", "model_configured", "model_calls", "model_errors", "model_rate_limited", "model_quality", "closed_total", "win_rate", "active_lessons", "version")} if summ else None,
+    # 19 ديسمبر 2026: نسبة الفوز تُكتب مفصولة (النظام وحده / الإغلاق البشري وحده / المجموع).
+    # win_rate وحده كان يعرض 49% ويخفي أن النظام نفسه عند 25.4%.
+    "summary": {k: summ.get(k) for k in ("date", "mode", "actions", "executed", "closed", "equity", "model_configured", "model_calls", "model_errors", "model_rate_limited", "model_quality", "closed_total", "win_rate", "win_rate_system", "win_rate_human", "closed_system", "wins_system", "closed_human", "wins_human", "active_lessons", "version")} if summ else None,
 }
 os.makedirs("status", exist_ok=True)
 json.dump(status, open("status/latest.json", "w"), ensure_ascii=False, indent=1)
