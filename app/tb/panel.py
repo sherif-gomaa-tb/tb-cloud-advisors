@@ -74,8 +74,17 @@ def extension_pct(snapshot, symbol):
     return closes[-1] / base - 1.0
 
 
-def score_symbol(opinions, weights):
-    """درجة صافية لكل رمز: مجموع (الرأي × الثقة × وزن المستشار) مقسوماً على كتلة الأوزان."""
+def score_symbol(opinions, weights, aggregate=None):
+    """درجة صافية لكل رمز: مجموع (الرأي × الثقة × وزن المستشار) مقسوماً على كتلة الأوزان.
+
+    19 ديسمبر 2026 (مسار الظل): `aggregate` يحدد التجميع صراحةً بدل ما يقرأ الفلاج.
+    مسار الظل بيحسب المسارين جنب بعض في نفس الدورة، فلازم يقدر يطلب كل واحد بعينه.
+    None = اقرأ الفلاج (السلوك الافتراضي كما هو).
+    """
+    use_families = families.enabled() if aggregate is None else bool(aggregate)
+    if use_families:
+        opinions, family_weights = families.collapse(opinions, weights)
+        weights = dict(weights, **family_weights)
     per_symbol: Dict[str, Dict[str, object]] = {}
     for advisor, items in opinions.items():
         weight = weights.get(advisor, 1.0)
@@ -93,21 +102,28 @@ def score_symbol(opinions, weights):
     return scored
 
 
-def decide(snapshot, state, opinions, today):
-    """قرارات اليوم لكل رمز، بعد المراجع ثم المخاطر ثم الانضباط."""
+def operational_weights(state):
+    """الأوزان التشغيلية: أوزان الحالة بعد معامل المدرب (نطاق 0.5 إلى 1.5).
+
+    مستخرجة في دالة واحدة (19 ديسمبر 2026) عشان مسار الظل يستخدم نفس الأوزان
+    بالحرف؛ أي نسخة تانية كانت هتفتح باب فرق صامت بين المسارين.
+    """
     weights = dict(state.get("weights", {}))
     try:  # معامل المدرب: نطاق 0.5 إلى 1.5، لا يمس أي حد مخاطرة
         for _adv, _m in ((state.get("coach") or {}).get("mult") or {}).items():
             weights[_adv] = weights.get(_adv, 1.0) * max(0.5, min(1.5, float(_m)))
     except (TypeError, ValueError):
         pass
+    return weights
+
+
+def decide(snapshot, state, opinions, today):
+    """قرارات اليوم لكل رمز، بعد المراجع ثم المخاطر ثم الانضباط."""
+    weights = operational_weights(state)
     # 19 ديسمبر 2026 (المرحلة 4 (ج)): مع التجميع بالعائلات، العائلة صوت واحد.
     # الأوزان بتتقرأ لكل عضو زي ما هي، ووزن العائلة = متوسط أوزان أعضائها.
-    if families.enabled():
-        family_opinions, family_weights = families.collapse(opinions, weights)
-        scored = score_symbol(family_opinions, dict(weights, **family_weights))
-    else:
-        scored = score_symbol(opinions, weights)
+    # التجميع بقى جوه `score_symbol` عبر `aggregate`، فمسار الظل بيستخدم نفس الدالة.
+    scored = score_symbol(opinions, weights, aggregate=families.enabled())
     decisions: List[Decision] = []
     planned: Dict[str, float] = {}   # تعرض الصفقات المقرّة في هذه الدورة لكل سوق
 
@@ -206,7 +222,9 @@ def _attach_manual_lane(decisions, opinions, state):
     weights = learning.manual_lane_weights(state)
     if not weights:
         return
-    scored = score_symbol(opinions, weights)
+    # بلا تجميع بالعائلات: المسار البشري قياس على الآراء كما هي، وده سلوكه قبل
+    # مسار الظل — ما نغيّرش معنى مقياس قائم وانت وإحنا بنضيف مقياساً جديداً.
+    scored = score_symbol(opinions, weights, aggregate=False)
     threshold = config.DECISION["min_net_score"]
     for decision in decisions:
         entry = scored.get(decision.symbol)
