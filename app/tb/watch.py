@@ -9,7 +9,7 @@ import time
 import tempfile
 from datetime import date, datetime, timedelta, timezone
 
-from . import arbitrage, broker, candidates, config, data, lessons, strategies, wallets, state as state_mod
+from . import arbitrage, broker, config, data, learning, strategies, wallets, state as state_mod
 
 SYMBOLS = tuple(config.MARKETS["crypto"]["symbols"])
 KEEP_DAYS = 7
@@ -278,9 +278,8 @@ def manage_open_crypto(prices, today=None, now=None, wait=40.0):
         if grid_events and not closed:
             state_mod.save(state, "live")
             return []
-        engine._update_stats_only(state, closed)
-        candidates.consider(state, today)
-        lessons.record_closed(state, closed, today)
+        # 19 ديسمبر 2026: نفس مسار الإغلاق الواحد (إحصاء + بوابة أوزان + دروس + مسار القياس)
+        learning.after_close(state, closed, today)
         snap = {"symbols": {sym: {"price": p} for sym, p in prices.items()}}
         state["markets"]["crypto"]["equity"] = broker.market_equity(state, "crypto", snap)
         log = state.setdefault("intraday_closed", [])

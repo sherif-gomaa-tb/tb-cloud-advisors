@@ -1,9 +1,9 @@
 """المجلس: تجميع آراء المستشارين وتحويلها إلى قرار واحد قابل للتنفيذ الورقي."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 
-from . import advisors, config, strategies
+from . import advisors, config, learning, strategies
 
 CAUTION_MAX_CUT = 0.5
 
@@ -21,6 +21,11 @@ class Decision:
     votes: List[advisors.Opinion] = field(default_factory=list)
     blocked_by: List[str] = field(default_factory=list)
     strategy: List[str] = field(default_factory=list)
+    # 19 ديسمبر 2026: قياس أثر مسار الإغلاق البشري على القرار. الدرجة اللي كان
+    # القرار هياخدها لو الأوزان جت من الصفقات اللي قفلها إنسان وحده، وهل ده كان
+    # بيغيّر قرار الدخول. قياس فقط: القرار نفسه بيتاخد بالأوزان التشغيلية.
+    manual_lane_score: Optional[float] = None
+    manual_lane_changed: bool = False
 
 
 def _market_of(symbol):
@@ -164,4 +169,28 @@ def decide(snapshot, state, opinions, today):
         planned[market] = planned.get(market, 0.0) + notional
         decisions.append(Decision(market, symbol, action, adjusted, agreement, notional,
                                   risk.stop_pct, reason, votes, strategy=tags))
+    _attach_manual_lane(decisions, opinions, state)
     return decisions
+
+
+def _attach_manual_lane(decisions, opinions, state):
+    """يحسب لكل قرار درجته في مسار الإغلاق البشري، وهل كان هيتغير.
+
+    ده اللي بيخلي السؤال «الأوزان اتغيرت كذا بسبب الصفقات البشرية، وأثرها على
+    القرار كان كذا» له جواب برقم، من غير ما المسار البشري يمس القرار التشغيلي.
+    """
+    weights = learning.manual_lane_weights(state)
+    if not weights:
+        return
+    scored = score_symbol(opinions, weights)
+    threshold = config.DECISION["min_net_score"]
+    for decision in decisions:
+        entry = scored.get(decision.symbol)
+        if not entry:
+            continue
+        active = [vote for vote in entry[1] if vote.active]
+        lane_adjusted, _agreement, _note = advisors.reviewer_adjust(entry[0], active)
+        decision.manual_lane_score = round(lane_adjusted, 3)
+        decision.manual_lane_changed = bool(
+            (decision.net_score >= threshold) != (lane_adjusted >= threshold)
+            or (decision.net_score <= -threshold) != (lane_adjusted <= -threshold))

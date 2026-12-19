@@ -106,8 +106,12 @@ def open_position(state, decision, price, today, opinions):
     return position
 
 
-def close_position(state, position, price, today, exit_reason):
-    """إغلاق مركز ورقي وحساب الربح والخسارة ومعامل R."""
+def close_position(state, position, price, today, exit_reason, manual=False):
+    """إغلاق مركز ورقي وحساب الربح والخسارة ومعامل R.
+
+    manual=True تعني أن الإغلاق جاء من يد إنسان (زرار اللوحة). تُوسم الصفقة
+    manual_exit وتدخل التعلّم في مسارها المنفصل؛ الوسم للأمام فقط.
+    """
     market = position["market"]
     side = position.get("side", "long")
     fee_pct = config.FEES["fee_pct"]
@@ -145,6 +149,8 @@ def close_position(state, position, price, today, exit_reason):
         "opinions": position["opinions"],
         "score": position["score"],
     }
+    if manual:
+        record["manual_exit"] = True
     state["closed"].append(record)
     state["positions"] = [p for p in state["positions"] if p["id"] != position["id"]]
 
