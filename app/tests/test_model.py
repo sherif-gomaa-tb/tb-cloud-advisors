@@ -196,11 +196,16 @@ class TestModelAdvisorCalls(unittest.TestCase):
         self.assertEqual(opinion.stance, 0.0)
 
     def test_persona_and_checklist_in_prompt(self):
+        # 19 ديسمبر 2026: كانت بتدور على كلمة «الإبطال» جوه بند موحّد في CHECKLIST،
+        # والبند ده اتشال في المرحلة 4 (أ) عن قصد (قاعدة حسم لكل خبير بدل الموحدة).
+        # الاختبار بقى يتحقق من اللي حلّ محلها فعلاً: قاعدة الحسم الخاصة بالخبير،
+        # وشرط الإبطال في مخطط الإخراج — أقوى من الأول، مش أضعف.
         client, transport = make_client([{"abstain": True, "reason": "إشارات متضاربة"}])
         model_advisors.model_opinion(client, "macro", "BTCUSDT", sample_snapshot())
         body = str(transport.calls[0])
         self.assertIn("ماكرو", body)
-        self.assertIn("الإبطال", body)
+        self.assertIn("قاعدة حسمك", body)
+        self.assertIn("invalidation", body)
 
     def test_missing_data_abstains_without_calling(self):
         client, transport = make_client([{"stance": 0.5, "confidence": 0.5, "reason": "سبب طويل بما يكفي"}])
