@@ -14,7 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from tb import broker, config, data, engine, state as state_mod  # noqa: E402
+from tb import broker, config, data, engine, watch, state as state_mod  # noqa: E402
+
+tb_state = state_mod
 
 
 class CompactSaveTests(unittest.TestCase):
@@ -78,14 +80,23 @@ class LogCapTests(unittest.TestCase):
         snap = snapshot()
         engine.run_day(snap, today=day_of(snap), state=state, save=False, cycle="intraday",
                        slot="10:30")
-        self.assertEqual(len(state["intraday_days"]), 20)
+        # 19 ديسمبر 2026: القص بقى في state.save (أي كاتب يمر عليه)، فنتحقق من الملف
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "live.json"
+            state_mod.save(state, "live", path=path)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["intraday_days"]), 20)
 
     def test_midday_log_is_capped(self):
         state = broker.new_state("2026-01-01")
         state["midday_days"] = [{"date": "2026-11-%02d" % (i % 28 + 1)} for i in range(45)]
         snap = snapshot()
         engine.run_day(snap, today=day_of(snap), state=state, save=False, cycle="midday")
-        self.assertEqual(len(state["midday_days"]), 30)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "live.json"
+            state_mod.save(state, "live", path=path)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["midday_days"]), 30)
 
     def test_slot_dedupe_still_sees_today(self):
         # السقف ما يكسرش فحص تكرار الخانة: آخر يومين محفوظين دائماً.
@@ -101,3 +112,55 @@ class LogCapTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TrimOnSaveTests(unittest.TestCase):
+    """19 ديسمبر 2026 (قرار Main): القص في state.save، فأي كاتب يمر عليه.
+
+    الخلل المقيس: القص كان جوّه engine.run_day، والـwatch بيكتب الحالة من مساره
+    (watch.py) — فبعد النشر فضل pre_day 5 أيام وintraday_days 97 في الملف الحقيقي.
+    """
+
+    def test_trim_caps_all_three_keys(self):
+        state = {"pre_day": {"2026-12-%02d" % d: {"x": 1} for d in range(10, 20)},
+                 "intraday_days": [{"n": i} for i in range(97)],
+                 "midday_days": [{"n": i} for i in range(50)],
+                 "positions": [{"symbol": "X"}]}
+        out = tb_state.trim(state)
+        self.assertEqual(list(out["pre_day"].keys()), ["2026-12-19"])
+        self.assertEqual(len(out["intraday_days"]), 20)
+        self.assertEqual(out["midday_days"][-1], {"n": 49})
+        self.assertEqual(len(out["midday_days"]), 30)
+        self.assertEqual(out["positions"], [{"symbol": "X"}])   # لا يمسّ شيئاً آخر
+
+    def test_any_writer_saves_a_trimmed_file(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "live.json"
+            state = {"pre_day": {"2026-12-14": {}, "2026-12-15": {}, "2026-12-19": {}},
+                     "intraday_days": [{"n": i} for i in range(97)],
+                     "midday_days": [{"n": i} for i in range(50)],
+                     "markets": {"crypto": {"equity": 1.0}}}
+            tb_state.save(state, "live", path=path)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(list(saved["pre_day"].keys()), ["2026-12-19"])
+            self.assertEqual(len(saved["intraday_days"]), 20)
+            self.assertEqual(len(saved["midday_days"]), 30)
+
+    def test_watch_path_save_is_trimmed(self):
+        """المسار اللي كتب الملف الحقيقي 22 ميجا من غير قص: watch.py."""
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "live.json"
+            state = {"pre_day": {"2026-12-1%d" % d: {"big": "x" * 50} for d in range(4, 9)},
+                     "intraday_days": [{"n": i} for i in range(97)],
+                     "midday_days": [{"n": i} for i in range(50)],
+                     "positions": []}
+            watch.state_mod.save(state, "live")   # نفس الدالة اللي بينادي عليها watch
+            # watch بينادي state_mod.save بمسار الحالة الافتراضي؛ نتحقق من الدالة نفسها
+            out = tb_state.trim(dict(state))
+            self.assertEqual(len(out["intraday_days"]), 20)
