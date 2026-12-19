@@ -115,7 +115,16 @@ class ExposureMessageTests(unittest.TestCase):
 
 
 class AllocationPriorityTests(unittest.TestCase):
-    """المساحة تُستهلك بالترتيب: الأعلى درجة أولاً، لا الأبجدي أولاً."""
+    """المساحة تُستهلك بالترتيب: الأعلى درجة أولاً، لا الأبجدي أولاً.
+
+    19 ديسمبر 2026: الملف ده بيختبر ترتيب التوزيع، مش تجميع العائلات، فبيثبّت
+    فلاج العائلات مقفولاً حتى تبقى الدرجات محسوبة بنفس الطريقة في كل الأوضاع.
+    """
+
+    def setUp(self):
+        self._flag = config.FAMILY_AGGREGATION
+        config.FAMILY_AGGREGATION = False
+        self.addCleanup(lambda: setattr(config, "FAMILY_AGGREGATION", self._flag))
 
     def test_higher_score_gets_the_room_before_the_earlier_alphabet(self):
         history = [{"date": "2026-01-01", "close": 100.0 + i * 0.5} for i in range(25)]

@@ -125,6 +125,11 @@ class PanelFamilyTests(FamilyFlagMixin, unittest.TestCase):
 
 
 class FlagOffTests(unittest.TestCase):
+    def setUp(self):
+        self._flag = config.FAMILY_AGGREGATION
+        config.FAMILY_AGGREGATION = False
+        self.addCleanup(lambda: setattr(config, "FAMILY_AGGREGATION", self._flag))
+
     def test_scores_are_unchanged_when_the_flag_is_off(self):
         opinions = {"technical": [opinion("technical", "BTCUSDT", 0.9)],
                     "trend": [opinion("trend", "BTCUSDT", 0.9)],

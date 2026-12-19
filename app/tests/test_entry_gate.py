@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from tb import engine  # noqa: E402
+from tb import config, engine  # noqa: E402
 
 
 class Vote:
@@ -42,6 +42,17 @@ def quality(silent=(), failed_pct=0.0):
 
 
 class TestEntryGateThreshold(unittest.TestCase):
+    """قاعدة «3 آراء من خبراء الموديل» هي القاعدة السارية لما تجميع العائلات مقفول.
+
+    19 ديسمبر 2026: مع الفلاج مفتوح الشرط بقى «عائلتين مختلفتين»، والقاعدة دي
+    بتتغطى في test_v094_families.GateFamilyTests. هنا نثبّت الفلاج مقفولاً حتى
+    يبقى الاختبار بيثبت القاعدة اللي بيسري عليها، لا قاعدة تانية.
+    """
+
+    def setUp(self):
+        self._flag = config.FAMILY_AGGREGATION
+        config.FAMILY_AGGREGATION = False
+        self.addCleanup(lambda: setattr(config, "FAMILY_AGGREGATION", self._flag))
     def test_one_silent_expert_does_not_block(self):
         gate = engine._entry_gate(quality(silent=["egx_global_fundamental"]),
                                   [Decision("ETHUSDT", "BUY", votes=3)], "intraday")
