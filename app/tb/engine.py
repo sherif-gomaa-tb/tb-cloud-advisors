@@ -561,8 +561,13 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     if cycle == "full":
         pre_day = state.setdefault("pre_day", {})
         pre_day[today] = copy.deepcopy({key: value for key, value in state.items() if key != "pre_day"})
-        for old in sorted(pre_day)[:-5]:
-            pre_day.pop(old, None)
+        # 19 ديسمبر 2026 (قرار Main): نسخة «ما قبل اليوم» تُحفظ لليوم الحالي فقط.
+        # القارئ الوحيد هو إعادة تشغيل الدورة الكاملة بـ`--force`، وبيقرأ
+        # `pre_day[today]` بالحرف (سطر 549 فوق) — فالأيام الأقدم مالها قارئ،
+        # وكانت بتاخد 15 ميجا من ملف الحالة. snapshot.py بيعمل نفس الشي في اللقطة.
+        # تثبيت المفتاح على `today` بدل «الأحدث بالترتيب»: الترتيب النصي كان بيفشل
+        # لو فيه تاريخ أحدث من اليوم في الملف.
+        state["pre_day"] = {today: pre_day[today]} if today in pre_day else {}
 
     if usd_egp:
         board = state.setdefault("scoreboard", {})
@@ -830,6 +835,16 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "exit_fills": _exit_fill_counts(closed_today),
     }
     state.setdefault(days_key, []).append(day_record)
+    # 19 ديسمبر 2026 (قرار Main): سقف لسجلات الدورات القصيرة. اليوم فيه 10 دورات،
+    # وكل سجل نهارى ~38 كيلو، فالسجل كان بيكبر 380 كيلو في اليوم بلا حد. السقف
+    # 20 تشغيلاً (يومان) كافٍ للقارئين: فحص تكرار الخانة بيبص على نفس اليوم،
+    # وعدّاد صمت اللجنة بيبص على آخر 3 دورات. ما يُقصّ يبقى في نسخة اليوم والتقارير.
+    # يُطبَّق على المفتاحين في كل دورة (لا في دورة النهار وحدها)، فأول دورة بعد
+    # النشر بتقصّ التراكم القديم فوراً بدل ما تستنى أول دورة نهارية.
+    for capped_key, limit in (("intraday_days", 20), ("midday_days", 30)):
+        rows = state.get(capped_key)
+        if isinstance(rows, list) and len(rows) > limit:
+            del rows[:len(rows) - limit]
     if cycle == "full":
         learning_view.snapshot(state, today)
         state.setdefault("equity_history", []).append(
