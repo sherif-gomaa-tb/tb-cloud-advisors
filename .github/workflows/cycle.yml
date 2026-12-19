@@ -51,6 +51,10 @@ jobs:
           TB_STATE_DIR: ${{ github.workspace }}/state
           TB_REPORT_DIR: ${{ github.workspace }}/reports
           TB_CLOUD: '1'
+          # 19 ديسمبر 2026 (قرار Main): مسار الظل شغّال في الإنتاج لجمع أسبوع قياس
+          # لتجميع العائلات قبل فتحه. القرار الحقيقي لا يتغيّر؛ الظل يُحسب بجواره
+          # ويُسجَّل. لو وقع، الدورة تكمّل (مُحصّن بـtry/except داخل المحرك).
+          TB_SHADOW_PATH: 'on'
           TB_WALLET_ADDRESSES: |
             18yK5883vrZqSZnJqRzgsH9wVajRe1ZoAK
             15ZeRmrru6YP4WuLu98NT3DyJ3MUWVpTAt

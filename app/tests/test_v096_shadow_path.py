@@ -322,6 +322,13 @@ class DailyTests(FlagMixin, unittest.TestCase):
         self.assertEqual(total["thresholds"]["0.20"], {"pass": 5, "change": 3})
         self.assertAlmostEqual(total["change_rate"], 0.3)
 
+    def test_daily_row_is_written_on_an_intraday_cycle_too(self):
+        state = broker.new_state("2026-12-01")
+        snapshot = sample_snapshot()
+        run(snapshot, state, cycle="intraday", slot="10:30")
+        self.assertTrue(state.get("shadow_daily"))
+        self.assertEqual(state["shadow_daily"][-1]["cycle"], "intraday")
+
     def test_daily_row_is_written_on_a_full_cycle(self):
         state = broker.new_state("2026-12-01")
         self.snapshot = sample_snapshot()

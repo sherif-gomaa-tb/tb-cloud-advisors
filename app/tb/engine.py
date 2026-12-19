@@ -772,8 +772,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         except Exception as error:  # noqa: BLE001
             shadow_record = {"enabled": True, "calls": 0, "failed": 1, "symbols": [],
                              "error": "%s: %s" % (type(error).__name__, error)}
-        if cycle == "full":
-            shadow.remember(state, shadow.daily_row(shadow_record, today, cycle))
+        # صف لكل دورة لا للدورة الكاملة وحدها: اليوم فيه 10 دورات، وكل واحدة
+        # قرار مستقل. القصر على الكاملة كان هيخلي التجميع 7 صفوف في الأسبوع بدل 70.
+        shadow.remember(state, shadow.daily_row(shadow_record, today, cycle))
 
     # 6) تقييم المحفظة
     broker.mark_markets(state, snapshot)

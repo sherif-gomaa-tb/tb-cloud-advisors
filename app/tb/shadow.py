@@ -16,7 +16,7 @@
 from . import advisors, config, families, panel
 
 THRESHOLDS = (0.20, 0.15, 0.12, 0.10, 0.08, 0.06)
-DAILY_KEEP = 60          # آخر 60 صف دورة (يومان في اليوم ≈ 30 يوماً)
+DAILY_KEEP = 300         # صف لكل دورة: 10 دورات في اليوم ≈ 30 يوماً
 
 
 def enabled():
