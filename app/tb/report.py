@@ -237,6 +237,62 @@ def _manual_lane_lines(state, result):
     return lines
 
 
+def _shadow_lines(state, result):
+    """مسار الظل: تجميع العائلات جانباً، والقرار الحقيقي كما هو.
+
+    19 ديسمبر 2026، المرحلة 1 من الخيار (ج). الأرقام هنا من الدورات الحقيقية،
+    لا من محاكاة. لو القرار الحقيقي اتغيّر تحت الظل، ده فشل في الكود لا نجاح.
+    """
+    from . import shadow
+    record = (result or {}).get("shadow") or {}
+    if not record.get("enabled"):
+        return []
+    lines = ["## مسار الظل (تجميع العائلات جانباً)", ""]
+    if record.get("skipped"):
+        lines.append("- %s" % record["skipped"])
+        lines.append("")
+        return lines
+    if record.get("error"):
+        lines.append("- **فشل مسار الظل في هذه الدورة ولم يوقف التداول:** %s" % record["error"])
+        lines.append("")
+        return lines
+    counts = record.get("counts") or {}
+    lines.append("> القرار الحقيقي لم يتغيّر: نفس الآراء، وتجميع العائلات محسوب بجواره فقط. "
+                 "نداءات النموذج في مسار الظل: %d (فشل %d)." % (
+                     int(record.get("calls") or 0), int(record.get("failed") or 0)))
+    lines.append("")
+    lines.append("- رموز قُيست: %d. قرار البوابة (الدرجة والاتفاق) كان سيتغير: %d%s." % (
+        int(counts.get("scored") or 0), int(counts.get("would_change") or 0),
+        (" (" + "، ".join(counts.get("changed_symbols") or []) + ")") if counts.get("changed_symbols") else ""))
+    lines.append("- منها %d دخول جديد كان التجميع هيفتحه (المسار القديم كان هيوقف)، "
+                 "و%d كان المسار القديم طالبه وأوقفه حارس — دي خارج حساب الجديد." % (
+                     int(counts.get("new_entries") or 0), int(counts.get("blocked_elsewhere") or 0)))
+    distribution = record.get("distribution") or {}
+    if distribution.get("median") is not None:
+        lines.append("- توزيع درجة الظل: أدنى %s، ربيع أول %s، وسيط %s، ربيع ثالث %s، أعلى %s، "
+                     "متوسط المطلق %s." % (
+                         _fmt(distribution.get("min"), 3), _fmt(distribution.get("p25"), 3),
+                         _fmt(distribution.get("median"), 3), _fmt(distribution.get("p75"), 3),
+                         _fmt(distribution.get("max"), 3), _fmt(distribution.get("mean_abs"), 3)))
+    lines.append("")
+    thresholds = record.get("thresholds") or {}
+    if thresholds:
+        lines.append("| العتبة | رموز تمر | منها قراره يتغير |")
+        lines.append("| --- | --- | --- |")
+        for key in sorted(thresholds, key=lambda item: -float(item)):
+            bucket = thresholds[key] or {}
+            lines.append("| %s | %d | %d |" % (key, int(bucket.get("pass") or 0),
+                                               int(bucket.get("change") or 0)))
+        lines.append("")
+    total = shadow.totals(state)
+    if total and total.get("cycles"):
+        lines.append("- تراكمي على %d دورة: %d رمزاً قُيس، %d قراراً كان سيتغير (%s من الرموز)." % (
+            total["cycles"], total["scored"], total["would_change"],
+            ("%.0f%%" % (total["change_rate"] * 100)) if total.get("change_rate") is not None else "—"))
+        lines.append("")
+    return lines
+
+
 def _scoreboard_lines(state, today):
     board = state.get("scoreboard") or {}
     view = scoreboard.build(state, today, board.get("usd_egp"))
@@ -560,6 +616,7 @@ def build_markdown(result):
 
     lines.extend(_learning_lines(state, result["date"]))
     lines.extend(_manual_lane_lines(state, result))
+    lines.extend(_shadow_lines(state, result))
 
     lib = knowledge.library_status()
     lines.append("## مكتبة المعرفة (ملاحظات التحليل الفني)")

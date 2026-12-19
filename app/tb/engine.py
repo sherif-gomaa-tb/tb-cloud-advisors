@@ -9,7 +9,7 @@ try:  # Python 3.9+
 except Exception:  # noqa: BLE001
     ZoneInfo = None
 
-from . import advisors, broker, config, controller, data, families, guard, knowledge, learning, learning_view, lessons, candidates, market_facts, model_advisors, panel, positioning, report, scoring, strategies, universe, state as state_mod
+from . import advisors, broker, config, controller, data, families, guard, knowledge, learning, learning_view, lessons, candidates, market_facts, model_advisors, panel, positioning, report, scoring, shadow, strategies, universe, state as state_mod
 
 
 def _days_between(start, end):
@@ -762,6 +762,19 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "changed": [d.symbol for d in decisions if d.manual_lane_changed],
     }
 
+    # 5.95) مسار الظل (19 ديسمبر 2026، المرحلة 1 من الخيار (ج)): تجميع العائلات
+    # يُحسب جانباً على نفس الآراء، والقرار الحقيقي فوقه ما اتغيّرش ولا هيتغيّر.
+    # أي استثناء هنا يُسجَّل ويمشي: الظل ما يوقفش دورة تداول أبداً.
+    shadow_record = {"enabled": False}
+    if shadow.enabled():
+        try:
+            shadow_record = shadow.evaluate(opinions, decisions, state, snapshot, today, cycle)
+        except Exception as error:  # noqa: BLE001
+            shadow_record = {"enabled": True, "calls": 0, "failed": 1, "symbols": [],
+                             "error": "%s: %s" % (type(error).__name__, error)}
+        if cycle == "full":
+            shadow.remember(state, shadow.daily_row(shadow_record, today, cycle))
+
     # 6) تقييم المحفظة
     broker.mark_markets(state, snapshot)
     by_currency = currency_totals(state, snapshot)
@@ -811,6 +824,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,
         "manual_lane_effect": manual_lane_effect,
+        "shadow": shadow_record,
         "unmeasured_stops": dict(state.get("unmeasured_stops") or {}),
         "exit_fills": _exit_fill_counts(closed_today),
     }
@@ -841,6 +855,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "windows": windows,
         "deferred": deferred,
         "manual_lane_effect": manual_lane_effect,
+        "shadow": shadow_record,
         "unmeasured_stops": dict(state.get("unmeasured_stops") or {}),
         "exit_fills": _exit_fill_counts(closed_today),
     }

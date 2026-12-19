@@ -71,6 +71,33 @@ def _extra_summary(state, today, decisions):
     }
 
 
+def _shadow_summary(result):
+    """حقول مسار الظل لـ`status/latest.json` (19 ديسمبر 2026، المرحلة 1 من الخيار (ج)).
+
+    مختصرة عن قصد: الرقم اللي يهم في السطر هو كم قراراً كان سيتغير، والتوزيع
+    والجدول للقراءة. لا تُنسخ رموز الرموز كلها إلى الملف.
+    """
+    record = (result or {}).get("shadow") or {}
+    if not record.get("enabled"):
+        return None
+    if record.get("skipped"):
+        return {"enabled": True, "skipped": record["skipped"]}
+    if record.get("error"):
+        return {"enabled": True, "error": record["error"],
+                "failed": int(record.get("failed") or 0)}
+    counts = record.get("counts") or {}
+    return {
+        "enabled": True,
+        "calls": int(record.get("calls") or 0),
+        "failed": int(record.get("failed") or 0),
+        "scored": int(counts.get("scored") or 0),
+        "would_change": int(counts.get("would_change") or 0),
+        "changed_symbols": (counts.get("changed_symbols") or [])[:10],
+        "distribution": record.get("distribution"),
+        "thresholds": record.get("thresholds"),
+    }
+
+
 def _summary_from_existing(result):
     """يعيد بناء ملخص اليوم من السجل المحفوظ، عند تخطي دورة مكررة."""
     state = result.get("state") or {}
@@ -171,6 +198,7 @@ def _print_summary(result):
         "scored_opinions": sum(r["n"] for r in scoring.table(result["state"])),
         "windows": result.get("windows") or {},
         "deferred": len(result.get("deferred") or []),
+        "shadow": _shadow_summary(result),
     })
     _LAST_SUMMARY.update(_extra_summary(result["state"], result["date"], decisions))
 
