@@ -16,8 +16,8 @@
       "equity": 5986.930074962608
     },
     "crypto": {
-      "cash": 3571.6677993041453,
-      "equity": 3929.94
+      "cash": 3565.3946071654873,
+      "equity": 3929.1900404401085
     }
   },
   "positions": [
@@ -48,36 +48,6 @@
         "strat_rotation": 0.0,
         "trend": 0.4,
         "meanrev": 0.2,
-        "volatility": 0.0
-      }
-    },
-    {
-      "id": 91,
-      "market": "crypto",
-      "side": "short",
-      "symbol": "AVAXUSDT",
-      "qty": 17.473782625575197,
-      "entry": 5.831083,
-      "stop": 6.181167295202718,
-      "target": 5.1309144095945625,
-      "opened": "2026-12-13",
-      "cost": 101.99296789050058,
-      "notional": 101.8910768136869,
-      "risk_amount": 6.117296875,
-      "score": -0.45651425768076503,
-      "reason": "درجة صافية -0.46 مع اتفاق المستشارين 100% (عدد الآراء 5)، ومعامل الثقة 1.30. وقف الخسارة 6.0% مبني على تقلب آخر أربعة عشر يوماً. حجم الصفقة 163 من عملة السوق بعد حدود المخاطر. خفّض الخبراء الاستشاريون الحجم 38% (حذر).",
-      "strategy": [
-        "panel"
-      ],
-      "opinions": {
-        "altcoins": -0.4,
-        "technical": -0.3,
-        "fundamental": -0.4,
-        "strat_meanrev": 0.0,
-        "strat_breakout": 0.0,
-        "strat_rotation": 0.0,
-        "trend": -0.4,
-        "meanrev": -0.3,
         "volatility": 0.0
       }
     },
@@ -3206,6 +3176,36 @@
         "volatility": 0.1
       },
       "score": 0.25895369636432625
+    },
+    {
+      "id": 91,
+      "market": "crypto",
+      "side": "short",
+      "symbol": "AVAXUSDT",
+      "qty": 17.473782625575197,
+      "entry": 5.831083,
+      "exit": 6.184257878850318,
+      "pnl": -6.273192138658014,
+      "r": -1.025484338400368,
+      "opened": "2026-12-13",
+      "closed": "2026-12-19",
+      "exit_reason": "وقف الخسارة",
+      "strategy": [
+        "panel"
+      ],
+      "opinions": {
+        "altcoins": -0.4,
+        "technical": -0.3,
+        "fundamental": -0.4,
+        "strat_meanrev": 0.0,
+        "strat_breakout": 0.0,
+        "strat_rotation": 0.0,
+        "trend": -0.4,
+        "meanrev": -0.3,
+        "volatility": 0.0
+      },
+      "score": -0.45651425768076503,
+      "intraday": true
     }
   ],
   "weights": {
@@ -3325,6 +3325,10 @@
       "SUIUSDT": {
         "count": 1,
         "last": "2026-12-18"
+      },
+      "AVAXUSDT": {
+        "count": 1,
+        "last": "2026-12-19"
       }
     }
   },
@@ -3342,15 +3346,15 @@
       "correct": 4
     },
     "altcoins": {
-      "votes": 19,
+      "votes": 20,
       "correct": 7
     },
     "technical": {
-      "votes": 24,
+      "votes": 25,
       "correct": 8
     },
     "fundamental": {
-      "votes": 18,
+      "votes": 19,
       "correct": 6
     },
     "macro": {
@@ -3374,7 +3378,7 @@
       "correct": 17
     },
     "trend": {
-      "votes": 41,
+      "votes": 42,
       "correct": 10
     },
     "volatility": {
@@ -3386,7 +3390,7 @@
       "correct": 0
     },
     "meanrev": {
-      "votes": 18,
+      "votes": 19,
       "correct": 6
     },
     "strat_breakout": {
@@ -25796,9 +25800,18 @@
       "candidate_score": 0.1274,
       "current_score": 0.1227,
       "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
+    },
+    {
+      "date": "2026-12-19",
+      "closed": 99,
+      "adopted": false,
+      "heldout": 30,
+      "candidate_score": 0.0499,
+      "current_score": 0.0461,
+      "reason": "لم تتفوق على الأوزان الحالية بهامش كافٍ على الصفقات المحجوبة"
     }
   ],
-  "_last_closed_count": 98,
+  "_last_closed_count": 99,
   "mistakes": [
     {
       "date": "2026-12-03",
@@ -26359,6 +26372,20 @@
         "meanrev",
         "trend",
         "volatility"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "symbol": "AVAXUSDT",
+      "side": "short",
+      "r": -1.025484338400368,
+      "exit_reason": "وقف الخسارة",
+      "advisors_aligned_with_loss": [
+        "altcoins",
+        "fundamental",
+        "meanrev",
+        "technical",
+        "trend"
       ]
     }
   ],
@@ -50206,18 +50233,9 @@
     "lots": [],
     "realized_usd": 2.030426716140999,
     "events": 68,
-    "last_price": 47285.16
+    "last_price": 47312.46
   },
   "intraday_closed": [
-    {
-      "id": 11,
-      "date": "2026-12-04",
-      "ts": "2026-12-04T20:34:17.352432+00:00",
-      "symbol": "SOLUSDT",
-      "reason": "الهدف",
-      "pnl": 17.85,
-      "r": 1.96
-    },
     {
       "id": 6,
       "date": "2026-12-04",
@@ -50658,6 +50676,15 @@
       "reason": "وقف الخسارة",
       "pnl": -6.08,
       "r": -1.02
+    },
+    {
+      "id": 91,
+      "date": "2026-12-19",
+      "ts": "2026-12-19T08:10:47.179990+00:00",
+      "symbol": "AVAXUSDT",
+      "reason": "وقف الخسارة",
+      "pnl": -6.27,
+      "r": -1.03
     }
   ],
   "window_review": {
@@ -926830,15 +926857,15 @@
     }
   ],
   "marks": {
-    "as_of": "2026-12-19T08:03:25+00:00",
+    "as_of": "2026-12-19T08:10:47+00:00",
     "prices": {
       "HRHO.CA": 24.88,
       "OCDI.CA": 22.6,
       "^NDX": 27826.759766,
-      "NEARUSDT": 2.4387,
+      "NEARUSDT": 2.4379,
       "DOTUSDT": 0.5958,
-      "ALGOUSDT": 0.10621,
-      "BNBUSDT": 455.95,
+      "ALGOUSDT": 0.1061,
+      "BNBUSDT": 456.8,
       "CRVUSDT": 0.1368,
       "FARTCOINUSDT": 0.06825,
       "FILUSDT": 0.475,
@@ -926869,16 +926896,16 @@
       "ETHUSDT": 1563.88,
       "SOLUSDT": 60.08,
       "XRPUSDT": 0.7939,
-      "DOGEUSDT": 0.05006,
+      "DOGEUSDT": 0.05012,
       "LINKUSDT": 7.976,
-      "LTCUSDT": 43.092,
+      "LTCUSDT": 43.118,
       "ATOMUSDT": 0.9918,
       "UNIUSDT": 4.4665,
       "ETCUSDT": 5.082,
-      "HYPEUSDT": 66.12,
+      "HYPEUSDT": 66.28,
       "SUIUSDT": 0.6149,
       "STRKUSDT": 0.04672,
-      "XLMUSDT": 0.121517,
+      "XLMUSDT": 0.121784,
       "TAOUSDT": 175.87,
       "HBARUSDT": 0.04866,
       "QNTUSDT": 123.77,
@@ -926893,7 +926920,7 @@
       "SHIBUSDT": 3e-06,
       "WLDUSDT": 0.2668,
       "POLUSDT": 0.06095,
-      "ARBUSDT": 0.11165,
+      "ARBUSDT": 0.11195,
       "EULUSDT": 0.74,
       "OUSDT": 0.64703,
       "DASHUSDT": 29.21,
