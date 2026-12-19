@@ -137,6 +137,47 @@ def _learning_lines(state, today):
 
 
 
+def _exit_quality_lines(state, result):
+    """جودة تنفيذ الخروج: منفَّذ على سعر حقيقي، مقدَّر، أو بلا سعر.
+
+    19 ديسمبر 2026 (المرحلة 3): 45 صفقة وقف كلها بين -1.02R و-1.11R، لأن الوقف كان
+    بيتنفذ على سعر الوقف بالظبط دايماً. الأرقام دي كانت متفائلة، والأرقام الجديدة
+    هتبان أوحش — وده الصح. الثلاث حالات تُعرض منفصلة ولا تُخلط.
+    """
+    labels = [("confirmed", "منفَّذ على علامة مؤكدة"),
+              ("estimated", "خروج مقدَّر (آخر علامة معروفة)"),
+              ("unpriced", "خروج بلا سعر (مستثنى من R)"),
+              (None, "قبل الإصلاح (تنفيذ على سعر الوقف — غير مُقاس)")]
+    closed = state.get("closed") or []
+    today_counts = (result or {}).get("exit_fills") or {}
+    lines = ["## جودة تنفيذ الخروج (منفَّذ / مقدَّر / بلا سعر)", ""]
+    lines.append("> الوقف يتنفذ على السعر اللي كسره فعلاً، لا على رقم الوقف. "
+                 "الحالات الثلاث منفصلة ولا تُجمع في رقم واحد.")
+    lines.append("")
+    lines.append("| الحالة | إغلاقات اليوم | إجمالي السجل |")
+    lines.append("| --- | --- | --- |")
+    for key, label in labels:
+        if key is None:   # صفقات قبل 19 ديسمبر 2026: مالهاش exit_fill، اتنفذت على سعر الوقف
+            total = sum(1 for trade in closed if not trade.get("exit_fill"))
+            lines.append("| %s | — | %d |" % (label, total))
+            continue
+        total = sum(1 for trade in closed if trade.get("exit_fill") == key)
+        lines.append("| %s | %d | %d |" % (label, int(today_counts.get(key) or 0), total))
+    lines.append("")
+    unmeasured = state.get("unmeasured_stops") or {}
+    if unmeasured:
+        lines.append("- مراكز بوقف غير مُقاس الآن (الرمز غايب عن اللقطة ومفيش له سعر): %d — %s. "
+                     "المركز ما يفضلش معلّق أكتر من دورة؛ الدورة التانية تقفله بلا سعر." % (
+                         len(unmeasured), "، ".join(sorted(unmeasured))))
+    else:
+        lines.append("- مراكز بوقف غير مُقاس الآن: لا شيء.")
+    excluded = [trade for trade in closed if trade.get("r_excluded")]
+    if excluded:
+        lines.append("- صفقات مستثناة من متوسط R (بلا سعر): %d." % len(excluded))
+    lines.append("")
+    return lines
+
+
 def _manual_lane_lines(state, result):
     """التعلم من الإغلاق البشري: قياس منفصل، لا يمس الأوزان التشغيلية.
 
@@ -495,6 +536,7 @@ def build_markdown(result):
     lines.append("")
 
     lines.extend(_floor_lines(state))
+    lines.extend(_exit_quality_lines(state, result))
 
     lines.extend(_scoreboard_lines(state, result["date"]))
     lines.extend(_positioning_lines(snapshot))

@@ -265,7 +265,12 @@ def manage_open_crypto(prices, today=None, now=None, wait=40.0):
             elif price >= position["target"]:
                 reason, trigger = "الهدف", position["target"]
             if reason:
-                record = broker.close_position(state, position, trigger, today, reason)
+                # 19 ديسمبر 2026 (المرحلة 3): الوقف يتنفذ على السعر اللي كسره فعلاً،
+                # لا على رقم الوقف. الهدف يفضل على سعر الهدف (أمر حد)، والسعر هنا
+                # لحظي من مصدر حقيقي فجودته مؤكدة.
+                fill_price = trigger if reason == "الهدف" else price
+                record = broker.close_position(state, position, fill_price, today, reason,
+                                               fill="confirmed")
                 record["intraday"] = True
                 closed.append(record)
         # العلامات تُكتب في كل فحص، لا في الدورات فقط (v0.8.6)

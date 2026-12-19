@@ -304,6 +304,26 @@ def _gate_reason(item, gate):
     return "ممنوع فتح صفقة جديدة — بوابة جودة اللجنة [%s]: %s." % (code, detail)
 
 
+def _quote_for_symbol(symbol):
+    """محاولة سعر واحدة لرمز غايب عن اللقطة، قبل ما نتخطاه (المرحلة 3، 19 ديسمبر 2026).
+
+    تفشل بهدوء وترجع None: الدورة ما تقفش عشان رمز واحد. الحد الأقصى للمحاولات
+    في الدورة الواحدة في broker.manage_positions (max_quotes=5).
+    """
+    try:
+        if symbol.endswith(".CA"):
+            quote = data.tradingview_quote(symbol)
+            return float(quote["price"]) if quote and quote.get("price") else None
+        if symbol in config.MARKETS.get("crypto", {}).get("symbols", []):
+            history, _errors = data.fetch_crypto([symbol], days=2)
+            rows = history.get(symbol) or []
+            return float(rows[-1]["close"]) if rows else None
+        price = data.yahoo_last(symbol)
+        return float(price) if price else None
+    except Exception:  # noqa: BLE001 — فشل جلب السعر لا يوقف الدورة
+        return None
+
+
 def _model_status(client):
     if client is None:
         return {"configured": False, "advisors": [], "calls": 0, "errors": [], "controller": None,
@@ -350,6 +370,15 @@ def _reapply_intraday(state, records, today):
 def _update_stats_only(state, closed_trades):
     # إحصاءات دقة المستشارين تُحدَّث دائماً، أما الأوزان الحية فتمر عبر بوابة candidates
     learning.update_stats_only(state, closed_trades)
+
+
+def _exit_fill_counts(trades):
+    """عدّ إغلاقات اليوم بحسب جودة سعر التنفيذ: منفّذ / مقدَّر / بلا سعر."""
+    counts = {fill: 0 for fill in broker.EXIT_FILLS}
+    for trade in trades or []:
+        fill = trade.get("exit_fill") or "confirmed"
+        counts[fill] = counts.get(fill, 0) + 1
+    return counts
 
 
 def _decision_row(decision):
@@ -542,7 +571,10 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
             positioning.log_ignored(state, snapshot["positioning"], positioning_freshness)
 
     # 1) إدارة المراكز المفتوحة أولاً (وقف، هدف، مدة)
-    closed_today = broker.manage_positions(state, snapshot, today)
+    # محاولة جلب سعر للرمز الغايب في التشغيل الحي فقط: في وضع العينة/الاختبار
+    # مفيش شبكة، والسعر الحقيقي لرمز غايب كان هيقفل مركزاً وهمياً بسعر السوق.
+    quote_fn = _quote_for_symbol if snapshot.get("source") == "live" else None
+    closed_today = broker.manage_positions(state, snapshot, today, quote_fn=quote_fn)
 
     # 2) التعلم من نتائج الصفقات المغلقة (نفس المسار اللي بيستخدمه الإغلاق اليدوي)
     learning.after_close(state, closed_today, today)
@@ -665,6 +697,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     held = {position["symbol"] for position in state["positions"]}
     executed = []
     blocked_by_lesson = []
+    # 19 ديسمبر 2026 (المرحلة 3): سقف الصفقات اليومية يتنفذ جوه الدورة نفسها.
+    # قبل كده كان discipline_verdict بيعدّ المراكز المفتوحة وقت اتخاذ القرار،
+    # وكل القرارات بتتاخد قبل التنفيذ — فاتفتح 21 صفقة يوم 5 ديسمبر والسقف 15.
+    max_new_today = int(config.DISCIPLINE["max_new_positions_per_day"])
+    opened_today = len([p for p in state["positions"] if p.get("opened") == today])
     for decision in decisions:
         if decision.action not in ("BUY", "SELL") or decision.symbol in held:
             continue
@@ -690,10 +727,21 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
             decision.action = "HOLD"
             decision.notional = 0.0
             continue
+        if opened_today >= max_new_today:
+            guard.log_block(state, today, decision.market, decision.symbol, "daily_cap",
+                            {"used": opened_today, "cap": max_new_today})
+            guard_blocked.append({"book": decision.market, "symbol": decision.symbol,
+                                  "reason": "daily_cap", "used": opened_today, "cap": max_new_today})
+            decision.reason = ("منع دخول %s: سقف %d صفقة جديدة في اليوم وصل (%d اليوم)."
+                               % (decision.symbol, max_new_today, opened_today))
+            decision.action = "HOLD"
+            decision.notional = 0.0
+            continue
         position = broker.open_position(state, decision, entry["price"], today, decision.votes)
         if position:
             executed.append(position)
             held.add(decision.symbol)
+            opened_today += 1
 
     # 5.9) قياس أثر مسار الإغلاق البشري على قرارات الدورة (قياس فقط، لا يغيّر قراراً)
     manual_lane_effect = {
@@ -750,6 +798,8 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,
         "manual_lane_effect": manual_lane_effect,
+        "unmeasured_stops": dict(state.get("unmeasured_stops") or {}),
+        "exit_fills": _exit_fill_counts(closed_today),
     }
     state.setdefault(days_key, []).append(day_record)
     if cycle == "full":
@@ -778,6 +828,8 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "windows": windows,
         "deferred": deferred,
         "manual_lane_effect": manual_lane_effect,
+        "unmeasured_stops": dict(state.get("unmeasured_stops") or {}),
+        "exit_fills": _exit_fill_counts(closed_today),
     }
 
     if save:
