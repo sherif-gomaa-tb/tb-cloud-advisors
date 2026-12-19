@@ -72,6 +72,9 @@ class Opinion:
     stance: float          # من -1 إلى 1
     confidence: float      # من 0 إلى 1
     reason: str
+    # 19 ديسمبر 2026: لما التجميع بالعائلات يشتغل، الرأي يمثل عائلة كاملة.
+    # members بيحفظ آراء الأعضاء الأصليين (للتسجيل والتعلّم وأسماء الاستراتيجيات).
+    members: List["Opinion"] = field(default_factory=list)
 
     @property
     def active(self):

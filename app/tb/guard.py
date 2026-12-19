@@ -190,7 +190,10 @@ TREND_VOICE = "trend"
 
 
 def leading_voice(votes):
-    """الصوت القائد: الخبير صاحب أقوى رأي مطلق (نفس ما يُحفظ في opinions المركز)."""
+    """الصوت القائد: الخبير صاحب أقوى رأي مطلق (نفس ما يُحفظ في opinions المركز).
+
+    19 ديسمبر 2026: مع التجميع بالعائلات، الآراء أفراد تُقرأ من member_opinions،
+    وإلا اختفى صوت trend القائد وسقط سقف صفقاته اليومي بصمت."""
     best, best_abs = "", 0.0
     for vote in votes or []:
         try:
@@ -231,7 +234,8 @@ def trend_cap_check(state, day, decision):
         return False, used, TREND_DAILY_CAP
     if getattr(decision, "market", None) != "crypto":
         return False, used, TREND_DAILY_CAP
-    if leading_voice(getattr(decision, "votes", None)) != TREND_VOICE:
+    votes = getattr(decision, "member_opinions", None) or getattr(decision, "votes", None)
+    if leading_voice(votes) != TREND_VOICE:
         return False, used, TREND_DAILY_CAP
     return used >= TREND_DAILY_CAP, used, TREND_DAILY_CAP
 

@@ -33,8 +33,11 @@ def snapshot(values, symbol=SYMBOL):
 
 
 def opinions(stance, symbol=SYMBOL):
+    # 19 ديسمبر 2026: خبيران من عائلتين مختلفتين (بنية السعر والارتداد) حتى يصل
+    # القرار لحارس التمدد في وضعي تجميع العائلات (مقفول ومفتوح). الحارس نفسه لا
+    # علاقة له بالتجميع، وتغيير تركيبة الخبراء لا يغيّر ما يختبره هذا الملف.
     return {"technical": [advisors.Opinion("technical", symbol, stance, 0.9, "اختبار")],
-            "crypto_majors": [advisors.Opinion("crypto_majors", symbol, stance, 0.9, "اختبار")]}
+            "meanrev": [advisors.Opinion("meanrev", symbol, stance, 0.9, "اختبار")]}
 
 
 def decide(values, stance, today="2026-12-08"):
