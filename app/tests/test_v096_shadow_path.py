@@ -153,10 +153,37 @@ class RecordTests(FlagMixin, unittest.TestCase):
         self.result = run(self.snapshot, self.state)
         self.record = day_of(self.result)["shadow"]
 
-    def test_only_the_three_agreed_fields_per_symbol(self):
+    def test_only_the_agreed_fields_per_symbol(self):
         # تصحيح Main: ثلاثة حقول لكل رمز، لا كل الحقول، حتى لا تتضخم الحالة.
+        # وطلب تانٍ منه: صفقة الظل اللي كانت هتدخل تسجّل دخولها ووقفها وهدفها،
+        # عشان نتحقق من نتيجتها لاحقاً بالسعر الحقيقي.
         for row in self.record["symbols"]:
-            self.assertEqual(set(row), {"symbol", "old_score", "new_score", "would_action"})
+            base = {"symbol", "old_score", "new_score", "would_action"}
+            if row["would_action"] in ("BUY", "SELL"):
+                self.assertEqual(set(row), base | {"side", "entry", "stop", "target"})
+            else:
+                self.assertEqual(set(row), base)
+
+    def test_entry_levels_sit_on_the_right_side(self):
+        entered = [row for row in self.record["symbols"]
+                   if row["would_action"] in ("BUY", "SELL")]
+        self.assertTrue(entered, "لازم يكون فيه صفقة ظل واحدة على الأقل في السيناريو")
+        for row in entered:
+            if row["side"] == "long":
+                self.assertLess(row["stop"], row["entry"])
+                self.assertLess(row["entry"], row["target"])
+            else:
+                self.assertLess(row["target"], row["entry"])
+                self.assertLess(row["entry"], row["stop"])
+
+    def test_entries_ledger_carries_the_date(self):
+        ledger = shadow.entries(self.state)
+        self.assertEqual(len(ledger), len([row for row in self.record["symbols"]
+                                           if row["would_action"] in ("BUY", "SELL")]))
+        for item in ledger:
+            self.assertEqual(item["date"], snapshot_day(self.snapshot))
+            self.assertIn(item["side"], ("long", "short"))
+            self.assertIn("entry", item)
 
     def test_every_scored_symbol_has_a_row(self):
         self.assertEqual(len(self.record["symbols"]),

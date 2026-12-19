@@ -68,6 +68,61 @@ def _would_action(snapshot, symbol, net, agreement, active_count):
     return "BUY" if wants_long else "SELL"
 
 
+def _levels(snapshot, state, symbol, action):
+    """سعر الدخول والوقف والهدف لصفقة ظل، بنفس قواعد الصفقة الحقيقية.
+
+    19 ديسمبر 2026 (طلب Main): «لكل قرار ظل كان هيدخل، سجّل سعر الدخول والوقف
+    والهدف» — عشان نقدر نحسب نتيجة كل صفقة ظل بعد كذا يوم ونعرف إن العتبة
+    الجديدة بتدخّل صفقات أحسن ولا أوحش. ده أهم من جدول العتبات على المدى الطويل.
+
+    نفس مصدر الوقف الذي تستخدمه الصفقة الحقيقية (`advisors.risk_verdict`: تقلب
+    14 يوماً × 2، محصور 1.5%–8%)، ونفس الانزلاق والهدف من `broker.open_position`.
+    الحساب هنا قراءة فقط: لا يفتح مركزاً ولا يمسّ سيولة ولا حارساً.
+    """
+    entry = (snapshot.get("symbols", {}).get(symbol) or {}).get("price")
+    if not entry:
+        return {}
+    market = panel._market_of(symbol) or ""
+    book = (state.get("markets") or {}).get(market) or {}
+    verdict = advisors.risk_verdict(snapshot, state, market, symbol,
+                                    float(book.get("equity") or 0.0),
+                                    float(book.get("cash") or 0.0))
+    stop_pct = verdict.stop_pct
+    slip = config.FEES["slippage_pct"]
+    reward = config.RISK["reward_multiple"]
+    if action == "SELL":
+        entry_price = entry * (1 - slip)
+        stop = entry_price * (1 + stop_pct)
+        target = entry_price * (1 - stop_pct * reward)
+        side = "short"
+    else:
+        entry_price = entry * (1 + slip)
+        stop = entry_price * (1 - stop_pct)
+        target = entry_price * (1 + stop_pct * reward)
+        side = "long"
+    return {"side": side, "entry": round(entry_price, 4),
+            "stop": round(stop, 4), "target": round(target, 4)}
+
+
+def entries(state):
+    """كل صفقات الظل اللي كانت هتدخل، بتاريخها — للتحقق من نتيجتها لاحقاً.
+
+    تُقرأ من سجلات الأيام المحفوظة. الصفقة الحقيقية ما بتتأثرش بأي منها.
+    """
+    rows = []
+    for key in ("days", "midday_days", "intraday_days"):
+        for day in state.get(key) or []:
+            for row in ((day.get("shadow") or {}).get("symbols") or []):
+                if row.get("would_action") in ("BUY", "SELL") and row.get("entry"):
+                    rows.append({"date": day.get("date"), "cycle": day.get("cycle"),
+                                 "symbol": row["symbol"], "side": row.get("side"),
+                                 "entry": row.get("entry"), "stop": row.get("stop"),
+                                 "target": row.get("target"),
+                                 "score": row.get("new_score"),
+                                 "action": row["would_action"]})
+    return rows
+
+
 def evaluate(opinions, decisions, state, snapshot, today, cycle):
     """يحسب مسار الظل للدورة. لا يغيّر قراراً ولا حالة تشغيلية."""
     record = {"enabled": True, "calls": 0, "failed": 0, "symbols": []}
@@ -103,8 +158,11 @@ def evaluate(opinions, decisions, state, snapshot, today, cycle):
         old_gate = _would_action(snapshot, symbol, old_adjusted, old_agreement, old_active)
         would = _would_action(snapshot, symbol, new_adjusted, new_agreement, new_active)
         action = actual.get(symbol, "HOLD")
-        rows.append({"symbol": symbol, "old_score": round(old_adjusted, 3),
-                     "new_score": round(new_adjusted, 3), "would_action": would})
+        row = {"symbol": symbol, "old_score": round(old_adjusted, 3),
+               "new_score": round(new_adjusted, 3), "would_action": would}
+        if would in ("BUY", "SELL"):
+            row.update(_levels(snapshot, state, symbol, would))
+        rows.append(row)
         old_scores.append(old_adjusted)
         new_scores.append(new_adjusted)
         actual_actions[action] = actual_actions.get(action, 0) + 1
