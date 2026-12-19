@@ -344,21 +344,22 @@ def _reapply_intraday(state, records, today):
         else:
             losses.pop(trade["symbol"], None)
     del log[:-50]
-    _update_stats_only(state, pending)
-    candidates.consider(state, today)
-    lessons.record_closed(state, pending, today)
+    learning.after_close(state, pending, today)
 
 
 def _update_stats_only(state, closed_trades):
     # إحصاءات دقة المستشارين تُحدَّث دائماً، أما الأوزان الحية فتمر عبر بوابة candidates
-    scratch = {"weights": {}, "advisor_stats": state.setdefault("advisor_stats", {})}
-    learning.apply_closed_trades(scratch, closed_trades)
+    learning.update_stats_only(state, closed_trades)
 
 
 def _decision_row(decision):
-    return {"symbol": decision.symbol, "market": decision.market, "action": decision.action,
-            "score": round(decision.net_score, 3), "notional": round(decision.notional, 2),
-            "reason": decision.reason}
+    row = {"symbol": decision.symbol, "market": decision.market, "action": decision.action,
+           "score": round(decision.net_score, 3), "notional": round(decision.notional, 2),
+           "reason": decision.reason}
+    if decision.manual_lane_score is not None:
+        row["manual_lane_score"] = decision.manual_lane_score
+        row["manual_lane_changed"] = bool(decision.manual_lane_changed)
+    return row
 
 
 def _kept_decisions(decisions, hold_limit=10):
@@ -543,10 +544,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     # 1) إدارة المراكز المفتوحة أولاً (وقف، هدف، مدة)
     closed_today = broker.manage_positions(state, snapshot, today)
 
-    # 2) التعلم من نتائج الصفقات المغلقة
-    _update_stats_only(state, closed_today)
-    candidates.consider(state, today)
-    lessons.record_closed(state, closed_today, today)
+    # 2) التعلم من نتائج الصفقات المغلقة (نفس المسار اللي بيستخدمه الإغلاق اليدوي)
+    learning.after_close(state, closed_today, today)
+    # 2.1) مسارا القياس (نظامي / بشري) يتعبّوا من السجل الموجود مرة واحدة، فالـ33
+    # صفقة القديمة تدخل مسار الإغلاق البشري بلا وسم بأثر رجعي ولا كتابة على السجل.
+    learning.ensure_lanes(state, today)
 
     # 3) آراء المستشارين: قواعد حتمية، ثم النموذج لمن هو مفعّل
     if knowledge.enabled():
@@ -693,6 +695,12 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
             executed.append(position)
             held.add(decision.symbol)
 
+    # 5.9) قياس أثر مسار الإغلاق البشري على قرارات الدورة (قياس فقط، لا يغيّر قراراً)
+    manual_lane_effect = {
+        "scored": len([d for d in decisions if d.manual_lane_score is not None]),
+        "changed": [d.symbol for d in decisions if d.manual_lane_changed],
+    }
+
     # 6) تقييم المحفظة
     broker.mark_markets(state, snapshot)
     by_currency = currency_totals(state, snapshot)
@@ -741,6 +749,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "market_facts": model_status.get("market_facts"),
         "advisor_universe": model_status.get("universe"),
         "entry_gate": entry_gate,
+        "manual_lane_effect": manual_lane_effect,
     }
     state.setdefault(days_key, []).append(day_record)
     if cycle == "full":
@@ -768,6 +777,7 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "entry_gate": entry_gate,
         "windows": windows,
         "deferred": deferred,
+        "manual_lane_effect": manual_lane_effect,
     }
 
     if save:

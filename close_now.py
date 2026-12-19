@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "app"))
 
 from tb import broker  # noqa: E402
+from tb import learning  # noqa: E402
 from tb import state as tb_state  # noqa: E402
 
 STATE_DIR = os.environ.get("TB_STATE_DIR") or os.path.join(HERE, "state")
@@ -69,14 +70,19 @@ def close_one(sym, rid):
         return {"id": rid, "symbol": sym, "at": _now(), "ok": False, "error": "no_position", "reason": REASON}, True
     price = ((st.get("marks") or {}).get("prices") or {}).get(sym) or pos["entry"]
     try:
-        closed = broker.close_position(st, pos, price, today, REASON)
+        closed = broker.close_position(st, pos, price, today, REASON, manual=True)
+        # 19 ديسمبر 2026: الإغلاق البشري يدخل مسار التعلّم الكامل (إحصاء + بوابة أوزان
+        # + دروس + مسار القياس البشري)، بنفس دالة الدورة. قبل كده كان بيحفظ الحالة وخلاص،
+        # فالـ33 صفقة اللي قفلها إنسان ما وصلتش لا لإحصاء الدقة ولا للدروس.
+        learning.after_close(st, [closed], today)
         tb_state.save(st, "live")
     except Exception as ex:  # نسيبه في مكانه مع السبب
         return {"id": rid, "symbol": sym, "at": _now(), "ok": False,
                 "error": "close_failed: %s" % str(ex)[:120], "reason": REASON}, False
     return {"id": rid, "symbol": sym, "at": _now(), "ok": True, "market": closed["market"],
             "side": closed["side"], "qty": closed["qty"], "price": closed["exit"],
-            "pnl": closed["pnl"], "r": closed["r"], "reason": REASON}, True
+            "pnl": closed["pnl"], "r": closed["r"], "reason": REASON,
+            "lane": learning.lane_of(closed)}, True
 
 
 def main():

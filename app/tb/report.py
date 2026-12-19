@@ -137,6 +137,65 @@ def _learning_lines(state, today):
 
 
 
+def _manual_lane_lines(state, result):
+    """التعلم من الإغلاق البشري: قياس منفصل، لا يمس الأوزان التشغيلية.
+
+    19 ديسمبر 2026 (طلب صريح من شريف عبر Main): النظام يتعلم من الصفقات اللي
+    كسبناها بإيدنا، وبسؤال له جواب: الأوزان اتغيرت كذا بصفقات بشرية، وأثرها على
+    القرار كان كذا.
+    """
+    from . import learning
+    lanes = state.get("learning_lanes") or {}
+    lines = ["## التعلم من الإغلاق البشري (قياس منفصل)", ""]
+    lines.append("> مساران مستقلان: أوزان من صفقات قفلها النظام، وأوزان من صفقات قفلها إنسان. "
+                 "الأوزان التشغيلية تفضل من مسارها المعتاد، والمسار البشري قياس: بيقول لنا "
+                 "إيه اللي كان هيتغير لو تعلمنا من الإغلاق البشري وحده.")
+    lines.append("")
+    manual = lanes.get(learning.LANE_MANUAL) or {}
+    system = lanes.get(learning.LANE_SYSTEM) or {}
+    if not manual and not system:
+        lines.append("- المساران لسه فاضيين: مفيش صفقة مغلقة دخلت التعلّم بعد.")
+        lines.append("")
+        return lines
+    lines.append("| المسار | صفقات دخلت التعلّم | صافي | آخر صفقة |")
+    lines.append("| --- | --- | --- | --- |")
+    for lane in learning.LANES:
+        bucket = lanes.get(lane) or {}
+        lines.append("| %s | %d | %s | %s |" % (
+            learning.LANE_NAMES_AR[lane], int(bucket.get("trades") or 0),
+            _fmt(bucket.get("pnl") or 0.0), bucket.get("last") or "—"))
+    lines.append("")
+
+    operational = state.get("weights") or {}
+    manual_weights = manual.get("weights") or {}
+    if manual_weights:
+        rows = []
+        for advisor, name in config.ADVISORS:
+            now = float(operational.get(advisor, 1.0))
+            lane_value = float(manual_weights.get(advisor, 1.0))
+            rows.append((name, now, lane_value, lane_value - now))
+        rows.sort(key=lambda row: -abs(row[3]))
+        lines.append("| المستشار | الوزن التشغيلي | وزن مسار الإغلاق البشري | الفرق |")
+        lines.append("| --- | --- | --- | --- |")
+        for name, now, lane_value, diff in rows[:8]:
+            lines.append("| %s | %.3f | %.3f | %+.3f |" % (name, now, lane_value, diff))
+        lines.append("")
+    effect = (result or {}).get("manual_lane_effect") or {}
+    if effect:
+        changed = effect.get("changed") or []
+        lines.append("- أثر المسار البشري على قرارات هذه الدورة: %d رمز اتقاس، منهم %d كان "
+                     "قرارهم هيتغير لو الأوزان جت من الإغلاق البشري وحده%s." % (
+                         int(effect.get("scored") or 0), len(changed),
+                         (" (" + "، ".join(changed[:8]) + ")") if changed else ""))
+    recent = [row for row in (state.get("learning_ledger") or []) if row.get("lane") == learning.LANE_MANUAL][-5:]
+    if recent:
+        lines.append("- آخر صفقات بشرية دخلت التعلّم: " + "، ".join(
+            "%s %s (%s)" % (row.get("date"), row.get("symbol"),
+                            ("%+.2f" % row.get("pnl", 0.0))) for row in recent))
+    lines.append("")
+    return lines
+
+
 def _scoreboard_lines(state, today):
     board = state.get("scoreboard") or {}
     view = scoreboard.build(state, today, board.get("usd_egp"))
@@ -458,6 +517,7 @@ def build_markdown(result):
     lines.append("")
 
     lines.extend(_learning_lines(state, result["date"]))
+    lines.extend(_manual_lane_lines(state, result))
 
     lib = knowledge.library_status()
     lines.append("## مكتبة المعرفة (ملاحظات التحليل الفني)")
