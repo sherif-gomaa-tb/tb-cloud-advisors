@@ -54,12 +54,12 @@ class WinSplitTests(unittest.TestCase):
 
 class FloorAndCapTests(unittest.TestCase):
     def test_effective_cap_lives_in_the_guard_and_config_keeps_its_ceiling(self):
-        # 19 ديسمبر 2026: السقف الذي يقص الدخول فعلاً هو سقف الحارس (85%)، ويُعرض من هنا.
-        # config.RISK.max_exposure_pct سقف عام أعلى يقرأه risk_verdict وcontroller
-        # لحساب المساحة — تغييره يغيّر حجم الصفقة، فلا يُمسّ في مرحلة عرض.
+        # 19 ديسمبر 2026 (موافقة شريف عبر Main): السقف بقى رقماً واحداً 85% في
+        # المصدرين. كان config 1.00 والحارس 0.85، فكان في رقمان لنفس القرار.
         self.assertEqual(guard.EXPOSURE_CAP, 0.85)
-        self.assertEqual(config.RISK["max_exposure_pct"], 1.00)
-        self.assertGreaterEqual(config.RISK["max_exposure_pct"], guard.EXPOSURE_CAP)
+        self.assertEqual(config.RISK["max_exposure_pct"], 0.85)
+        # الحارس بيقرأ من نفس المصدر، فما ينفعش يختلفوا تاني
+        self.assertEqual(guard.EXPOSURE_CAP, config.RISK["max_exposure_pct"])
         # المصري أضيق بقصد صريح، لا سقف منافس
         self.assertLessEqual(config.MARKET_LIMITS["egx"]["max_exposure_pct"], guard.EXPOSURE_CAP)
 
@@ -138,8 +138,11 @@ class AllocationPriorityTests(unittest.TestCase):
             "trend": [advisors.Opinion("trend", "BTCUSDT", 0.30, 0.9, ""),
                       advisors.Opinion("trend", "SOLUSDT", 0.95, 0.9, "")],
         }
+        # 19 ديسمبر 2026: مركز قائم بـ3200 من 4000 = 80% تعرض. مع السقف 85% تبقى
+        # مساحة 200 لصفقة واحدة بس، فالاختبار يفضل بيقيس الترتيب (الأعلى درجة
+        # بياخد المساحة) لا مستوى السقف. كان 3700 (92.5%) على سقف 100%.
         state = {"markets": {"crypto": {"equity": 4000.0, "cash": 4000.0}},
-                 "positions": [{"market": "crypto", "symbol": "ETHUSDT", "notional": 3700.0}],
+                 "positions": [{"market": "crypto", "symbol": "ETHUSDT", "notional": 3200.0}],
                  "counters": {"losses": {}}}
         decisions = {d.symbol: d for d in panel.decide(snapshot, state, opinions, "2026-12-19")}
         self.assertEqual(decisions["SOLUSDT"].action, "BUY")
