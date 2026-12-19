@@ -68,7 +68,7 @@ class TestRulesUnchanged(unittest.TestCase):
     def test_risk_and_decision_numbers(self):
         self.assertEqual(config.RISK["risk_per_trade_pct"], 0.005)
         self.assertEqual(config.RISK["max_position_pct"], 0.12)
-        self.assertEqual(config.RISK["max_exposure_pct"], 1.00)
+        self.assertEqual(config.RISK["max_exposure_pct"], 0.85)  # 19 ديسمبر: رقم واحد مع الحارس
         self.assertEqual(config.MARKET_LIMITS["egx"]["max_exposure_pct"], 0.40)
         self.assertEqual(config.DISCIPLINE["max_new_positions_per_day"], 15)
         self.assertEqual(config.DECISION["min_net_score"], 0.20)
@@ -84,7 +84,10 @@ class TestExposureCapBinds(unittest.TestCase):
         state = broker.new_state("2026-12-04")
         cap = config.MARKETS["crypto"]["capital"] * config.RISK["max_exposure_pct"]
         per_trade = config.MARKETS["crypto"]["capital"] * config.RISK["max_position_pct"]
-        self.assertLessEqual(per_trade * len(CRYPTO), cap * 12)  # 100 صفقة × 12% = 12 أضعاف السقف
+        # 19 ديسمبر 2026: السقف بقى 85% بدل 100%، فالرقم الثابت «12 ضعف» بقى قديم.
+        # المعنى المحفوظ: مجموع الحد الأقصى لكل الأسماء أكبر بكثير من السقف، فالسقف
+        # (لا عدد الأسماء) هو القيد الفعلي.
+        self.assertGreater(per_trade * len(CRYPTO), cap)
         self.assertGreater(len(CRYPTO), int(cap / per_trade))    # أي أن السقف هو القيد الفعلي
         self.assertTrue(hasattr(advisors, "risk_verdict"))
 

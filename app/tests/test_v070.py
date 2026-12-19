@@ -311,7 +311,7 @@ class TestDailyCap(unittest.TestCase):
 class TestV072Limits(unittest.TestCase):
     def test_new_limits(self):
         from tb import config, data
-        self.assertEqual(config.RISK["max_exposure_pct"], 1.0)
+        self.assertEqual(config.RISK["max_exposure_pct"], 0.85)  # 19 ديسمبر 2026: رقم واحد مع الحارس
         self.assertEqual(config.RISK["max_position_pct"], 0.12)
         self.assertEqual(config.DECISION["min_net_score"], 0.20)
         self.assertEqual(config.DECISION["min_agreement"], 0.51)  # 7 Dec: a 50/50 split is not a signal
