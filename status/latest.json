@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "16:00",
+ "cycle": "daily",
+ "slot": "17:07",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-19T16:05:00.107648Z",
+ "run_at_utc": "2026-12-19T17:19:15.277843Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,38 +16,60 @@
   "closed": 0,
   "equity": {
    "EGP": 99872.78820043417,
-   "USD": 9922.61165607966
+   "USD": 9918.257868066134
   },
   "model_configured": true,
-  "model_calls": 17,
-  "model_errors": 0,
+  "model_calls": 14,
+  "model_errors": 1,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 252,
-   "ok": 252,
-   "failed": 0,
-   "failed_pct": 0.0,
+   "ok": 185,
+   "failed": 67,
+   "failed_pct": 26.6,
    "failed_provider": 0,
-   "failed_no_data": 0,
-   "failed_by_advisor": {},
-   "failed_by_error": [],
-   "silent_reason": {},
-   "error_samples": [],
+   "failed_no_data": 67,
+   "failed_by_advisor": {
+    "crypto_majors": 2,
+    "altcoins": 6,
+    "technical": 8,
+    "fundamental": 8,
+    "macro": 3,
+    "trend": 8,
+    "meanrev": 8,
+    "volatility": 8,
+    "risk_expert": 8,
+    "skeptic": 8
+   },
+   "failed_by_error": [
+    [
+     "بيانات غير كافية",
+     67
+    ]
+   ],
+   "silent_reason": {
+    "crypto_majors": "بيانات غير كافية"
+   },
+   "error_samples": [
+    "بيانات غير كافية"
+   ],
    "advisors": 13,
-   "advisors_silent": [],
-   "symbols_voted": 41,
+   "advisors_silent": [
+    "crypto_majors"
+   ],
+   "symbols_voted": 33,
    "min_opinions": 1,
-   "median_opinions": 6,
+   "median_opinions": 3,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "EAST.CA": 2,
     "XLMUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -57,40 +79,32 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 5,
-    "HYPEUSDT": 6,
+    "WLFIUSDT": 5,
     "DOGEUSDT": 6,
     "ETCUSDT": 6,
-    "NEARUSDT": 6,
     "STRKUSDT": 6,
     "ENAUSDT": 6,
-    "UNIUSDT": 6,
-    "BNBUSDT": 6,
     "FILUSDT": 6,
     "LTCUSDT": 6,
-    "WLFIUSDT": 6,
     "TRUMPUSDT": 6,
     "ARBUSDT": 6,
     "WLDUSDT": 6,
     "ALGOUSDT": 6,
-    "AVAXUSDT": 6,
     "HBARUSDT": 6,
     "LIGHTERUSDT": 6,
     "SUIUSDT": 6,
-    "BTCUSDT": 7,
-    "ETHUSDT": 7,
-    "SOLUSDT": 7,
     "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "EAST.CA": 2,
     "XLMUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -100,32 +114,26 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 5,
-    "HYPEUSDT": 6,
+    "WLFIUSDT": 5,
     "DOGEUSDT": 6,
     "ETCUSDT": 6,
-    "NEARUSDT": 6,
     "STRKUSDT": 6,
     "ENAUSDT": 6,
-    "UNIUSDT": 6,
-    "BNBUSDT": 6,
     "FILUSDT": 6,
     "LTCUSDT": 6,
-    "WLFIUSDT": 6,
     "TRUMPUSDT": 6,
     "ARBUSDT": 6,
     "WLDUSDT": 6,
     "ALGOUSDT": 6,
-    "AVAXUSDT": 6,
     "HBARUSDT": 6,
     "LIGHTERUSDT": 6,
     "SUIUSDT": 6,
-    "BTCUSDT": 7,
-    "ETHUSDT": 7,
-    "SOLUSDT": 7,
     "XRPUSDT": 7
    },
-   "advisors_all_neutral": [],
-   "reduced_panel": false
+   "advisors_all_neutral": [
+    "crypto_majors"
+   ],
+   "reduced_panel": true
   },
   "closed_total": 101,
   "win_rate": 0.485,
@@ -141,46 +149,45 @@
    "enabled": true,
    "calls": 0,
    "failed": 0,
-   "scored": 116,
-   "would_change": 4,
+   "scored": 103,
+   "would_change": 3,
    "changed_symbols": [
-    "ETHUSDT",
-    "HBARUSDT",
+    "JUFO.CA",
     "LTCUSDT",
-    "OCDI.CA"
+    "TMGH.CA"
    ],
    "distribution": {
     "min": -0.45,
-    "p25": -0.079,
+    "p25": -0.11,
     "median": 0.0,
-    "p75": 0.097,
-    "max": 0.604,
-    "mean_abs": 0.181
+    "p75": 0.036,
+    "max": 0.57,
+    "mean_abs": 0.186
    },
    "thresholds": {
     "0.20": {
-     "pass": 44,
-     "change": 3
+     "pass": 41,
+     "change": 2
     },
     "0.15": {
-     "pass": 49,
-     "change": 4
+     "pass": 43,
+     "change": 3
     },
     "0.12": {
-     "pass": 54,
-     "change": 4
+     "pass": 48,
+     "change": 3
     },
     "0.10": {
-     "pass": 56,
-     "change": 4
+     "pass": 51,
+     "change": 3
     },
     "0.08": {
-     "pass": 59,
-     "change": 4
+     "pass": 55,
+     "change": 3
     },
     "0.06": {
-     "pass": 64,
-     "change": 4
+     "pass": 58,
+     "change": 3
     }
    }
   }
