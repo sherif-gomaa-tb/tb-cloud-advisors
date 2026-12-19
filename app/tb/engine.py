@@ -668,6 +668,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     # 4.5) ساعات السوق الحقيقية: لا قرار تنفيذي على سوق خارج نافذته
     now_local = _local_now(now)
     cycle_markets = config.CYCLE_MARKETS.get(cycle, tuple(config.MARKETS))
+    # 19 ديسمبر 2026: الكتاب العالمي يشارك في دورات النهار لما الفلاج يفتح، ونافذة
+    # جلسته (SESSIONS["global"]) هي اللي تقرر قرار أو تأجيل. مقفول افتراضياً.
+    if getattr(config, "GLOBAL_US_SESSION", False) and cycle in ("intraday", "midday") \
+            and "global" not in cycle_markets:
+        cycle_markets = tuple(cycle_markets) + ("global",)
     windows = {}
     market_open = {}
     for name in config.MARKETS:
