@@ -32,6 +32,62 @@ def _pct(value):
     return "%.1f%%" % (value * 100)
 
 
+def _win_lines(summ):
+    """سطور نسبة الفوز: ثلاثة أرقام مفصولة، ولا رقم مدموج وحده أبداً.
+
+    19 ديسمبر 2026: الرقم المدموج (49%) كان يخفي أن النظام نفسه عند 25.4%،
+    لأن الإغلاق البشري (97% على 33 صفقة) كان محسوباً معه في نفس النسبة.
+    """
+    def part(label, rate, wins, closed, pnl):
+        return "%s: %s (%d/%d، صافي %s)" % (
+            label, _pct(rate) if rate is not None else "—", wins, closed, _fmt(pnl))
+
+    return ["- نسبة الفوز — " + " | ".join([
+        part("النظام وحده", summ["win_rate_system"], summ["wins_system"],
+             summ["closed_system"], summ["pnl_system"]),
+        part("الإغلاق البشري وحده", summ["win_rate_human"], summ["wins_human"],
+             summ["closed_human"], summ["pnl_human"]),
+        part("الاثنان معاً", summ["win_rate"], summ["wins_system"] + summ["wins_human"],
+             summ["closed_trades"], summ["pnl_system"] + summ["pnl_human"]),
+    ])]
+
+
+def _floor_lines(state):
+    """الأرضية وسقف التعرض: رقم واحد لكل منهما، بأسماء صريحة.
+
+    19 ديسمبر 2026: كان في ثلاثة تعاريف متعارضة للأرضية (8% من رأس المال،
+    85% من أساس 6 ديسمبر، وسقف تعرض 40/100/85). هنا تُعرض مرة واحدة: أرضية
+    الحقوق هي الأرضية، وقفل الحارس طبقة تانية تحتها بمسافة، وسقف التعرض واحد.
+    """
+    from . import guard
+    floor_pct = config.DISCIPLINE["halt_drawdown_pct"]
+    lines = ["## الأرضية وسقف التعرض (رقم واحد لكل منهما)", ""]
+    lines.append("> أرضية الحقوق = %.0f%% تحت رأس مال كل كتاب، وهي وحدها التي توقف الدخول. "
+                 "قفل الحارس طبقة تانية تحتها بمسافة، لا أرضية بديلة. سقف التعرض واحد لكل الكتب."
+                 % (floor_pct * 100))
+    lines.append("")
+    lines.append("| الكتاب | رأس المال | أرضية الحقوق (%.0f%% تحت) | قفل الحارس (طبقة تانية) | المسافة بينهما |"
+                 % (floor_pct * 100))
+    lines.append("| --- | --- | --- | --- | --- |")
+    for market, spec in sorted(config.MARKETS.items(), key=lambda kv: 0 if kv[0] == "crypto" else 1):
+        capital = float(spec["capital"])
+        floor = capital * (1 - floor_pct)
+        latch = float(guard.LATCH_LEVEL.get(market) or 0.0)
+        lines.append("| %s | %s %s | %s %s | %s %s | %s %s |" % (
+            spec["name_ar"], _fmt(capital), spec["currency"],
+            _fmt(floor), spec["currency"], _fmt(latch), spec["currency"],
+            _fmt(floor - latch), spec["currency"]))
+    lines.append("")
+    cap = guard.EXPOSURE_CAP * 100
+    override = (config.MARKET_LIMITS.get("egx") or {}).get("max_exposure_pct")
+    cap_text = "سقف التعرض: %.0f%% من رأس مال كل كتاب" % cap
+    if override is not None:
+        cap_text += " (والمصري بحد أضيق مقصود %.0f%%)" % (override * 100)
+    lines.append("- " + cap_text + ".")
+    lines.append("")
+    return lines
+
+
 def _decision_rows(decisions, limit=25):
     """يختار صفوف جدول القرارات: المنفَّذة أولاً ثم أعلى الانتظار درجة، ويعيد (الصفوف، عدد المخفي)."""
     acted = [d for d in decisions if d.action in ("BUY", "SELL")]
@@ -379,6 +435,8 @@ def build_markdown(result):
             _fmt(equity), spec["currency"]))
     lines.append("")
 
+    lines.extend(_floor_lines(state))
+
     lines.extend(_scoreboard_lines(state, result["date"]))
     lines.extend(_positioning_lines(snapshot))
     lines.extend(_arbitrage_lines())
@@ -461,11 +519,11 @@ def build_markdown(result):
     summ = _l.summary(state)
     lines.append("## سجل الأخطاء والدروس (قواعد حتمية، ليس تعلماً بنموذج)")
     lines.append("")
-    lines.append("- صفقات مغلقة: %d | نسبة الربح: %s | متوسط R: %s | أخطاء مسجلة: %d | دروس نشطة: %d" % (
+    lines.append("- صفقات مغلقة: %d | متوسط R: %s | أخطاء مسجلة: %d | دروس نشطة: %d" % (
         summ["closed_trades"],
-        _pct(summ["win_rate"]) if summ["win_rate"] is not None else "—",
         summ["avg_r"] if summ["avg_r"] is not None else "—",
         summ["mistakes_logged"], summ["active_lessons"]))
+    lines.extend(_win_lines(summ))
     for lesson in state.get("lessons", [])[-5:]:
         lines.append("- درس: منع %s (%s) حتى %s. السبب: %s" % (lesson["symbol"], lesson["side"], lesson["until"], lesson["reason"]))
     gate = (state.get("candidate_log") or [None])[-1]

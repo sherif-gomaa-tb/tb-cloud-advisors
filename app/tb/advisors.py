@@ -333,14 +333,27 @@ def risk_verdict(snapshot, state, market, symbol, market_equity, cash, extra_exp
     else:
         notes.append("وقف الخسارة %.1f%% افتراضي لعدم كفاية البيانات." % (stop_pct * 100))
 
-    exposure = sum(p.get("notional", 0.0) for p in state.get("positions", []) if p["market"] == market)
-    exposure += float(extra_exposure or 0.0)   # صفقات أُقرّت في نفس الدورة ولم تُنفّذ بعد
+    held = sum(p.get("notional", 0.0) for p in state.get("positions", []) if p["market"] == market)
+    reserved = float(extra_exposure or 0.0)   # قرارات أُقرّت في نفس الدورة ولم تُنفّذ بعد
+    exposure = held + reserved
     cap_pct = (config.MARKET_LIMITS.get(market) or {}).get(
         "max_exposure_pct", config.RISK["max_exposure_pct"])
     exposure_after_cap = market_equity * cap_pct
     room = max(0.0, exposure_after_cap - exposure)
     if room <= 0:
-        return RiskVerdict(False, 0.0, stop_pct, notes + ["التعرض الإجمالي وصل الحد الأقصى."])
+        # 19 ديسمبر 2026: الرسالة القديمة كانت تقول «التعرض الإجمالي وصل الحد الأقصى»
+        # والتعرض الحقيقي 11.9% من سقف 40%، لأن المساحة كانت محجوزة لقرارات أُقرّت
+        # في نفس الدورة وتأجلت (سوق مقفول) فلم تُنفّذ. الرسالة الآن تقول السبب الحقيقي.
+        book = config.MARKETS.get(market, {}).get("name_ar", market)
+        if reserved > 0:
+            return RiskVerdict(False, 0.0, stop_pct, notes + [
+                "لا مساحة تعرض في %s: المنفّذ %.1f%% من سقف %.0f%%, و%.1f%% محجوزة لقرارات "
+                "أُقرّت في هذه الدورة ولم تُنفّذ بعد." % (
+                    book, held / market_equity * 100 if market_equity else 0.0, cap_pct * 100,
+                    reserved / market_equity * 100 if market_equity else 0.0)])
+        return RiskVerdict(False, 0.0, stop_pct, notes + [
+            "لا مساحة تعرض في %s: التعرض المنفّذ %.1f%% بلغ سقف %.0f%%." % (
+                book, held / market_equity * 100 if market_equity else 0.0, cap_pct * 100)])
 
     # سقف المخاطرة لكل صفقة: خاص بالسوق إن وُجد في MARKET_LIMITS، وإلا الافتراضي العام.
     risk_pct = (config.MARKET_LIMITS.get(market) or {}).get(
@@ -377,8 +390,12 @@ def discipline_verdict(state, symbol, today, market=None):
         start = state.get("start_capital", {}).get(name)
         current = state.get("markets", {}).get(name, {}).get("equity")
         if start and current and current < start * (1 - config.DISCIPLINE["halt_drawdown_pct"]):
-            return DisciplineVerdict(False, ["التراجع في %s تجاوز %.0f%%؛ إيقاف الصفقات الجديدة فيه." % (
-                config.MARKETS[name]["name_ar"], config.DISCIPLINE["halt_drawdown_pct"] * 100)])
+            floor = start * (1 - config.DISCIPLINE["halt_drawdown_pct"])
+            return DisciplineVerdict(False, [
+                "%s بلغ أرضية الحقوق (%.0f%% تحت رأس المال): الرصيد %.2f والأرضية %.2f؛ "
+                "إيقاف الصفقات الجديدة فيه." % (
+                    config.MARKETS[name]["name_ar"], config.DISCIPLINE["halt_drawdown_pct"] * 100,
+                    current, floor)])
     notes.append("لا موانع سلوكية اليوم.")
     return DisciplineVerdict(True, notes)
 

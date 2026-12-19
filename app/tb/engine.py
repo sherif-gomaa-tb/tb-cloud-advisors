@@ -761,7 +761,9 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "executed": executed,
         "closed": closed_today,
         "equity_by_currency": by_currency,
-        "equity_total": by_currency.get("EGP", 0.0) + by_currency.get("USD", 0.0),
+        # 19 ديسمبر 2026: كان اسمه equity_total ويجمع الجنيه بالدولار. الاسم الآن
+        # يقول إنه مجموع مختلط لا يُعرض؛ أي عرض يستخدم equity_by_currency.
+        "mixed_total_do_not_display": by_currency.get("EGP", 0.0) + by_currency.get("USD", 0.0),
         "model_status": model_status,
         "entry_gate": entry_gate,
         "windows": windows,
