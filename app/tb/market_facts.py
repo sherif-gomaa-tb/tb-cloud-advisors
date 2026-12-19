@@ -127,39 +127,71 @@ def _pct(value):
     return "%+.2f%%" % (float(value) * 100.0)
 
 
-def render(facts, symbol, advisor_id=None):
+# 19 ديسمبر 2026 (المرحلة 4 (أ)): الخبير الفني والأساسي والمخاطر كانوا بياخدوا
+# نفس النص بالحرف — الدالة كانت بتاخد advisor_id ومش بتستخدمه. الآن كل واحد ياخد
+# البلوك اللي يخص مهمته، والغياب مكتوب «غير متاح» لا يُخترع.
+ADVISOR_SECTIONS = {
+    "egx_global_technical": ("price", "technical", "volume"),
+    "egx_global_fundamental": ("price", "fundamentals", "macro"),
+    "egx_global_risk": ("price", "risk"),
+}
+
+
+def render(facts, symbol, advisor_id=None, specific=False):
     """نص أرقام رمز واحد للخبير. لا يخترع شيئاً: كل سطر إما رقم محسوب أو «غير متاح»."""
     row = (facts or {}).get("symbols", {}).get(symbol)
     if not row:
         return None
     market_ar = "مصري" if row["market"] == "egx" else "عالمي"
-    lines = ["الرمز: %s (%s) — السعر %s، تغير اليوم %s، مصدر السعر %s بتاريخ %s" % (
+    sections = {}
+    sections["price"] = "الرمز: %s (%s) — السعر %s، تغير اليوم %s، مصدر السعر %s بتاريخ %s" % (
         symbol, market_ar, _num(row.get("price"), 2), _pct(row.get("change_pct")),
-        row.get("price_src") or "غير متاح", row.get("price_date") or "غير متاح")]
+        row.get("price_src") or "غير متاح", row.get("price_date") or "غير متاح")
     if row["history_days"] >= 20:
-        lines.append("الفني: متوسط 20 %s، متوسط 50 %s، RSI14 %s، ATR%% %s، تغير 5 أيام %s، تغير 20 يوماً %s، أيام التاريخ %d" % (
+        sections["technical"] = ("الفني: متوسط 20 %s، متوسط 50 %s، RSI14 %s، ATR%% %s، تغير 5 أيام %s، تغير 20 يوماً %s، أيام التاريخ %d" % (
             _num(row.get("sma20")), _num(row.get("sma50")), _num(row.get("rsi14"), 1),
             _num(row.get("atr_pct"), 2), _pct(row.get("chg_5d")), _pct(row.get("chg_20d")),
             row["history_days"]))
     else:
-        lines.append("الفني: التاريخ المتاح %d يوماً فقط (أقل من 20) — المؤشرات غير متاحة." % row["history_days"])
+        sections["technical"] = "الفني: التاريخ المتاح %d يوماً فقط (أقل من 20) — المؤشرات غير متاحة." % row["history_days"]
     if row["market"] == "egx":
-        lines.append("الأساسيات: مكرر الربح %s، ربحية السهم %s، الإيرادات %s، العائد على حقوق الملكية %s%%, دين/حقوق %s، القطاع %s، القيمة السوقية %s، حجم التداول %s، متوسط 10 أيام %s" % (
+        sections["volume"] = "الحجم: حجم التداول %s، متوسط 10 أيام %s." % (
+            _big(row.get("volume")), _big(row.get("avg_volume_10d")))
+        text = ("الأساسيات: مكرر الربح %s، ربحية السهم %s، الإيرادات %s، العائد على حقوق الملكية %s%%, دين/حقوق %s، القطاع %s، القيمة السوقية %s، حجم التداول %s، متوسط 10 أيام %s" % (
             _num(row.get("pe")), _num(row.get("eps")), _big(row.get("revenue")),
             _num(row.get("roe"), 1), _num(row.get("debt_to_equity")),
             row.get("sector") or "غير متاح", _big(row.get("market_cap")),
             _big(row.get("volume")), _big(row.get("avg_volume_10d"))))
         if not row.get("fundamentals_available"):
-            lines.append("تنبيه: المصدر رجع فراغاً لأرقام هذا السهم. إن لم تجد ما يكفي، قل محايد بدرجة صفر ولا تخترع رقماً.")
-    lines.append("المركز الحالي: %.1f%% من الكتاب (%d مركز)." % (
-        row.get("position_weight", 0.0) * 100.0, row.get("position_count", 0)))
+            text += "\nتنبيه: المصدر رجع فراغاً لأرقام هذا السهم. إن لم تجد ما يكفي، قل محايد بدرجة صفر ولا تخترع رقماً."
+        sections["fundamentals"] = text
+    sections["position"] = "المركز الحالي: %.1f%% من الكتاب (%d مركز)." % (
+        row.get("position_weight", 0.0) * 100.0, row.get("position_count", 0))
+    sections["risk"] = "المخاطرة: ATR%% %s، وزن المركز %s من الكتاب (%d مركز)." % (
+        _num(row.get("atr_pct"), 2), _pct(row.get("position_weight")), row.get("position_count", 0))
     if row["market"] == "global":
         macro = (facts or {}).get("macro") or {}
         dxy = macro.get("dxy") or {}
         ten = macro.get("us10y") or {}
-        lines.append("الماكرو: الدولار %s (%s اليوم)، عائد السند الأمريكي 10 سنوات %s (%s اليوم)." % (
+        sections["macro"] = "الماكرو: الدولار %s (%s اليوم)، عائد السند الأمريكي 10 سنوات %s (%s اليوم)." % (
             _num(dxy.get("level"), 3), _pct(dxy.get("change_pct")),
-            _num(ten.get("level"), 3), _pct(ten.get("change_pct"))))
+            _num(ten.get("level"), 3), _pct(ten.get("change_pct")))
         if not dxy and not ten:
-            lines.append("الماكرو: غير متاح الآن — التزم بالحياد بدرجة صفر ولا تخترع رقماً.")
+            sections["macro"] += "\nالماكرو: غير متاح الآن — التزم بالحياد بدرجة صفر ولا تخترع رقماً."
+
+    if specific and advisor_id in ADVISOR_SECTIONS:
+        wanted = ADVISOR_SECTIONS[advisor_id]
+        lines = [sections[key] for key in wanted if key in sections]
+        if advisor_id == "egx_global_fundamental" and row["market"] == "egx" and "volume" in sections:
+            lines.append(sections["volume"])
+        if advisor_id == "egx_global_risk":
+            lines.append(sections["position"])
+        return "\n".join(lines)
+
+    lines = [sections["price"], sections["technical"]]
+    if "fundamentals" in sections:
+        lines.append(sections["fundamentals"])
+    lines.append(sections["position"])
+    if "macro" in sections:
+        lines.append(sections["macro"])
     return "\n".join(lines)

@@ -103,7 +103,13 @@ def coinbase_daily(symbol, days=60):
     out = []
     for row in reversed(rows):
         ts = datetime.fromtimestamp(row[0], tz=timezone.utc)
-        out.append({"date": ts.date().isoformat(), "close": float(row[4])})
+        # 19 ديسمبر 2026 (المرحلة 4 (أ)): الحجم كان بيتسقط (row[5]) فماكانش يوصل
+        # لأي خبير، وCHECKLIST كان بيقول لكل خبير «الحجم غير متاح». نفس النداء، صفر تكلفة.
+        try:
+            volume = float(row[5])
+        except (IndexError, TypeError, ValueError):
+            volume = None
+        out.append({"date": ts.date().isoformat(), "close": float(row[4]), "volume": volume})
     return out[-days:]
 
 
