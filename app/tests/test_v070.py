@@ -258,6 +258,28 @@ class TestMiddayCycle(TempDirs):
         # سجل حقوق الملكية: نقطة واحدة لليوم (الدورة الكاملة فقط)
         self.assertEqual(len([r for r in state.get("equity_history", []) if r["date"] == today]), 1)
 
+    def test_the_daily_row_is_replaced_when_the_daily_runs_twice(self):
+        """20 ديسمبر 2026: إطلاق كامل مبكر (07:00) ثم المسائية (17:07) — سطر واحد لليوم.
+
+        سطر 18 ديسمبر في الإنتاج أُطلق 07:00 قبل الافتتاح وسجّل قيمة 17 ديسمبر،
+        ودورة 17:07 اتخطّت بعده، فسطر الحقوق اليومي ما تقدّمش. الاختبار ده يثبّت
+        إن المسائية بتشتغل وإن سطر اليوم بيتستبدل بدل ما يتكرر.
+        """
+        today = "2026-12-02"
+        state = make_state(today)
+        snap = self.snapshot(today)
+        early = engine.run_day(snap, today=today, state=state, mode="live", save=False,
+                               cycle="full", slot="07:00")
+        self.assertFalse(early["skipped"])
+        reference = state["pre_day"][today]
+        evening = engine.run_day(snap, today=today, state=state, mode="live", save=False,
+                                 cycle="full", slot="17:07")
+        self.assertFalse(evening["skipped"])
+        self.assertEqual(len([r for r in state["equity_history"] if r["date"] == today]), 1)
+        self.assertEqual(len([d for d in state["days"] if d["date"] == today]), 1)
+        # مرجع «ما قبل اليوم» يفضل بداية اليوم مش حالة 07:00
+        self.assertIs(state["pre_day"][today], reference)
+
     def test_midday_does_not_touch_pre_day(self):
         today = "2026-12-02"
         state = make_state(today)

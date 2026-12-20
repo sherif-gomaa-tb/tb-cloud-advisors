@@ -39,6 +39,10 @@ if cycle == "intraday":
     args += ["--slot", slot or "intraday"]
 if cycle == "daily" and (dry or os.environ.get("FORCE") == "true"):
     args += ["--force"]
+# 20 ديسمبر 2026: الدورة الكاملة المنطلقة من المراقب بخطوة زمنية (07:00 مثلاً)
+# تسجل خانتها، وإلا مفيش حاجة تفرّقها عن دورة 17:07 المسائية.
+if cycle == "daily" and slot:
+    args += ["--slot", slot]
 p = subprocess.run(args, cwd="app", capture_output=True, text=True, encoding="utf-8")
 out = p.stdout + p.stderr
 print(out[-3000:])

@@ -319,7 +319,10 @@ def cmd_chat(args):
 
 def cmd_daily(args):
     today = args.date or date.today().isoformat()
-    duplicate = _duplicate_cycle("live", today, "full", None, args.force)
+    # 20 ديسمبر 2026: خانة الإطلاق تُمرَّر للدورة الكاملة كمان، فالسجل يعرف إنها
+    # أُطلقت 07:00 مثلاً، وما تتخطاش الدورة المسائية 17:07 بعدها.
+    slot = (getattr(args, "slot", None) or "").strip() or None
+    duplicate = _duplicate_cycle("live", today, "full", slot, args.force)
     if duplicate:
         _print_duplicate(duplicate)
         return 0
@@ -338,7 +341,8 @@ def cmd_daily(args):
         pass
     with state_mod.lock("live"):
         result = engine.run_day(snapshot, today=args.date or date.today().isoformat(),
-                                mode="live", force=args.force, client=client, usd_egp=usd_egp)
+                                mode="live", force=args.force, client=client, usd_egp=usd_egp,
+                                slot=slot)
     _print_summary(result)
     return 0
 
@@ -470,6 +474,8 @@ def main(argv=None):
 
     daily = sub.add_parser("daily", help="دورة يوم واحد ببيانات حية")
     daily.add_argument("--date", help="تاريخ الدورة بصيغة YYYY-MM-DD")
+    daily.add_argument("--slot", default=None,
+                       help="الخانة الزمنية اللي أُطلقت بيها الدورة (اختياري)، مثل 17:07")
     daily.add_argument("--force", action="store_true", help="إعادة تشغيل نفس اليوم رغم أنه نُفذ")
     daily.set_defaults(func=cmd_daily)
 
