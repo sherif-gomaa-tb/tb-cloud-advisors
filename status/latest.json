@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "16:00",
+ "cycle": "daily",
+ "slot": "17:07",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-20T16:04:08.032883Z",
+ "run_at_utc": "2026-12-20T17:17:36.697280Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,11 +16,11 @@
   "closed": 0,
   "equity": {
    "EGP": 100048.97580606447,
-   "USD": 9920.122336330525
+   "USD": 9921.109466779733
   },
   "model_configured": true,
-  "model_calls": 19,
-  "model_errors": 2,
+  "model_calls": 15,
+  "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 252,
@@ -42,11 +42,11 @@
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
-    "EAST.CA": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
+    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -55,29 +55,29 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "DOGEUSDT": 4,
+    "XLMUSDT": 4,
+    "HYPEUSDT": 5,
     "PEPEUSDT": 5,
-    "STRKUSDT": 5,
-    "ENAUSDT": 5,
     "BNBUSDT": 5,
-    "XLMUSDT": 5,
     "TRUMPUSDT": 5,
-    "WLDUSDT": 5,
-    "ALGOUSDT": 5,
-    "HBARUSDT": 5,
-    "LIGHTERUSDT": 5,
     "SUIUSDT": 5,
     "SOLUSDT": 6,
-    "HYPEUSDT": 6,
-    "DOGEUSDT": 6,
     "XRPUSDT": 6,
     "ETCUSDT": 6,
     "NEARUSDT": 6,
+    "STRKUSDT": 6,
+    "ENAUSDT": 6,
     "UNIUSDT": 6,
     "FILUSDT": 6,
     "LTCUSDT": 6,
     "WLFIUSDT": 6,
     "ARBUSDT": 6,
+    "WLDUSDT": 6,
+    "ALGOUSDT": 6,
     "AVAXUSDT": 6,
+    "HBARUSDT": 6,
+    "LIGHTERUSDT": 6,
     "BTCUSDT": 7,
     "ETHUSDT": 7
    },
@@ -85,11 +85,11 @@
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
-    "EAST.CA": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
+    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -98,29 +98,29 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "DOGEUSDT": 4,
+    "XLMUSDT": 4,
+    "HYPEUSDT": 5,
     "PEPEUSDT": 5,
-    "STRKUSDT": 5,
-    "ENAUSDT": 5,
     "BNBUSDT": 5,
-    "XLMUSDT": 5,
     "TRUMPUSDT": 5,
-    "WLDUSDT": 5,
-    "ALGOUSDT": 5,
-    "HBARUSDT": 5,
-    "LIGHTERUSDT": 5,
     "SUIUSDT": 5,
     "SOLUSDT": 6,
-    "HYPEUSDT": 6,
-    "DOGEUSDT": 6,
     "XRPUSDT": 6,
     "ETCUSDT": 6,
     "NEARUSDT": 6,
+    "STRKUSDT": 6,
+    "ENAUSDT": 6,
     "UNIUSDT": 6,
     "FILUSDT": 6,
     "LTCUSDT": 6,
     "WLFIUSDT": 6,
     "ARBUSDT": 6,
+    "WLDUSDT": 6,
+    "ALGOUSDT": 6,
     "AVAXUSDT": 6,
+    "HBARUSDT": 6,
+    "LIGHTERUSDT": 6,
     "BTCUSDT": 7,
     "ETHUSDT": 7
    },
@@ -146,35 +146,35 @@
    "changed_symbols": [],
    "distribution": {
     "min": -0.45,
-    "p25": -0.069,
+    "p25": -0.059,
     "median": 0.0,
-    "p75": 0.249,
+    "p75": 0.145,
     "max": 0.45,
-    "mean_abs": 0.18
+    "mean_abs": 0.186
    },
    "thresholds": {
     "0.20": {
-     "pass": 44,
+     "pass": 45,
      "change": 0
     },
     "0.15": {
-     "pass": 46,
-     "change": 0
-    },
-    "0.12": {
      "pass": 50,
      "change": 0
     },
-    "0.10": {
+    "0.12": {
      "pass": 55,
      "change": 0
     },
-    "0.08": {
+    "0.10": {
      "pass": 58,
      "change": 0
     },
+    "0.08": {
+     "pass": 61,
+     "change": 0
+    },
     "0.06": {
-     "pass": 64,
+     "pass": 65,
      "change": 0
     }
    }
