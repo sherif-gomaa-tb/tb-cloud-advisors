@@ -293,21 +293,57 @@ def _shadow_lines(state, result):
     return lines
 
 
+def _mark_stamp(value):
+    """وقت علامات الأسعار بشكل مقروء (UTC). لا شيء لو مش مسجل."""
+    text = str(value or "").strip()
+    if len(text) < 16:
+        return None
+    return text[:16].replace("T", " ")
+
+
+def _value_now_lines(view):
+    """سطر "القيمة الآن" من markets مع وقت العلامة، وسطر آخر نقطة في السجل اليومي.
+
+    20 ديسمبر 2026: equity_history سجل يومي (نقطة لكل يوم). رقم "الآن" يُقرأ من
+    رصيد الكتب في markets، وهو اللي الدورة والمراقب بيحدّثوه كل تِك.
+    """
+    live = view.get("current_by_currency") or {}
+    stamp = _mark_stamp(view.get("as_of"))
+    lines = []
+    if live:
+        parts = " + ".join("%s %s" % (_fmt(live[code]), name)
+                           for code, name in (("EGP", "جنيه"), ("USD", "دولار")) if code in live)
+        if view.get("current") is not None:
+            lines.append("- القيمة الورقية الآن: %s جنيه مدمجة (%s، بسعر صرف مرجعي %.2f للدولار، للعرض فقط)."
+                         % (_fmt(view["current"]), parts, view["usd_egp"]))
+        else:
+            lines.append("- القيمة الورقية الآن: %s." % parts)
+        lines.append("- الرقم ده من رصيد الكتب في markets مع آخر علامة أسعار %s (UTC)، مش من آخر سطر في السجل اليومي."
+                     % (stamp or "بلا وقت مسجل"))
+    last = view.get("last_row") or {}
+    if last.get("date"):
+        daily = last.get("by_currency") or {}
+        lines.append("- آخر نقطة في السجل اليومي (خط الأيام): %s، %s جنيه + %s دولار." % (
+            last["date"], _fmt(daily.get("EGP")), _fmt(daily.get("USD"))))
+    return lines
+
+
 def _scoreboard_lines(state, today):
     board = state.get("scoreboard") or {}
-    view = scoreboard.build(state, today, board.get("usd_egp"))
+    # 20 ديسمبر 2026: "الآن" من markets (اللي بتتحدث كل تِك)، والسجل اليومي للخط بس.
+    view = scoreboard.build(state, today, board.get("usd_egp"),
+                            live=scoreboard.live_totals(state))
+    now_lines = _value_now_lines(view)
     lines = ["## لوحة النتائج (ورقية، مقارنة بهدف)", ""]
     if not view["has_rate"]:
-        lines.append("سعر صرف الدولار المرجعي غير متاح اليوم، فالمقارنة المعروضة بالجنيه فقط وبلا دمج للمحفظتين.")
-        egp = None
-        for row in state.get("equity_history") or []:
-            egp = row.get("by_currency", {}).get("EGP", egp)
+        lines.append("سعر صرف الدولار المرجعي غير متاح اليوم، فالمقارنة بالهدف معروضة بالجنيه فقط وبلا دمج للمحفظتين.")
         lines.append("- رأس المال الورقي الابتدائي بالجنيه: %s جنيه." % _fmt(view["by_currency"]["EGP"]))
+        lines.extend(now_lines)
         lines.append("")
         return lines
     lines.append("- بدأ العد: %s (منذ %d يوماً). رأس المال الورقي الابتدائي المدمج: %s جنيه (بسعر صرف مرجعي %.2f للدولار، للعرض فقط)." % (
         view["start_date"], view["elapsed_days"], _fmt(view["start"]), view["usd_egp"]))
-    lines.append("- القيمة الورقية الآن: %s جنيه." % _fmt(view["current"]))
+    lines.extend(now_lines)
     if view["target_now"] is not None:
         relation = "أعلى من المسار المستهدف" if view["on_track"] else "دون المسار المستهدف"
         lines.append("- مسار هدف 10%% شهرياً عند هذا اليوم: %s جنيه. المحفظة %s." % (_fmt(view["target_now"]), relation))

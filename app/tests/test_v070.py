@@ -8,7 +8,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-from tb import arbitrage, broker, chat, config, data, engine, panel, positioning, scoreboard, strategies, wallets
+from tb import arbitrage, broker, chat, config, data, engine, panel, positioning, report, scoreboard, strategies, wallets
 from tb import state as state_mod
 
 
@@ -66,6 +66,52 @@ class TestScoreboard(TempDirs):
         view = scoreboard.build(state, "2026-12-02", None)
         self.assertFalse(view["has_rate"])
         self.assertIsNone(view["current"])
+
+    def test_now_comes_from_markets_not_the_daily_row(self):
+        """20 ديسمبر 2026: "الآن" من markets مع وقت العلامة، والسجل للخط اليومي."""
+        state = make_state("2026-12-01")
+        state["scoreboard"] = {"start_date": "2026-12-01"}
+        state["markets"]["egx"]["equity"] = 100049.15
+        state["markets"]["crypto"]["equity"] = 3928.20
+        state["markets"]["global"]["equity"] = 5986.93
+        state["marks"] = {"as_of": "2026-12-20T12:17:16+00:00"}
+        state["equity_history"] = [
+            {"date": "2026-12-19", "by_currency": {"EGP": 99872.79, "USD": 9918.26}},
+        ]
+        view = scoreboard.build(state, "2026-12-20", 50.0, live=scoreboard.live_totals(state))
+        self.assertEqual(view["current_source"], "markets")
+        self.assertAlmostEqual(view["current"], 100049.15 + (3928.20 + 5986.93) * 50.0)
+        self.assertEqual(view["as_of"], "2026-12-20T12:17:16+00:00")
+        self.assertEqual(view["last_row"]["date"], "2026-12-19")
+        # من غير live السلوك القديم كما هو: آخر سطر في السجل
+        old = scoreboard.build(state, "2026-12-20", 50.0)
+        self.assertEqual(old["current_source"], "equity_history")
+        self.assertAlmostEqual(old["current"], 99872.79 + 9918.26 * 50.0)
+
+    def test_the_report_line_names_the_mark_time_and_the_daily_point(self):
+        state = make_state("2026-12-01")
+        state["scoreboard"] = {"start_date": "2026-12-01", "usd_egp": 50.0}
+        state["markets"]["egx"]["equity"] = 100049.15
+        state["marks"] = {"as_of": "2026-12-20T12:17:16+00:00"}
+        state["equity_history"] = [
+            {"date": "2026-12-19", "by_currency": {"EGP": 99872.79, "USD": 9918.26}},
+        ]
+        text = "\n".join(report._scoreboard_lines(state, "2026-12-20"))
+        self.assertIn("2026-12-20 12:17", text)
+        self.assertIn("2026-12-19", text)
+        self.assertIn("600,049.15", text)   # 100,049.15 + (10,000 + 10,000) × 50
+
+    def test_without_a_rate_it_still_shows_now_from_markets(self):
+        """20 ديسمبر 2026: الحالة الحقيقية في الإنتاج، مفيش سعر صرف مرجعي،
+        واللوحة كانت تعرض رأس المال بس. دلوقتي تعرض رصيد الكتب الحقيقي."""
+        state = make_state("2026-12-01")
+        state["scoreboard"] = {"start_date": "2026-12-01"}
+        state["markets"]["egx"]["equity"] = 100049.15
+        state["marks"] = {"as_of": "2026-12-20T12:17:16+00:00"}
+        text = "\n".join(report._scoreboard_lines(state, "2026-12-20"))
+        self.assertIn("سعر صرف الدولار المرجعي غير متاح", text)
+        self.assertIn("100,049.15 جنيه", text)
+        self.assertIn("2026-12-20 12:17", text)
 
 
 class TestPositioning(TempDirs):
