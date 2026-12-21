@@ -46,8 +46,29 @@ def _start_capital(usd_egp):
     return None, egp, usd
 
 
-def build(state, today, usd_egp=None):
-    """يعيد قاموساً جاهزاً للعرض في التقرير. usd_egp سعر صرف مرجعي للعرض فقط."""
+def live_totals(state):
+    """حقوق كل عملة من markets، وهي اللي الدورة والمراقب بيحدّثوها كل تِك.
+
+    20 ديسمبر 2026: equity_history سجل يومي (نقطة لكل يوم)، مش رقم اللحظة.
+    "الآن" يُقرأ من markets، وده اللي بيستخدمه التقرير."""
+    totals = {}
+    for market, spec in config.MARKETS.items():
+        book = (state.get("markets") or {}).get(market) or {}
+        try:
+            value = float(book.get("equity"))
+        except (TypeError, ValueError):
+            continue
+        totals[spec["currency"]] = totals.get(spec["currency"], 0.0) + value
+    return totals
+
+
+def build(state, today, usd_egp=None, live=None):
+    """يعيد قاموساً جاهزاً للعرض في التقرير. usd_egp سعر صرف مرجعي للعرض فقط.
+
+    live: حقوق كل عملة الآن (scoreboard.live_totals). لما تُبعت، "القيمة الآن"
+    تُقرأ من markets مع وقت العلامات، وequity_history يفضل للسجل اليومي والذروة
+    وحدها. من غيرها السلوك القديم كما هو (آخر سطر في السجل).
+    """
     board = state.setdefault("scoreboard", {})
     start_date = board.get("start_date")
     if not start_date:
@@ -67,6 +88,14 @@ def build(state, today, usd_egp=None):
             continue
         current = value
         peak = value if peak is None else max(peak, value)
+
+    # 20 ديسمبر 2026: "الآن" من markets مش من آخر سطر في السجل اليومي، فالرقم
+    # على التقرير يبقى اللحظة الحقيقية مش إمبارح لحد ما دورة المساء تكتب سطر اليوم.
+    live_combined = _combined(live, usd_egp) if live else None
+    last = history[-1] if history and isinstance(history[-1], dict) else None
+    if live_combined is not None:
+        current = live_combined
+        peak = live_combined if peak is None else max(peak, live_combined)
 
     elapsed = 0
     start_day = _parse(start_date)
@@ -109,6 +138,13 @@ def build(state, today, usd_egp=None):
         "has_rate": bool(usd_egp),
         "usd_egp": usd_egp,
         "current": current,
+        # 20 ديسمبر 2026: من فين جه رقم "الآن"، ووقت العلامات اللي اتقرأ بيها.
+        "current_source": "markets" if live_combined is not None else "equity_history",
+        "current_by_currency": dict(live) if live else None,
+        "as_of": (state.get("marks") or {}).get("as_of"),
+        "last_row": ({"date": last.get("date"),
+                      "by_currency": last.get("by_currency")}
+                     if last else None),
         "start": start_combined,
         "by_currency": {"EGP": start_egp, "USD": start_usd},
         "target_now": target,

@@ -76,6 +76,21 @@ class TestSlotAlreadyRan(unittest.TestCase):
         self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "19:00"))
         self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "20:30"))
 
+    def test_a_daily_record_dispatched_at_0700_does_not_block_the_evening_daily(self):
+        # 20 ديسمبر 2026: سطر 18 ديسمبر أُطلق 07:00 قبل الافتتاح وسجله dispatch_slot
+        # 07:00، وكان بيمنع دورة 17:07 من الشغل، فسطر الحقوق اليومي وقف على أسعار
+        # اليوم اللي قبله. الخانة المعروفة تغطي نفسها بس.
+        state = {"days": [{"date": self.today, "cycle": "full",
+                           "dispatch_slot": "07:00"}]}
+        self.assertFalse(engine._slot_already_ran(state, self.today, "full", "17:07"))
+        self.assertTrue(engine._slot_already_ran(state, self.today, "full", "07:00"))
+        self.assertFalse(engine._slot_already_ran(state, self.today, "intraday", "17:07"))
+
+    def test_a_daily_record_dispatched_at_1707_still_blocks_a_second_daily(self):
+        state = {"days": [{"date": self.today, "cycle": "full",
+                           "dispatch_slot": "17:07"}]}
+        self.assertTrue(engine._slot_already_ran(state, self.today, "full", "17:07"))
+
     def test_run_day_returns_skipped_instead_of_running(self):
         state = {"days": [{"date": self.today, "cycle": "full"}]}
         result = engine.run_day({}, today=self.today, state=state, save=False,

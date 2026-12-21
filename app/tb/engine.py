@@ -499,8 +499,12 @@ def _slot_already_ran(state, today, cycle, slot):
             # ولا يمسّ ده بقية الخانات: اليومية المُطلقة في 17:07 لا تلغي 19:00 ولا 20:30.
             if not day.get("slot") and (day.get("dispatch_slot") or "") == want:
                 return True
-            # سجلات قديمة بلا خانة: الكاملة هي 17:07 والمنتصف هو 11:11
-            if not day.get("slot") and want in (DAILY_SLOT, MIDDAY_SLOT):
+            # سجلات قديمة بلا خانة: الكاملة هي 17:07 والمنتصف هو 11:11.
+            # 20 ديسمبر 2026: السجل اللي خانة إطلاقه معروفة (dispatch_slot) ما
+            # يغطّيش غير خانته هو. سطر كامل أُطلق 07:00 كان بيغطي 17:07، فالدورة
+            # المسائية تتخطى وسطر الحقوق اليومي يبقى واقف على أسعار ما قبل الافتتاح.
+            if (not day.get("slot") and not (day.get("dispatch_slot") or "")
+                    and want in (DAILY_SLOT, MIDDAY_SLOT)):
                 expected = "full" if want == DAILY_SLOT else "midday"
                 if day.get("cycle") == expected:
                     return True
@@ -560,7 +564,11 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
     # 0.3) نسخة من الحالة قبل أي تعديل، حتى يكون --force آمناً (الدورة الكاملة فقط)
     if cycle == "full":
         pre_day = state.setdefault("pre_day", {})
-        pre_day[today] = copy.deepcopy({key: value for key, value in state.items() if key != "pre_day"})
+        # 20 ديسمبر 2026: مرجع «ما قبل اليوم» يُحفظ مرة واحدة، في أول دورة كاملة
+        # لليوم. لو اشتغلت الكاملة تاني (إطلاق مبكر ثم المسائية) النسخة الأولى
+        # تفضل هي المرجع، و`--force` يرجّع لبداية اليوم مش لمنتصفه.
+        if today not in pre_day:
+            pre_day[today] = copy.deepcopy({key: value for key, value in state.items() if key != "pre_day"})
         # 19 ديسمبر 2026 (قرار Main): نسخة «ما قبل اليوم» تُحفظ لليوم الحالي فقط.
         # القارئ الوحيد هو إعادة تشغيل الدورة الكاملة بـ`--force`، وبيقرأ
         # `pre_day[today]` بالحرف (سطر 549 فوق) — فالأيام الأقدم مالها قارئ،
@@ -798,7 +806,10 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "date": today,
         "mode": mode,
         "cycle": cycle,
-        "slot": slot,
+        # 20 ديسمبر 2026: الدورة الكاملة تفضل بلا خانة في سجلها زي ما كانت،
+        # وخانة إطلاقها (17:07 مثلاً) تتحفظ في dispatch_slot تحت. كده سطر اليوم
+        # ما يلتبسش بسطر نهار، وفحص التكرار يعرف الخانة اللي أُطلق بيها فعلاً.
+        "slot": slot if cycle != "full" else None,
         # 18 ديسمبر 2026: الخانة التي أُطلق بها التشغيل تُحفظ كمان، لأن الدورة
         # اليومية تُطلق بخانة (إطلاق المراقب) وسجلها يبقى بلا خانة، فبلا الحقل ده
         # ما ينفعش فحص التكرار يعرف إن الخانة دي اشتغلت أصلاً.
@@ -839,14 +850,28 @@ def run_day(snapshot, today=None, state=None, mode="live", force=False, client=N
         "unmeasured_stops": dict(state.get("unmeasured_stops") or {}),
         "exit_fills": _exit_fill_counts(closed_today),
     }
+    if cycle == "full":
+        # 20 ديسمبر 2026: سطر اليوم الكامل يُستبدل لو اشتغلت الكاملة مرتين في
+        # اليوم نفسه (إطلاق مبكر ثم المسائية)، فلا يتكرر سطر واحد في سجل الأيام.
+        state[days_key] = [day for day in (state.get(days_key) or [])
+                           if not (isinstance(day, dict) and day.get("date") == today)]
     state.setdefault(days_key, []).append(day_record)
     # 19 ديسمبر 2026 (قرار Main): قصّ سجلات الدورات الطويلة انتقل إلى
     # state.trim() اللي بينادى من state.save()، فأي كاتب (watch أو run_day)
     # بيسيب الحالة مقصوصة. ما يتكررش هنا.
     if cycle == "full":
         learning_view.snapshot(state, today)
-        state.setdefault("equity_history", []).append(
-            {"date": today, "by_currency": day_record["equity_by_currency"]})
+        # 20 ديسمبر 2026: نقطة اليوم تُكتب مرة واحدة في اليوم وتُستبدل عند إعادة
+        # التشغيل، بدل ما تتضاف تاني. كانت الإضافة العمياء بتسيب سطر 18 ديسمبر
+        # على قيمة ما قبل الافتتاح، وأي إعادة تشغيل كانت هتكرر السطر نفسه.
+        row = {"date": today, "by_currency": day_record["equity_by_currency"]}
+        history = state.setdefault("equity_history", [])
+        for index, existing in enumerate(history):
+            if isinstance(existing, dict) and existing.get("date") == today:
+                history[index] = row
+                break
+        else:
+            history.append(row)
 
     result = {
         "skipped": False,

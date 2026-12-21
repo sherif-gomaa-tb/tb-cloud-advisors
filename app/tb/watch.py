@@ -223,6 +223,10 @@ def _write_marks(state, prices, now):
             updated = True
     if marked:
         state["marks"] = {"as_of": now.isoformat(timespec="seconds"), "prices": marked, "dates": dates}
+        # 21 Dec 2026: العلامات نفسها تُحسب تغييراً. قبل كده كان حفظ live.json معلّقاً على
+        # تغيّر رصيد كتاب فقط، فلو الأسعار اتجددت والرصيد قرّب لنفس القرشين يبقى الملف ما
+        # بيتكتبش، ووقت «آخر تحديث» على الصفحة يجمّد بينما الفحص الآلي شغّال.
+        updated = True
     return updated
 
 
