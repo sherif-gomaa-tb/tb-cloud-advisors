@@ -1,47 +1,61 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "10:30",
+ "cycle": "midday",
+ "slot": "11:11",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-22T10:39:42.823712Z",
+ "run_at_utc": "2026-12-22T11:26:38.753654Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-22",
   "mode": "live",
-  "actions": 0,
-  "executed": 0,
+  "actions": 1,
+  "executed": 1,
   "closed": 0,
   "equity": {
-   "EGP": 100048.96212463184,
-   "USD": 9923.488380844276
+   "EGP": 100033.09659990596,
+   "USD": 9921.75882396826
   },
   "model_configured": true,
-  "model_calls": 25,
-  "model_errors": 1,
+  "model_calls": 40,
+  "model_errors": 2,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
-   "ok": 228,
-   "failed": 0,
-   "failed_pct": 0.0,
-   "failed_provider": 0,
+   "ok": 206,
+   "failed": 22,
+   "failed_pct": 9.6,
+   "failed_provider": 22,
    "failed_no_data": 0,
-   "failed_by_advisor": {},
-   "failed_by_error": [],
-   "silent_reason": {},
-   "error_samples": [],
+   "failed_by_advisor": {
+    "fundamental": 22
+   },
+   "failed_by_error": [
+    [
+     "المزود غير متاح مؤقتاً (HTTP 503)",
+     22
+    ]
+   ],
+   "silent_reason": {
+    "fundamental": "المزود غير متاح مؤقتاً (HTTP 503)"
+   },
+   "error_samples": [
+    "المزود غير متاح مؤقتاً (HTTP 503)"
+   ],
    "advisors": 13,
-   "advisors_silent": [],
+   "advisors_silent": [
+    "fundamental"
+   ],
    "symbols_voted": 38,
    "min_opinions": 1,
-   "median_opinions": 6,
+   "median_opinions": 4,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -56,32 +70,32 @@
     "SPY": 3,
     "QQQ": 3,
     "DOGEUSDT": 4,
+    "ENAUSDT": 4,
     "BNBUSDT": 4,
-    "PEPEUSDT": 4,
-    "STRKUSDT": 6,
-    "HYPEUSDT": 6,
-    "NEARUSDT": 6,
-    "ONDOUSDT": 6,
-    "UNIUSDT": 6,
-    "ENAUSDT": 6,
-    "WLDUSDT": 6,
-    "SUIUSDT": 6,
-    "ARBUSDT": 6,
-    "LTCUSDT": 6,
-    "TRUMPUSDT": 6,
-    "ALGOUSDT": 6,
-    "FILUSDT": 6,
-    "LIGHTERUSDT": 6,
-    "XLMUSDT": 6,
-    "BTCUSDT": 7,
-    "ETHUSDT": 7,
-    "SOLUSDT": 7,
-    "XRPUSDT": 7
+    "SUIUSDT": 4,
+    "ARBUSDT": 4,
+    "TRUMPUSDT": 4,
+    "FILUSDT": 4,
+    "LIGHTERUSDT": 4,
+    "BTCUSDT": 5,
+    "SOLUSDT": 5,
+    "STRKUSDT": 5,
+    "HYPEUSDT": 5,
+    "XRPUSDT": 5,
+    "NEARUSDT": 5,
+    "ONDOUSDT": 5,
+    "UNIUSDT": 5,
+    "WLDUSDT": 5,
+    "LTCUSDT": 5,
+    "ALGOUSDT": 5,
+    "XLMUSDT": 5,
+    "ETHUSDT": 6
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -96,30 +110,31 @@
     "SPY": 3,
     "QQQ": 3,
     "DOGEUSDT": 4,
+    "ENAUSDT": 4,
     "BNBUSDT": 4,
-    "PEPEUSDT": 4,
-    "STRKUSDT": 6,
-    "HYPEUSDT": 6,
-    "NEARUSDT": 6,
-    "ONDOUSDT": 6,
-    "UNIUSDT": 6,
-    "ENAUSDT": 6,
-    "WLDUSDT": 6,
-    "SUIUSDT": 6,
-    "ARBUSDT": 6,
-    "LTCUSDT": 6,
-    "TRUMPUSDT": 6,
-    "ALGOUSDT": 6,
-    "FILUSDT": 6,
-    "LIGHTERUSDT": 6,
-    "XLMUSDT": 6,
-    "BTCUSDT": 7,
-    "ETHUSDT": 7,
-    "SOLUSDT": 7,
-    "XRPUSDT": 7
+    "SUIUSDT": 4,
+    "ARBUSDT": 4,
+    "TRUMPUSDT": 4,
+    "FILUSDT": 4,
+    "LIGHTERUSDT": 4,
+    "BTCUSDT": 5,
+    "SOLUSDT": 5,
+    "STRKUSDT": 5,
+    "HYPEUSDT": 5,
+    "XRPUSDT": 5,
+    "NEARUSDT": 5,
+    "ONDOUSDT": 5,
+    "UNIUSDT": 5,
+    "WLDUSDT": 5,
+    "LTCUSDT": 5,
+    "ALGOUSDT": 5,
+    "XLMUSDT": 5,
+    "ETHUSDT": 6
    },
-   "advisors_all_neutral": [],
-   "reduced_panel": false
+   "advisors_all_neutral": [
+    "fundamental"
+   ],
+   "reduced_panel": true
   },
   "closed_total": 108,
   "win_rate": 0.491,
@@ -136,42 +151,43 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 1,
+   "would_change": 2,
    "changed_symbols": [
-    "FILUSDT"
+    "DOGEUSDT",
+    "LIGHTERUSDT"
    ],
    "distribution": {
-    "min": -0.764,
+    "min": -0.716,
     "p25": 0.0,
     "median": 0.0,
     "p75": 0.45,
-    "max": 0.705,
-    "mean_abs": 0.225
+    "max": 0.71,
+    "mean_abs": 0.217
    },
    "thresholds": {
     "0.20": {
-     "pass": 52,
-     "change": 1
+     "pass": 51,
+     "change": 0
     },
     "0.15": {
-     "pass": 57,
+     "pass": 54,
      "change": 1
     },
     "0.12": {
-     "pass": 60,
-     "change": 1
+     "pass": 59,
+     "change": 2
     },
     "0.10": {
-     "pass": 62,
-     "change": 1
+     "pass": 60,
+     "change": 2
     },
     "0.08": {
-     "pass": 63,
-     "change": 1
+     "pass": 66,
+     "change": 2
     },
     "0.06": {
      "pass": 67,
-     "change": 1
+     "change": 2
     }
    }
   }
