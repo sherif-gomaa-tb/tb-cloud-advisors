@@ -2,21 +2,21 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "20:30",
+ "slot": "07:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-21T20:39:30.037268Z",
+ "run_at_utc": "2026-12-22T07:07:22.849418Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "mode": "live",
   "actions": 0,
   "executed": 0,
   "closed": 0,
   "equity": {
    "EGP": 99953.14501381948,
-   "USD": 9917.224299391179
+   "USD": 9926.401249901912
   },
   "model_configured": true,
   "model_calls": 17,
@@ -39,10 +39,9 @@
    "min_opinions": 1,
    "median_opinions": 5,
    "opinions_by_symbol": {
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
-    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -56,33 +55,33 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "PEPEUSDT": 4,
     "HYPEUSDT": 5,
-    "DOGEUSDT": 5,
-    "UNIUSDT": 5,
-    "WLDUSDT": 5,
-    "BNBUSDT": 5,
-    "SUIUSDT": 5,
-    "ARBUSDT": 5,
-    "LTCUSDT": 5,
+    "ENAUSDT": 5,
     "ALGOUSDT": 5,
-    "FILUSDT": 5,
-    "LIGHTERUSDT": 5,
     "ETHUSDT": 6,
     "STRKUSDT": 6,
+    "DOGEUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
-    "ENAUSDT": 6,
+    "UNIUSDT": 6,
+    "WLDUSDT": 6,
+    "BNBUSDT": 6,
+    "SUIUSDT": 6,
+    "ARBUSDT": 6,
+    "LTCUSDT": 6,
     "TRUMPUSDT": 6,
+    "FILUSDT": 6,
+    "LIGHTERUSDT": 6,
     "XLMUSDT": 6,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
-    "BTCUSDT": 7
+    "BTCUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
-    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -96,36 +95,37 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "PEPEUSDT": 4,
     "HYPEUSDT": 5,
-    "DOGEUSDT": 5,
-    "UNIUSDT": 5,
-    "WLDUSDT": 5,
-    "BNBUSDT": 5,
-    "SUIUSDT": 5,
-    "ARBUSDT": 5,
-    "LTCUSDT": 5,
+    "ENAUSDT": 5,
     "ALGOUSDT": 5,
-    "FILUSDT": 5,
-    "LIGHTERUSDT": 5,
     "ETHUSDT": 6,
     "STRKUSDT": 6,
+    "DOGEUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
-    "ENAUSDT": 6,
+    "UNIUSDT": 6,
+    "WLDUSDT": 6,
+    "BNBUSDT": 6,
+    "SUIUSDT": 6,
+    "ARBUSDT": 6,
+    "LTCUSDT": 6,
     "TRUMPUSDT": 6,
+    "FILUSDT": 6,
+    "LIGHTERUSDT": 6,
     "XLMUSDT": 6,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
-    "BTCUSDT": 7
+    "BTCUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
    "advisors_all_neutral": [],
    "reduced_panel": false
   },
-  "closed_total": 107,
-  "win_rate": 0.495,
-  "win_rate_system": 0.284,
+  "closed_total": 108,
+  "win_rate": 0.491,
+  "win_rate_system": 0.28,
   "win_rate_human": 0.97,
-  "closed_system": 74,
+  "closed_system": 75,
   "wins_system": 21,
   "closed_human": 33,
   "wins_human": 32,
@@ -136,40 +136,44 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 0,
-   "changed_symbols": [],
+   "would_change": 3,
+   "changed_symbols": [
+    "FILUSDT",
+    "TRUMPUSDT",
+    "WLDUSDT"
+   ],
    "distribution": {
-    "min": -0.578,
+    "min": -0.45,
     "p25": 0.0,
-    "median": 0.036,
+    "median": 0.043,
     "p75": 0.45,
-    "max": 0.685,
-    "mean_abs": 0.25
+    "max": 0.716,
+    "mean_abs": 0.235
    },
    "thresholds": {
     "0.20": {
-     "pass": 61,
-     "change": 0
+     "pass": 57,
+     "change": 3
     },
     "0.15": {
-     "pass": 62,
-     "change": 0
+     "pass": 59,
+     "change": 3
     },
     "0.12": {
-     "pass": 67,
-     "change": 0
+     "pass": 62,
+     "change": 3
     },
     "0.10": {
-     "pass": 69,
-     "change": 0
+     "pass": 65,
+     "change": 3
     },
     "0.08": {
-     "pass": 74,
-     "change": 0
+     "pass": 68,
+     "change": 3
     },
     "0.06": {
-     "pass": 75,
-     "change": 0
+     "pass": 72,
+     "change": 3
     }
    }
   }
