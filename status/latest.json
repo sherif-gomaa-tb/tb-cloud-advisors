@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "16:00",
+ "cycle": "daily",
+ "slot": "17:07",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-23T16:14:25.168451Z",
+ "run_at_utc": "2026-12-23T17:16:49.351856Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,11 +16,11 @@
   "closed": 0,
   "equity": {
    "EGP": 99923.35715341271,
-   "USD": 9899.563129682792
+   "USD": 9904.938341213481
   },
   "model_configured": true,
-  "model_calls": 35,
-  "model_errors": 1,
+  "model_calls": 22,
+  "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
@@ -42,7 +42,6 @@
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
-    "HYPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -57,15 +56,16 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 4,
-    "UNIUSDT": 4,
+    "ARBUSDT": 4,
+    "HYPEUSDT": 5,
     "DOGEUSDT": 5,
     "BNBUSDT": 5,
-    "ARBUSDT": 5,
     "TRUMPUSDT": 5,
     "ETHUSDT": 6,
     "STRKUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
+    "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
     "SUIUSDT": 6,
@@ -82,7 +82,6 @@
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
-    "HYPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -97,15 +96,16 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 4,
-    "UNIUSDT": 4,
+    "ARBUSDT": 4,
+    "HYPEUSDT": 5,
     "DOGEUSDT": 5,
     "BNBUSDT": 5,
-    "ARBUSDT": 5,
     "TRUMPUSDT": 5,
     "ETHUSDT": 6,
     "STRKUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
+    "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
     "SUIUSDT": 6,
@@ -136,44 +136,43 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 3,
+   "would_change": 2,
    "changed_symbols": [
-    "ALGOUSDT",
-    "SUIUSDT",
-    "XRPUSDT"
+    "ARBUSDT",
+    "DOGEUSDT"
    ],
    "distribution": {
-    "min": -0.45,
-    "p25": -0.066,
+    "min": -0.451,
+    "p25": 0.0,
     "median": 0.0,
-    "p75": 0.016,
-    "max": 0.713,
-    "mean_abs": 0.162
+    "p75": 0.098,
+    "max": 0.675,
+    "mean_abs": 0.146
    },
    "thresholds": {
     "0.20": {
-     "pass": 36,
+     "pass": 34,
      "change": 0
     },
     "0.15": {
-     "pass": 38,
-     "change": 2
+     "pass": 39,
+     "change": 1
     },
     "0.12": {
-     "pass": 47,
-     "change": 3
+     "pass": 43,
+     "change": 2
     },
     "0.10": {
-     "pass": 51,
-     "change": 3
+     "pass": 44,
+     "change": 2
     },
     "0.08": {
-     "pass": 55,
-     "change": 3
+     "pass": 46,
+     "change": 2
     },
     "0.06": {
-     "pass": 58,
-     "change": 3
+     "pass": 50,
+     "change": 2
     }
    }
   }
