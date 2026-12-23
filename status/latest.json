@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "09:00",
+ "slot": "10:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-23T09:05:22.407741Z",
+ "run_at_utc": "2026-12-23T10:45:36.560773Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -15,39 +15,56 @@
   "executed": 0,
   "closed": 0,
   "equity": {
-   "EGP": 100081.34152417764,
-   "USD": 9919.929761735399
+   "EGP": 99885.83505777712,
+   "USD": 9918.756439409382
   },
   "model_configured": true,
-  "model_calls": 32,
-  "model_errors": 1,
+  "model_calls": 62,
+  "model_errors": 4,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
-   "ok": 228,
-   "failed": 0,
-   "failed_pct": 0.0,
-   "failed_provider": 0,
+   "ok": 206,
+   "failed": 22,
+   "failed_pct": 9.6,
+   "failed_provider": 22,
    "failed_no_data": 0,
-   "failed_by_advisor": {},
-   "failed_by_error": [],
-   "silent_reason": {},
-   "error_samples": [],
+   "failed_by_advisor": {
+    "trend": 22
+   },
+   "failed_by_error": [
+    [
+     "المزود غير متاح مؤقتاً (HTTP 503)",
+     22
+    ]
+   ],
+   "silent_reason": {
+    "trend": "المزود غير متاح مؤقتاً (HTTP 503)"
+   },
+   "error_samples": [
+    "المزود غير متاح مؤقتاً (HTTP 503)"
+   ],
    "advisors": 13,
-   "advisors_silent": [],
+   "advisors_silent": [
+    "trend"
+   ],
    "symbols_voted": 38,
    "min_opinions": 1,
-   "median_opinions": 5,
+   "median_opinions": 3,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
+    "DOGEUSDT": 2,
+    "TRUMPUSDT": 2,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "EAST.CA": 2,
+    "HYPEUSDT": 3,
     "PEPEUSDT": 3,
+    "ARBUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -56,38 +73,38 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "DOGEUSDT": 4,
-    "ARBUSDT": 4,
-    "ETHUSDT": 5,
-    "HYPEUSDT": 5,
-    "UNIUSDT": 5,
-    "BNBUSDT": 5,
-    "TRUMPUSDT": 5,
-    "LIGHTERUSDT": 5,
-    "XLMUSDT": 5,
-    "STRKUSDT": 6,
-    "NEARUSDT": 6,
-    "ONDOUSDT": 6,
-    "ENAUSDT": 6,
-    "WLDUSDT": 6,
-    "SUIUSDT": 6,
-    "LTCUSDT": 6,
-    "ALGOUSDT": 6,
-    "FILUSDT": 6,
-    "BTCUSDT": 7,
-    "SOLUSDT": 7,
-    "XRPUSDT": 7
+    "NEARUSDT": 4,
+    "ONDOUSDT": 4,
+    "UNIUSDT": 4,
+    "WLDUSDT": 4,
+    "BNBUSDT": 4,
+    "SUIUSDT": 4,
+    "LTCUSDT": 4,
+    "FILUSDT": 4,
+    "LIGHTERUSDT": 4,
+    "XLMUSDT": 4,
+    "STRKUSDT": 5,
+    "ENAUSDT": 5,
+    "ALGOUSDT": 5,
+    "SOLUSDT": 5,
+    "XRPUSDT": 5,
+    "BTCUSDT": 6,
+    "ETHUSDT": 6
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
+    "DOGEUSDT": 2,
+    "TRUMPUSDT": 2,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "EAST.CA": 2,
+    "HYPEUSDT": 3,
     "PEPEUSDT": 3,
+    "ARBUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
     "TMGH.CA": 3,
-    "EAST.CA": 3,
     "MFPC.CA": 3,
     "SKPC.CA": 3,
     "JUFO.CA": 3,
@@ -96,30 +113,28 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "DOGEUSDT": 4,
-    "ARBUSDT": 4,
-    "ETHUSDT": 5,
-    "HYPEUSDT": 5,
-    "UNIUSDT": 5,
-    "BNBUSDT": 5,
-    "TRUMPUSDT": 5,
-    "LIGHTERUSDT": 5,
-    "XLMUSDT": 5,
-    "STRKUSDT": 6,
-    "NEARUSDT": 6,
-    "ONDOUSDT": 6,
-    "ENAUSDT": 6,
-    "WLDUSDT": 6,
-    "SUIUSDT": 6,
-    "LTCUSDT": 6,
-    "ALGOUSDT": 6,
-    "FILUSDT": 6,
-    "BTCUSDT": 7,
-    "SOLUSDT": 7,
-    "XRPUSDT": 7
+    "NEARUSDT": 4,
+    "ONDOUSDT": 4,
+    "UNIUSDT": 4,
+    "WLDUSDT": 4,
+    "BNBUSDT": 4,
+    "SUIUSDT": 4,
+    "LTCUSDT": 4,
+    "FILUSDT": 4,
+    "LIGHTERUSDT": 4,
+    "XLMUSDT": 4,
+    "STRKUSDT": 5,
+    "ENAUSDT": 5,
+    "ALGOUSDT": 5,
+    "SOLUSDT": 5,
+    "XRPUSDT": 5,
+    "BTCUSDT": 6,
+    "ETHUSDT": 6
    },
-   "advisors_all_neutral": [],
-   "reduced_panel": false
+   "advisors_all_neutral": [
+    "trend"
+   ],
+   "reduced_panel": true
   },
   "closed_total": 108,
   "win_rate": 0.491,
@@ -136,40 +151,43 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 0,
-   "changed_symbols": [],
+   "would_change": 2,
+   "changed_symbols": [
+    "EAST.CA",
+    "ENAUSDT"
+   ],
    "distribution": {
-    "min": -0.585,
-    "p25": -0.04,
+    "min": -0.572,
+    "p25": 0.0,
     "median": 0.0,
-    "p75": 0.029,
-    "max": 0.69,
-    "mean_abs": 0.171
+    "p75": 0.086,
+    "max": 0.642,
+    "mean_abs": 0.167
    },
    "thresholds": {
     "0.20": {
-     "pass": 38,
-     "change": 0
+     "pass": 42,
+     "change": 2
     },
     "0.15": {
      "pass": 43,
-     "change": 0
+     "change": 2
     },
     "0.12": {
-     "pass": 44,
-     "change": 0
+     "pass": 46,
+     "change": 2
     },
     "0.10": {
-     "pass": 46,
-     "change": 0
+     "pass": 50,
+     "change": 2
     },
     "0.08": {
-     "pass": 50,
-     "change": 0
+     "pass": 54,
+     "change": 2
     },
     "0.06": {
-     "pass": 54,
-     "change": 0
+     "pass": 55,
+     "change": 2
     }
    }
   }
