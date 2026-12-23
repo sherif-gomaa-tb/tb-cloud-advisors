@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "07:00",
+ "slot": "09:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-23T07:06:56.422184Z",
+ "run_at_utc": "2026-12-23T09:05:22.407741Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -15,12 +15,12 @@
   "executed": 0,
   "closed": 0,
   "equity": {
-   "EGP": 100020.73199123832,
-   "USD": 9922.236364226768
+   "EGP": 100081.34152417764,
+   "USD": 9919.929761735399
   },
   "model_configured": true,
-  "model_calls": 18,
-  "model_errors": 0,
+  "model_calls": 32,
+  "model_errors": 1,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
@@ -37,13 +37,12 @@
    "advisors_silent": [],
    "symbols_voted": 38,
    "min_opinions": 1,
-   "median_opinions": 4,
+   "median_opinions": 5,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
     "PEPEUSDT": 3,
-    "ARBUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -57,33 +56,33 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "HYPEUSDT": 4,
     "DOGEUSDT": 4,
-    "BNBUSDT": 4,
-    "TRUMPUSDT": 4,
-    "LIGHTERUSDT": 4,
-    "STRKUSDT": 5,
-    "NEARUSDT": 5,
-    "ONDOUSDT": 5,
+    "ARBUSDT": 4,
+    "ETHUSDT": 5,
+    "HYPEUSDT": 5,
     "UNIUSDT": 5,
-    "ENAUSDT": 5,
-    "WLDUSDT": 5,
-    "SUIUSDT": 5,
-    "LTCUSDT": 5,
-    "ALGOUSDT": 5,
-    "FILUSDT": 5,
+    "BNBUSDT": 5,
+    "TRUMPUSDT": 5,
+    "LIGHTERUSDT": 5,
     "XLMUSDT": 5,
-    "ETHUSDT": 6,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
-    "BTCUSDT": 7
+    "STRKUSDT": 6,
+    "NEARUSDT": 6,
+    "ONDOUSDT": 6,
+    "ENAUSDT": 6,
+    "WLDUSDT": 6,
+    "SUIUSDT": 6,
+    "LTCUSDT": 6,
+    "ALGOUSDT": 6,
+    "FILUSDT": 6,
+    "BTCUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
     "PEPEUSDT": 3,
-    "ARBUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -97,30 +96,29 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "HYPEUSDT": 4,
     "DOGEUSDT": 4,
-    "BNBUSDT": 4,
-    "TRUMPUSDT": 4,
-    "LIGHTERUSDT": 4,
-    "STRKUSDT": 5,
-    "NEARUSDT": 5,
-    "ONDOUSDT": 5,
+    "ARBUSDT": 4,
+    "ETHUSDT": 5,
+    "HYPEUSDT": 5,
     "UNIUSDT": 5,
-    "ENAUSDT": 5,
-    "WLDUSDT": 5,
-    "SUIUSDT": 5,
-    "LTCUSDT": 5,
-    "ALGOUSDT": 5,
-    "FILUSDT": 5,
+    "BNBUSDT": 5,
+    "TRUMPUSDT": 5,
+    "LIGHTERUSDT": 5,
     "XLMUSDT": 5,
-    "ETHUSDT": 6,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
-    "BTCUSDT": 7
+    "STRKUSDT": 6,
+    "NEARUSDT": 6,
+    "ONDOUSDT": 6,
+    "ENAUSDT": 6,
+    "WLDUSDT": 6,
+    "SUIUSDT": 6,
+    "LTCUSDT": 6,
+    "ALGOUSDT": 6,
+    "FILUSDT": 6,
+    "BTCUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
-   "advisors_all_neutral": [
-    "altcoins"
-   ],
+   "advisors_all_neutral": [],
    "reduced_panel": false
   },
   "closed_total": 108,
@@ -138,44 +136,40 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 3,
-   "changed_symbols": [
-    "FILUSDT",
-    "UNIUSDT",
-    "WLDUSDT"
-   ],
+   "would_change": 0,
+   "changed_symbols": [],
    "distribution": {
-    "min": -0.579,
-    "p25": 0.0,
+    "min": -0.585,
+    "p25": -0.04,
     "median": 0.0,
-    "p75": 0.122,
-    "max": 0.62,
-    "mean_abs": 0.17
+    "p75": 0.029,
+    "max": 0.69,
+    "mean_abs": 0.171
    },
    "thresholds": {
     "0.20": {
-     "pass": 39,
-     "change": 1
+     "pass": 38,
+     "change": 0
     },
     "0.15": {
-     "pass": 44,
-     "change": 3
+     "pass": 43,
+     "change": 0
     },
     "0.12": {
-     "pass": 46,
-     "change": 3
+     "pass": 44,
+     "change": 0
     },
     "0.10": {
-     "pass": 47,
-     "change": 3
+     "pass": 46,
+     "change": 0
     },
     "0.08": {
      "pass": 50,
-     "change": 3
+     "change": 0
     },
     "0.06": {
-     "pass": 57,
-     "change": 3
+     "pass": 54,
+     "change": 0
     }
    }
   }
