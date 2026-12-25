@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "07:00",
+ "slot": "09:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-25T07:04:28.529627Z",
+ "run_at_utc": "2026-12-25T09:12:38.004421Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -13,14 +13,14 @@
   "mode": "live",
   "actions": 0,
   "executed": 0,
-  "closed": 2,
+  "closed": 0,
   "equity": {
    "EGP": 99847.4015461727,
-   "USD": 9931.918253528609
+   "USD": 9930.72193054498
   },
   "model_configured": true,
-  "model_calls": 15,
-  "model_errors": 0,
+  "model_calls": 17,
+  "model_errors": 1,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
@@ -39,14 +39,14 @@
    "min_opinions": 1,
    "median_opinions": 6,
    "opinions_by_symbol": {
-    "HRHO.CA": 1,
-    "ABUK.CA": 1,
     "ORAS.CA": 1,
-    "SWDY.CA": 2,
+    "HRHO.CA": 2,
+    "ABUK.CA": 2,
     "SKPC.CA": 2,
     "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
+    "SWDY.CA": 3,
     "TMGH.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
@@ -79,14 +79,14 @@
     "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
-    "HRHO.CA": 1,
-    "ABUK.CA": 1,
     "ORAS.CA": 1,
-    "SWDY.CA": 2,
+    "HRHO.CA": 2,
+    "ABUK.CA": 2,
     "SKPC.CA": 2,
     "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
+    "SWDY.CA": 3,
     "TMGH.CA": 3,
     "EAST.CA": 3,
     "MFPC.CA": 3,
@@ -138,39 +138,39 @@
    "scored": 116,
    "would_change": 1,
    "changed_symbols": [
-    "BNBUSDT"
+    "HYPEUSDT"
    ],
    "distribution": {
     "min": -0.45,
     "p25": -0.144,
     "median": 0.0,
-    "p75": 0.118,
-    "max": 0.754,
-    "mean_abs": 0.198
+    "p75": 0.117,
+    "max": 0.732,
+    "mean_abs": 0.206
    },
    "thresholds": {
     "0.20": {
      "pass": 47,
-     "change": 1
+     "change": 0
     },
     "0.15": {
-     "pass": 51,
-     "change": 1
+     "pass": 50,
+     "change": 0
     },
     "0.12": {
-     "pass": 61,
+     "pass": 65,
      "change": 1
     },
     "0.10": {
-     "pass": 64,
+     "pass": 70,
      "change": 1
     },
     "0.08": {
-     "pass": 66,
+     "pass": 71,
      "change": 1
     },
     "0.06": {
-     "pass": 67,
+     "pass": 72,
      "change": 1
     }
    }
