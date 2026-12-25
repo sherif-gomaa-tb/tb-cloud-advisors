@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "midday",
- "slot": "11:11",
+ "cycle": "intraday",
+ "slot": "12:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-25T11:19:54.368762Z",
+ "run_at_utc": "2026-12-25T12:34:20.931867Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,7 +16,7 @@
   "closed": 0,
   "equity": {
    "EGP": 99847.4015461727,
-   "USD": 9927.746655801991
+   "USD": 9929.425689139722
   },
   "model_configured": true,
   "model_calls": 13,
@@ -37,7 +37,7 @@
    "advisors_silent": [],
    "symbols_voted": 38,
    "min_opinions": 1,
-   "median_opinions": 5,
+   "median_opinions": 6,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
     "HRHO.CA": 2,
@@ -56,21 +56,21 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 4,
-    "DOGEUSDT": 5,
-    "SUIUSDT": 5,
-    "TRUMPUSDT": 5,
-    "ALGOUSDT": 5,
     "XLMUSDT": 5,
     "STRKUSDT": 6,
     "HYPEUSDT": 6,
+    "DOGEUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
     "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
     "BNBUSDT": 6,
+    "SUIUSDT": 6,
     "ARBUSDT": 6,
     "LTCUSDT": 6,
+    "TRUMPUSDT": 6,
+    "ALGOUSDT": 6,
     "FILUSDT": 6,
     "LIGHTERUSDT": 6,
     "BTCUSDT": 7,
@@ -96,21 +96,21 @@
     "SPY": 3,
     "QQQ": 3,
     "PEPEUSDT": 4,
-    "DOGEUSDT": 5,
-    "SUIUSDT": 5,
-    "TRUMPUSDT": 5,
-    "ALGOUSDT": 5,
     "XLMUSDT": 5,
     "STRKUSDT": 6,
     "HYPEUSDT": 6,
+    "DOGEUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
     "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
     "BNBUSDT": 6,
+    "SUIUSDT": 6,
     "ARBUSDT": 6,
     "LTCUSDT": 6,
+    "TRUMPUSDT": 6,
+    "ALGOUSDT": 6,
     "FILUSDT": 6,
     "LIGHTERUSDT": 6,
     "BTCUSDT": 7,
@@ -136,44 +136,42 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 3,
+   "would_change": 1,
    "changed_symbols": [
-    "COMI.CA",
-    "LIGHTERUSDT",
-    "XLMUSDT"
+    "XRPUSDT"
    ],
    "distribution": {
     "min": -0.45,
     "p25": -0.144,
     "median": 0.0,
-    "p75": 0.108,
-    "max": 0.63,
-    "mean_abs": 0.198
+    "p75": 0.114,
+    "max": 0.736,
+    "mean_abs": 0.212
    },
    "thresholds": {
     "0.20": {
-     "pass": 45,
-     "change": 2
+     "pass": 46,
+     "change": 1
     },
     "0.15": {
-     "pass": 49,
-     "change": 3
+     "pass": 51,
+     "change": 1
     },
     "0.12": {
-     "pass": 69,
-     "change": 3
+     "pass": 70,
+     "change": 1
     },
     "0.10": {
      "pass": 71,
-     "change": 3
+     "change": 1
     },
     "0.08": {
-     "pass": 74,
-     "change": 3
+     "pass": 73,
+     "change": 1
     },
     "0.06": {
-     "pass": 75,
-     "change": 3
+     "pass": 76,
+     "change": 1
     }
    }
   }
