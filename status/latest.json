@@ -2,124 +2,139 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "09:00",
+ "slot": "10:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-26T09:10:17.238260Z",
+ "run_at_utc": "2026-12-26T10:38:16.445657Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-26",
   "mode": "live",
-  "actions": 0,
-  "executed": 0,
+  "actions": 1,
+  "executed": 1,
   "closed": 0,
   "equity": {
    "EGP": 99847.4015461727,
-   "USD": 9912.992480677116
+   "USD": 9912.387998351165
   },
   "model_configured": true,
-  "model_calls": 13,
-  "model_errors": 0,
+  "model_calls": 37,
+  "model_errors": 2,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 228,
-   "ok": 228,
-   "failed": 0,
-   "failed_pct": 0.0,
+   "ok": 212,
+   "failed": 16,
+   "failed_pct": 7.0,
    "failed_provider": 0,
    "failed_no_data": 0,
-   "failed_by_advisor": {},
-   "failed_by_error": [],
-   "silent_reason": {},
-   "error_samples": [],
+   "failed_by_advisor": {
+    "egx_global_risk": 16
+   },
+   "failed_by_error": [
+    [
+     "JSON غير صالح من النموذج",
+     16
+    ]
+   ],
+   "silent_reason": {
+    "egx_global_risk": "JSON غير صالح من النموذج"
+   },
+   "error_samples": [
+    "JSON غير صالح من النموذج"
+   ],
    "advisors": 13,
-   "advisors_silent": [],
+   "advisors_silent": [
+    "egx_global_risk"
+   ],
    "symbols_voted": 38,
    "min_opinions": 1,
    "median_opinions": 4,
    "opinions_by_symbol": {
+    "DOGEUSDT": 1,
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
+    "EAST.CA": 1,
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
-    "EAST.CA": 2,
-    "PEPEUSDT": 3,
-    "COMI.CA": 3,
-    "ETEL.CA": 3,
-    "SWDY.CA": 3,
-    "TMGH.CA": 3,
-    "MFPC.CA": 3,
-    "SKPC.CA": 3,
-    "JUFO.CA": 3,
-    "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "DOGEUSDT": 4,
-    "SUIUSDT": 4,
-    "ARBUSDT": 4,
-    "BNBUSDT": 5,
-    "LTCUSDT": 5,
+    "PEPEUSDT": 2,
+    "COMI.CA": 2,
+    "ETEL.CA": 2,
+    "SWDY.CA": 2,
+    "TMGH.CA": 2,
+    "MFPC.CA": 2,
+    "SKPC.CA": 2,
+    "JUFO.CA": 2,
+    "OCDI.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
+    "SUIUSDT": 3,
+    "FILUSDT": 4,
+    "ARBUSDT": 5,
     "TRUMPUSDT": 5,
-    "FILUSDT": 5,
-    "BTCUSDT": 6,
-    "ETHUSDT": 6,
-    "SOLUSDT": 6,
     "STRKUSDT": 6,
     "HYPEUSDT": 6,
-    "XRPUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
     "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "BNBUSDT": 6,
+    "LTCUSDT": 6,
     "ALGOUSDT": 6,
     "LIGHTERUSDT": 6,
-    "XLMUSDT": 6
+    "XLMUSDT": 6,
+    "BTCUSDT": 7,
+    "ETHUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
+    "DOGEUSDT": 1,
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
+    "EAST.CA": 1,
     "ORAS.CA": 1,
-    "HRHO.CA": 2,
-    "ABUK.CA": 2,
-    "EAST.CA": 2,
-    "PEPEUSDT": 3,
-    "COMI.CA": 3,
-    "ETEL.CA": 3,
-    "SWDY.CA": 3,
-    "TMGH.CA": 3,
-    "MFPC.CA": 3,
-    "SKPC.CA": 3,
-    "JUFO.CA": 3,
-    "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "DOGEUSDT": 4,
-    "SUIUSDT": 4,
-    "ARBUSDT": 4,
-    "BNBUSDT": 5,
-    "LTCUSDT": 5,
+    "PEPEUSDT": 2,
+    "COMI.CA": 2,
+    "ETEL.CA": 2,
+    "SWDY.CA": 2,
+    "TMGH.CA": 2,
+    "MFPC.CA": 2,
+    "SKPC.CA": 2,
+    "JUFO.CA": 2,
+    "OCDI.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
+    "SUIUSDT": 3,
+    "FILUSDT": 4,
+    "ARBUSDT": 5,
     "TRUMPUSDT": 5,
-    "FILUSDT": 5,
-    "BTCUSDT": 6,
-    "ETHUSDT": 6,
-    "SOLUSDT": 6,
     "STRKUSDT": 6,
     "HYPEUSDT": 6,
-    "XRPUSDT": 6,
     "NEARUSDT": 6,
     "ONDOUSDT": 6,
     "UNIUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "BNBUSDT": 6,
+    "LTCUSDT": 6,
     "ALGOUSDT": 6,
     "LIGHTERUSDT": 6,
-    "XLMUSDT": 6
+    "XLMUSDT": 6,
+    "BTCUSDT": 7,
+    "ETHUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
-   "advisors_all_neutral": [],
-   "reduced_panel": false
+   "advisors_all_neutral": [
+    "egx_global_risk"
+   ],
+   "reduced_panel": true
   },
   "closed_total": 115,
   "win_rate": 0.487,
@@ -136,40 +151,43 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 0,
-   "changed_symbols": [],
+   "would_change": 2,
+   "changed_symbols": [
+    "OCDI.CA",
+    "SUIUSDT"
+   ],
    "distribution": {
-    "min": -0.468,
-    "p25": -0.016,
+    "min": -0.45,
+    "p25": -0.017,
     "median": 0.0,
-    "p75": 0.055,
-    "max": 0.722,
-    "mean_abs": 0.169
+    "p75": 0.026,
+    "max": 0.851,
+    "mean_abs": 0.152
    },
    "thresholds": {
     "0.20": {
-     "pass": 38,
-     "change": 0
+     "pass": 37,
+     "change": 1
     },
     "0.15": {
-     "pass": 43,
-     "change": 0
+     "pass": 41,
+     "change": 1
     },
     "0.12": {
-     "pass": 47,
-     "change": 0
+     "pass": 42,
+     "change": 1
     },
     "0.10": {
-     "pass": 48,
-     "change": 0
+     "pass": 46,
+     "change": 2
     },
     "0.08": {
-     "pass": 52,
-     "change": 0
+     "pass": 46,
+     "change": 2
     },
     "0.06": {
-     "pass": 53,
-     "change": 0
+     "pass": 51,
+     "change": 2
     }
    }
   }
