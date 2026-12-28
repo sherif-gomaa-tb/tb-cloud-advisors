@@ -1,26 +1,26 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "daily",
- "slot": "17:07",
+ "cycle": "intraday",
+ "slot": "19:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-28T17:20:55.520592Z",
+ "run_at_utc": "2026-12-28T19:05:35.784451Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
   "date": "2026-12-28",
   "mode": "live",
-  "actions": 0,
-  "executed": 0,
+  "actions": 1,
+  "executed": 1,
   "closed": 0,
   "equity": {
    "EGP": 99510.5135274503,
-   "USD": 9909.298572116077
+   "USD": 9906.923610160311
   },
   "model_configured": true,
-  "model_calls": 36,
-  "model_errors": 1,
+  "model_calls": 23,
+  "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 220,
@@ -37,15 +37,13 @@
    "advisors_silent": [],
    "symbols_voted": 37,
    "min_opinions": 1,
-   "median_opinions": 4,
+   "median_opinions": 5,
    "opinions_by_symbol": {
-    "PEPEUSDT": 1,
-    "ABUK.CA": 1,
     "SKPC.CA": 1,
     "ORAS.CA": 1,
+    "PEPEUSDT": 2,
     "HRHO.CA": 2,
-    "^SPX": 2,
-    "^NDX": 2,
+    "ABUK.CA": 2,
     "SPY": 2,
     "QQQ": 2,
     "COMI.CA": 3,
@@ -56,35 +54,35 @@
     "MFPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "SOLUSDT": 4,
-    "LTCUSDT": 4,
+    "^SPX": 3,
+    "^NDX": 3,
+    "SOLUSDT": 5,
     "DOGEUSDT": 5,
-    "SUIUSDT": 5,
-    "BNBUSDT": 5,
     "ADAUSDT": 5,
-    "ARBUSDT": 5,
     "XRPUSDT": 6,
     "HYPEUSDT": 6,
     "NEARUSDT": 6,
     "STRKUSDT": 6,
     "UNIUSDT": 6,
     "TAOUSDT": 6,
+    "SUIUSDT": 6,
+    "BNBUSDT": 6,
     "ONDOUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "LTCUSDT": 6,
+    "ARBUSDT": 6,
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
     "ETHUSDT": 7
    },
    "opinions_by_symbol_model": {
-    "PEPEUSDT": 1,
-    "ABUK.CA": 1,
     "SKPC.CA": 1,
     "ORAS.CA": 1,
+    "PEPEUSDT": 2,
     "HRHO.CA": 2,
-    "^SPX": 2,
-    "^NDX": 2,
+    "ABUK.CA": 2,
     "SPY": 2,
     "QQQ": 2,
     "COMI.CA": 3,
@@ -95,22 +93,24 @@
     "MFPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "SOLUSDT": 4,
-    "LTCUSDT": 4,
+    "^SPX": 3,
+    "^NDX": 3,
+    "SOLUSDT": 5,
     "DOGEUSDT": 5,
-    "SUIUSDT": 5,
-    "BNBUSDT": 5,
     "ADAUSDT": 5,
-    "ARBUSDT": 5,
     "XRPUSDT": 6,
     "HYPEUSDT": 6,
     "NEARUSDT": 6,
     "STRKUSDT": 6,
     "UNIUSDT": 6,
     "TAOUSDT": 6,
+    "SUIUSDT": 6,
+    "BNBUSDT": 6,
     "ONDOUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "LTCUSDT": 6,
+    "ARBUSDT": 6,
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
@@ -134,43 +134,42 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 2,
+   "would_change": 1,
    "changed_symbols": [
-    "SPY",
-    "XRPUSDT"
+    "DOGEUSDT"
    ],
    "distribution": {
     "min": -0.45,
     "p25": 0.0,
     "median": 0.0,
     "p75": 0.45,
-    "max": 0.58,
-    "mean_abs": 0.213
+    "max": 0.595,
+    "mean_abs": 0.201
    },
    "thresholds": {
     "0.20": {
-     "pass": 52,
-     "change": 1
+     "pass": 49,
+     "change": 0
     },
     "0.15": {
-     "pass": 55,
-     "change": 2
+     "pass": 50,
+     "change": 0
     },
     "0.12": {
-     "pass": 58,
-     "change": 2
+     "pass": 55,
+     "change": 1
     },
     "0.10": {
-     "pass": 63,
-     "change": 2
+     "pass": 59,
+     "change": 1
     },
     "0.08": {
-     "pass": 66,
-     "change": 2
+     "pass": 65,
+     "change": 1
     },
     "0.06": {
-     "pass": 67,
-     "change": 2
+     "pass": 69,
+     "change": 1
     }
    }
   }
