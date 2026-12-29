@@ -2,24 +2,24 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "20:30",
+ "slot": "07:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-28T20:40:49.213666Z",
+ "run_at_utc": "2026-12-29T07:46:41.544826Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "mode": "live",
   "actions": 0,
   "executed": 0,
   "closed": 0,
   "equity": {
    "EGP": 99510.5135274503,
-   "USD": 9909.00742912432
+   "USD": 9915.320484706263
   },
   "model_configured": true,
-  "model_calls": 22,
+  "model_calls": 13,
   "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
@@ -37,9 +37,8 @@
    "advisors_silent": [],
    "symbols_voted": 37,
    "min_opinions": 1,
-   "median_opinions": 5,
+   "median_opinions": 6,
    "opinions_by_symbol": {
-    "PEPEUSDT": 1,
     "SKPC.CA": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
@@ -56,9 +55,9 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "ADAUSDT": 4,
-    "XRPUSDT": 5,
-    "SOLUSDT": 6,
+    "PEPEUSDT": 4,
+    "ADAUSDT": 5,
+    "XRPUSDT": 6,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
     "NEARUSDT": 6,
@@ -75,10 +74,10 @@
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
-    "ETHUSDT": 7
+    "ETHUSDT": 7,
+    "SOLUSDT": 7
    },
    "opinions_by_symbol_model": {
-    "PEPEUSDT": 1,
     "SKPC.CA": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
@@ -95,9 +94,9 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
-    "ADAUSDT": 4,
-    "XRPUSDT": 5,
-    "SOLUSDT": 6,
+    "PEPEUSDT": 4,
+    "ADAUSDT": 5,
+    "XRPUSDT": 6,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
     "NEARUSDT": 6,
@@ -114,7 +113,8 @@
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
-    "ETHUSDT": 7
+    "ETHUSDT": 7,
+    "SOLUSDT": 7
    },
    "advisors_all_neutral": [],
    "reduced_panel": false
@@ -134,40 +134,42 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 0,
-   "changed_symbols": [],
+   "would_change": 1,
+   "changed_symbols": [
+    "PEPEUSDT"
+   ],
    "distribution": {
     "min": -0.45,
     "p25": 0.0,
     "median": 0.0,
-    "p75": 0.45,
-    "max": 0.606,
-    "mean_abs": 0.198
+    "p75": 0.139,
+    "max": 0.506,
+    "mean_abs": 0.171
    },
    "thresholds": {
     "0.20": {
-     "pass": 48,
+     "pass": 41,
      "change": 0
     },
     "0.15": {
-     "pass": 51,
+     "pass": 42,
      "change": 0
     },
     "0.12": {
-     "pass": 54,
+     "pass": 46,
      "change": 0
     },
     "0.10": {
-     "pass": 56,
-     "change": 0
+     "pass": 50,
+     "change": 1
     },
     "0.08": {
-     "pass": 58,
-     "change": 0
+     "pass": 53,
+     "change": 1
     },
     "0.06": {
-     "pass": 63,
-     "change": 0
+     "pass": 58,
+     "change": 1
     }
    }
   }
