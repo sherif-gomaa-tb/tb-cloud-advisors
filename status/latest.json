@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "14:30",
+ "slot": "16:00",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-29T14:39:18.937777Z",
+ "run_at_utc": "2026-12-29T16:15:09.369095Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,11 +16,11 @@
   "closed": 0,
   "equity": {
    "EGP": 99650.17747933278,
-   "USD": 9919.31621165391
+   "USD": 9920.353290147345
   },
   "model_configured": true,
-  "model_calls": 36,
-  "model_errors": 2,
+  "model_calls": 37,
+  "model_errors": 1,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 220,
@@ -40,10 +40,13 @@
    "median_opinions": 6,
    "opinions_by_symbol": {
     "ORAS.CA": 1,
-    "PEPEUSDT": 2,
-    "HRHO.CA": 2,
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
     "TMGH.CA": 2,
-    "ABUK.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -52,10 +55,7 @@
     "SKPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
+    "PEPEUSDT": 4,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
     "NEARUSDT": 6,
@@ -79,10 +79,13 @@
    },
    "opinions_by_symbol_model": {
     "ORAS.CA": 1,
-    "PEPEUSDT": 2,
-    "HRHO.CA": 2,
+    "HRHO.CA": 1,
+    "ABUK.CA": 1,
     "TMGH.CA": 2,
-    "ABUK.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -91,10 +94,7 @@
     "SKPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
+    "PEPEUSDT": 4,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
     "NEARUSDT": 6,
@@ -134,15 +134,19 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 0,
-   "changed_symbols": [],
+   "would_change": 3,
+   "changed_symbols": [
+    "ALGOUSDT",
+    "PEPEUSDT",
+    "XRPUSDT"
+   ],
    "distribution": {
     "min": -0.45,
-    "p25": -0.046,
+    "p25": 0.0,
     "median": 0.0,
-    "p75": 0.282,
+    "p75": 0.398,
     "max": 0.45,
-    "mean_abs": 0.182
+    "mean_abs": 0.187
    },
    "thresholds": {
     "0.20": {
@@ -150,24 +154,24 @@
      "change": 0
     },
     "0.15": {
-     "pass": 45,
-     "change": 0
+     "pass": 49,
+     "change": 3
     },
     "0.12": {
-     "pass": 52,
-     "change": 0
+     "pass": 59,
+     "change": 3
     },
     "0.10": {
-     "pass": 52,
-     "change": 0
+     "pass": 61,
+     "change": 3
     },
     "0.08": {
-     "pass": 56,
-     "change": 0
+     "pass": 64,
+     "change": 3
     },
     "0.06": {
      "pass": 65,
-     "change": 0
+     "change": 3
     }
    }
   }
