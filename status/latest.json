@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "intraday",
- "slot": "10:30",
+ "cycle": "midday",
+ "slot": "11:11",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-29T10:43:04.799572Z",
+ "run_at_utc": "2026-12-29T11:16:19.376499Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -15,12 +15,12 @@
   "executed": 0,
   "closed": 0,
   "equity": {
-   "EGP": 99648.4399143234,
-   "USD": 9918.744259048319
+   "EGP": 99667.96648509134,
+   "USD": 9917.70990921309
   },
   "model_configured": true,
-  "model_calls": 29,
-  "model_errors": 0,
+  "model_calls": 41,
+  "model_errors": 1,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 220,
@@ -39,9 +39,14 @@
    "min_opinions": 1,
    "median_opinions": 5,
    "opinions_by_symbol": {
+    "PEPEUSDT": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -51,36 +56,36 @@
     "SKPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "PEPEUSDT": 4,
-    "HYPEUSDT": 5,
-    "DOGEUSDT": 5,
-    "NEARUSDT": 5,
-    "STRKUSDT": 5,
-    "UNIUSDT": 5,
-    "TAOUSDT": 5,
-    "SUIUSDT": 5,
     "BNBUSDT": 5,
-    "ONDOUSDT": 5,
-    "ADAUSDT": 5,
-    "ENAUSDT": 5,
-    "WLDUSDT": 5,
     "LTCUSDT": 5,
-    "ARBUSDT": 5,
-    "ZROUSDT": 5,
-    "ALGOUSDT": 5,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
+    "HYPEUSDT": 6,
+    "DOGEUSDT": 6,
+    "NEARUSDT": 6,
+    "STRKUSDT": 6,
+    "UNIUSDT": 6,
+    "TAOUSDT": 6,
+    "SUIUSDT": 6,
+    "ONDOUSDT": 6,
+    "ADAUSDT": 6,
+    "ENAUSDT": 6,
+    "WLDUSDT": 6,
+    "ARBUSDT": 6,
+    "ZROUSDT": 6,
+    "ALGOUSDT": 6,
     "BTCUSDT": 7,
-    "ETHUSDT": 7
+    "ETHUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
+    "PEPEUSDT": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "ABUK.CA": 2,
+    "^SPX": 2,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -90,35 +95,28 @@
     "SKPC.CA": 3,
     "JUFO.CA": 3,
     "OCDI.CA": 3,
-    "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "PEPEUSDT": 4,
-    "HYPEUSDT": 5,
-    "DOGEUSDT": 5,
-    "NEARUSDT": 5,
-    "STRKUSDT": 5,
-    "UNIUSDT": 5,
-    "TAOUSDT": 5,
-    "SUIUSDT": 5,
     "BNBUSDT": 5,
-    "ONDOUSDT": 5,
-    "ADAUSDT": 5,
-    "ENAUSDT": 5,
-    "WLDUSDT": 5,
     "LTCUSDT": 5,
-    "ARBUSDT": 5,
-    "ZROUSDT": 5,
-    "ALGOUSDT": 5,
-    "SOLUSDT": 6,
-    "XRPUSDT": 6,
+    "HYPEUSDT": 6,
+    "DOGEUSDT": 6,
+    "NEARUSDT": 6,
+    "STRKUSDT": 6,
+    "UNIUSDT": 6,
+    "TAOUSDT": 6,
+    "SUIUSDT": 6,
+    "ONDOUSDT": 6,
+    "ADAUSDT": 6,
+    "ENAUSDT": 6,
+    "WLDUSDT": 6,
+    "ARBUSDT": 6,
+    "ZROUSDT": 6,
+    "ALGOUSDT": 6,
     "BTCUSDT": 7,
-    "ETHUSDT": 7
+    "ETHUSDT": 7,
+    "SOLUSDT": 7,
+    "XRPUSDT": 7
    },
-   "advisors_all_neutral": [
-    "altcoins"
-   ],
+   "advisors_all_neutral": [],
    "reduced_panel": false
   },
   "closed_total": 124,
@@ -136,44 +134,42 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 3,
+   "would_change": 1,
    "changed_symbols": [
-    "COMI.CA",
-    "JUFO.CA",
     "LTCUSDT"
    ],
    "distribution": {
     "min": -0.45,
-    "p25": -0.018,
+    "p25": -0.007,
     "median": 0.0,
-    "p75": 0.189,
+    "p75": 0.33,
     "max": 0.45,
-    "mean_abs": 0.177
+    "mean_abs": 0.202
    },
    "thresholds": {
     "0.20": {
-     "pass": 41,
+     "pass": 54,
      "change": 1
     },
     "0.15": {
-     "pass": 47,
-     "change": 3
+     "pass": 56,
+     "change": 1
     },
     "0.12": {
-     "pass": 48,
-     "change": 3
+     "pass": 61,
+     "change": 1
     },
     "0.10": {
-     "pass": 50,
-     "change": 3
+     "pass": 64,
+     "change": 1
     },
     "0.08": {
-     "pass": 56,
-     "change": 3
+     "pass": 67,
+     "change": 1
     },
     "0.06": {
-     "pass": 60,
-     "change": 3
+     "pass": 67,
+     "change": 1
     }
    }
   }
