@@ -1,11 +1,11 @@
 {
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
- "cycle": "midday",
- "slot": "11:11",
+ "cycle": "intraday",
+ "slot": "12:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2026-12-31T11:19:39.017421Z",
+ "run_at_utc": "2026-12-31T12:34:13.671176Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -13,36 +13,48 @@
   "mode": "live",
   "actions": 0,
   "executed": 0,
-  "closed": 1,
+  "closed": 0,
   "equity": {
-   "EGP": 99866.6038032511,
-   "USD": 9933.912563350965
+   "EGP": 99850.60713803512,
+   "USD": 9931.394809908641
   },
   "model_configured": true,
-  "model_calls": 13,
+  "model_calls": 15,
   "model_errors": 0,
   "model_rate_limited": false,
   "model_quality": {
    "slots": 220,
-   "ok": 220,
-   "failed": 0,
-   "failed_pct": 0.0,
+   "ok": 217,
+   "failed": 3,
+   "failed_pct": 1.4,
    "failed_provider": 0,
    "failed_no_data": 0,
-   "failed_by_advisor": {},
-   "failed_by_error": [],
+   "failed_by_advisor": {
+    "egx_global_risk": 3
+   },
+   "failed_by_error": [
+    [
+     "غاب الرمز من الرد",
+     3
+    ]
+   ],
    "silent_reason": {},
-   "error_samples": [],
+   "error_samples": [
+    "غاب الرمز من الرد"
+   ],
    "advisors": 13,
    "advisors_silent": [],
    "symbols_voted": 37,
    "min_opinions": 1,
-   "median_opinions": 4,
+   "median_opinions": 5,
    "opinions_by_symbol": {
-    "ABUK.CA": 1,
     "ORAS.CA": 1,
+    "ABUK.CA": 1,
     "HRHO.CA": 2,
-    "DOGEUSDT": 3,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -53,14 +65,8 @@
     "JUFO.CA": 3,
     "OCDI.CA": 3,
     "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "PEPEUSDT": 4,
-    "SUIUSDT": 4,
-    "ADAUSDT": 5,
-    "LTCUSDT": 5,
-    "ARBUSDT": 5,
+    "DOGEUSDT": 5,
+    "SUIUSDT": 5,
     "HYPEUSDT": 6,
     "NEARUSDT": 6,
     "STRKUSDT": 6,
@@ -68,8 +74,11 @@
     "TAOUSDT": 6,
     "BNBUSDT": 6,
     "ONDOUSDT": 6,
+    "ADAUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "LTCUSDT": 6,
+    "ARBUSDT": 6,
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
@@ -78,10 +87,13 @@
     "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
-    "ABUK.CA": 1,
     "ORAS.CA": 1,
+    "ABUK.CA": 1,
     "HRHO.CA": 2,
-    "DOGEUSDT": 3,
+    "^NDX": 2,
+    "SPY": 2,
+    "QQQ": 2,
+    "PEPEUSDT": 3,
     "COMI.CA": 3,
     "ETEL.CA": 3,
     "SWDY.CA": 3,
@@ -92,14 +104,8 @@
     "JUFO.CA": 3,
     "OCDI.CA": 3,
     "^SPX": 3,
-    "^NDX": 3,
-    "SPY": 3,
-    "QQQ": 3,
-    "PEPEUSDT": 4,
-    "SUIUSDT": 4,
-    "ADAUSDT": 5,
-    "LTCUSDT": 5,
-    "ARBUSDT": 5,
+    "DOGEUSDT": 5,
+    "SUIUSDT": 5,
     "HYPEUSDT": 6,
     "NEARUSDT": 6,
     "STRKUSDT": 6,
@@ -107,8 +113,11 @@
     "TAOUSDT": 6,
     "BNBUSDT": 6,
     "ONDOUSDT": 6,
+    "ADAUSDT": 6,
     "ENAUSDT": 6,
     "WLDUSDT": 6,
+    "LTCUSDT": 6,
+    "ARBUSDT": 6,
     "ZROUSDT": 6,
     "ALGOUSDT": 6,
     "BTCUSDT": 7,
@@ -134,43 +143,42 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 2,
+   "would_change": 1,
    "changed_symbols": [
-    "ALGOUSDT",
-    "PEPEUSDT"
+    "SOLUSDT"
    ],
    "distribution": {
-    "min": -0.753,
+    "min": -0.617,
     "p25": -0.144,
     "median": 0.0,
-    "p75": 0.047,
-    "max": 0.533,
-    "mean_abs": 0.18
+    "p75": 0.076,
+    "max": 0.566,
+    "mean_abs": 0.185
    },
    "thresholds": {
     "0.20": {
-     "pass": 42,
-     "change": 0
+     "pass": 46,
+     "change": 1
     },
     "0.15": {
-     "pass": 46,
-     "change": 0
+     "pass": 48,
+     "change": 1
     },
     "0.12": {
-     "pass": 61,
-     "change": 0
+     "pass": 63,
+     "change": 1
     },
     "0.10": {
-     "pass": 62,
-     "change": 0
-    },
-    "0.08": {
      "pass": 65,
      "change": 1
     },
+    "0.08": {
+     "pass": 68,
+     "change": 1
+    },
     "0.06": {
-     "pass": 67,
-     "change": 2
+     "pass": 72,
+     "change": 1
     }
    }
   }
