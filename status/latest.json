@@ -2,10 +2,10 @@
  "label": "cloud copy (GitHub Actions, Linux). Paper only. Separate from the Windows app account.",
  "paper_only": true,
  "cycle": "intraday",
- "slot": "09:00",
+ "slot": "10:30",
  "dry_run_state_not_saved": false,
  "exit_code": 0,
- "run_at_utc": "2027-01-01T09:08:08.767550Z",
+ "run_at_utc": "2027-01-01T10:33:18.792463Z",
  "event": "workflow_dispatch",
  "ai_key_present": true,
  "summary": {
@@ -16,7 +16,7 @@
   "closed": 0,
   "equity": {
    "EGP": 99975.57498964164,
-   "USD": 9892.434457136624
+   "USD": 9891.154412350264
   },
   "model_configured": true,
   "model_calls": 14,
@@ -35,10 +35,11 @@
    "error_samples": [],
    "advisors": 13,
    "advisors_silent": [],
-   "symbols_voted": 36,
+   "symbols_voted": 37,
    "min_opinions": 1,
-   "median_opinions": 6,
+   "median_opinions": 5,
    "opinions_by_symbol": {
+    "PEPEUSDT": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "SWDY.CA": 2,
@@ -55,6 +56,7 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "ADAUSDT": 5,
     "WLDUSDT": 5,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
@@ -65,7 +67,6 @@
     "SUIUSDT": 6,
     "BNBUSDT": 6,
     "ONDOUSDT": 6,
-    "ADAUSDT": 6,
     "ENAUSDT": 6,
     "LTCUSDT": 6,
     "ARBUSDT": 6,
@@ -77,6 +78,7 @@
     "XRPUSDT": 7
    },
    "opinions_by_symbol_model": {
+    "PEPEUSDT": 1,
     "ORAS.CA": 1,
     "HRHO.CA": 2,
     "SWDY.CA": 2,
@@ -93,6 +95,7 @@
     "^NDX": 3,
     "SPY": 3,
     "QQQ": 3,
+    "ADAUSDT": 5,
     "WLDUSDT": 5,
     "HYPEUSDT": 6,
     "DOGEUSDT": 6,
@@ -103,7 +106,6 @@
     "SUIUSDT": 6,
     "BNBUSDT": 6,
     "ONDOUSDT": 6,
-    "ADAUSDT": 6,
     "ENAUSDT": 6,
     "LTCUSDT": 6,
     "ARBUSDT": 6,
@@ -132,43 +134,46 @@
    "calls": 0,
    "failed": 0,
    "scored": 116,
-   "would_change": 2,
+   "would_change": 5,
    "changed_symbols": [
+    "ALGOUSDT",
+    "ARBUSDT",
+    "BTCUSDT",
     "NEARUSDT",
-    "SKPC.CA"
+    "TAOUSDT"
    ],
    "distribution": {
     "min": -0.45,
-    "p25": -0.122,
+    "p25": -0.144,
     "median": 0.0,
-    "p75": 0.219,
-    "max": 0.649,
-    "mean_abs": 0.212
+    "p75": 0.176,
+    "max": 0.66,
+    "mean_abs": 0.213
    },
    "thresholds": {
     "0.20": {
-     "pass": 52,
-     "change": 0
+     "pass": 53,
+     "change": 1
     },
     "0.15": {
-     "pass": 56,
-     "change": 1
+     "pass": 59,
+     "change": 3
     },
     "0.12": {
-     "pass": 67,
-     "change": 1
+     "pass": 68,
+     "change": 4
     },
     "0.10": {
-     "pass": 69,
-     "change": 1
+     "pass": 70,
+     "change": 4
     },
     "0.08": {
-     "pass": 71,
-     "change": 2
+     "pass": 74,
+     "change": 5
     },
     "0.06": {
-     "pass": 73,
-     "change": 2
+     "pass": 76,
+     "change": 5
     }
    }
   }
